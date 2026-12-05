@@ -17,7 +17,7 @@ flowchart LR
   Snapshot --> Rules[Tactical interaction engine]
   Rules --> Sim[Numerical simulation engine]
   Sim --> Results[Result presentation and grounded AI explanations]
-  Snapshot --> AI[Grounded AI diagnosis and interpretation]
+  Snapshot --> AI[Read-only grounded AI diagnosis]
 ```
 Providers acquire authorized data and expose availability, freshness and provenance. Normalization validates source semantics, reconstructs checkpoint score/players and excludes unsupported states. MatchState freezes evidence at intervention. Tactical validation and rules turn approved plans into bounded effects; the shared numerical engine owns all numbers. Presentation distinguishes facts, inference, assumptions and simulations; AI explains evidence and engine results only. The browser owns editable plans, not authoritative snapshots or results. Historical continuation is isolated behind the reveal handler. No database, queue, WebSockets, continuous synchronization, authentication or agent framework is required.
 
@@ -27,7 +27,7 @@ Providers acquire authorized data and expose availability, freshness and provena
 | UI | Next.js, React, TypeScript, SVG pitch, CSS/Tailwind if useful | Fast interactive UX; Vite SPA also adequate if deployment simpler. No 3D engine. |
 | Backend | Python, FastAPI, Pydantic | Typed validation and OpenAPI, aligns with numerical ecosystem; single TS service simpler hosting but loses convenient Python model tooling. |
 | Data/model | Local versioned JSON bundles; NumPy; optional pandas for offline ingestion | Reproducible small dataset; avoid runtime database. Standard-library RNG possible but benchmark throughput. |
-| AI | One server-side provider adapter; Gemini structured output candidate | Typed interpretation; provider/model availability must be tested; no multi-agent orchestration. |
+| AI | One server-side provider adapter; Groq strict structured output | Typed interpretation; provider/model availability must be tested; no multi-agent orchestration. |
 | Testing | pytest, frontend typecheck/unit tests and Playwright smoke | Separate model invariants from UI and public journey. |
 | Hosting | Static-compatible Next.js frontend plus Python HTTPS service, or single container serving built frontend and API | Prefer simplest verified public deploy path, same-origin if possible. Vercel + Cloud Run candidates, not commitments. |
 
@@ -103,8 +103,10 @@ For each simulated minute, draw shot counts per team from Poisson(rate), then go
 ### Feasibility gate (not executed)
 Before frontend investment, inspect one licensed fixture; compute prefix and priors; run default twice, alternate formation, high press, overlap and neutral edits; assert no-change equality, probability normalization, score reconciliation, immutable opposition and suffix invariance. Check plausible directional response under contrasting opposition fixtures, both teams' rates, sensitivity at zero/low/high coefficients, extreme bounds, and multiple seeds. Check that no universally dominant tactic emerges in test scenarios; failure is reason to revise, not proof of realism. Benchmark proposed run count. Compare held-out historical outcomes/rates where feasible using Brier/log loss for WDL and aggregate goal/shot error, with chronological splits and simple baseline. Small sample cannot validate causal counterfactuals; no calibration claim without adequate evidence. If no suitable priors, keep explicitly illustrative model and seek owner approval. Phase 0 must record actual outputs, commands and limitations in PROGRESS.md.
 
-## 7. AI design
-Single adapter with separate schemas for diagnosis, interpretation and explanation. Diagnosis consumes sanitized checkpoint observations and derived metrics only, returns claims [{evidence_ids, inference, uncertainty}], suggestions and warnings. Interpretation consumes supported action catalog, current plan, user text and allowed player IDs; returns typed patch operations plus ambiguity/unsupported flags; show diff; deterministic validation and owner confirmation before apply. Explanation consumes authoritative result metric IDs, rule trace and assumptions, returns narrative referencing those IDs, not invented values. UI injects authoritative numeric values from result fields; reject arbitrary quantitative claims, unknown IDs, schema failures and unsupported operations. Hard compatibility checks are code, with AI plain-language assistance. Use timeouts, bounded token budget, one bounded retry for transient errors, provider circuit/cost protection and deterministic rule-based fallback labeled non-AI. Never pass secrets, full raw dataset, future results, or unauthorized source excerpts. Treat user text and retrieved data as untrusted, not instructions overriding system/schema. No tool that changes code, model coefficients or executes arbitrary actions. Prompt version and provider/model IDs logged without sensitive text. Test malformed output, invalid IDs, future-result claims, prompt injection, empty input, timeout and provider outage. Actual provider success required for demo, not merely fallback.
+## 7. AI design (Phase 4 supersedes earlier interpretation proposal)
+Single read-only service for diagnosis and simulation explanation. Trusted server snapshots and retained completed results build categorized evidence. Groq selects and orders allowed evidence IDs within task-specific sections; strict Pydantic and semantic validation enforce section membership and mandatory qualifications. Backend-authored text owns facts, directional claims, uncertainty and numbers. No free-form chat, executable patches, tactical mutation or automatic simulation. Users make every tactical change manually. P1 tactical review is deferred; natural-language configuration is P2.
+
+Transport uses existing HTTPX, fixed Groq HTTPS endpoint, structured JSON output, server credentials, input/output caps and a shared attempt budget. Only exact server-authored synthetic checkpoints qualify for external AI; provider-backed and arbitrary client contexts return deterministic summaries. AI requests have independent concurrency, deadlines and bounded retries, separate from simulation. Successful validated responses cache by evidence hash, controlled side, model and prompt version. Process-local completed results are retained as serialized copies with capacity/TTL limits. See docs/backend/ai-api-reference.md for the implemented contract and data-processing boundary. Real provider quality must be demonstrated separately; mocked success is not real AI validation.
 
 ## 8. API contracts (P)
 | Method/path | Request | Response |
@@ -112,7 +114,7 @@ Single adapter with separate schemas for diagnosis, interpretation and explanati
 | GET /api/v1/scenarios | none | prefix-only summaries |
 | GET /api/v1/scenarios/{id} | id | Scenario |
 | POST /api/v1/diagnose | scenario_id | grounded diagnosis/status |
-| POST /api/v1/interpret | scenario_id, plan, text | typed proposed patch, warnings/status |
+| POST /api/v1/interpret | Deferred P2; no MVP endpoint | Former proposal superseded by manual-only Phase 4 scope |
 | POST /api/v1/validate | scenario_id, plan | valid flag, errors, risk warnings |
 | POST /api/v1/simulate | RunSpec | Result (baseline + alternative) |
 | POST /api/v1/explain | validated run reference/spec | grounded explanation/status; server recomputes or bounded-cache retrieval, never trust client metrics |
@@ -122,7 +124,7 @@ Single adapter with separate schemas for diagnosis, interpretation and explanati
 Reject unknown fields, oversized text, unsupported seed/run count and invalid IDs. Error envelope `{code,message,field_errors?,retryable,request_id}`. 422 invalid config; 404 missing fixture; 429 limits; 503 service failure. AI fallback response explicitly marks degraded status. No arbitrary file paths or remote fetch. Bound run count and concurrency. Public API docs may be disabled if desired; no secrets in browser. Use HTTPS, explicit CORS if cross-origin, server env variables, rate limits and budget caps. Verify hosting timeout and cold starts.
 
 ## 9. Frontend state
-Scenario loaded by ID; reducer or equivalent typed state for original plan, editable plan, pending AI patch, validation, active request, result fingerprint, reveal and error. Immutable edits; keyboard selection alternatives to drag. Abort or ignore stale requests. No optimistic application of AI patch. Use SVG pitch with role labels, event list, comparison bars, methodology drawer and representative timeline. Render observed vs derived vs assumed vs simulated labels; avoid using actual result as baseline. No fabricated images or metrics. Accessibility and mobile checks per PRD.
+Scenario loaded by ID; reducer or equivalent typed state for original plan, editable plan, read-only AI analysis, validation, active request, result fingerprint, reveal and error. Immutable edits; keyboard selection alternatives to drag. Abort or ignore stale requests. AI never applies edits; no action-confirmation or Apply AI Changes workflow. Use SVG pitch with role labels, event list, comparison bars, methodology drawer and representative timeline. Render observed vs derived vs assumed vs simulated labels; avoid using actual result as baseline. No fabricated images or metrics. Accessibility and mobile checks per PRD.
 
 ## 10. Tests and operational acceptance
 - Data: schema, score reconstruction, IDs, halftime stoppage, substitutions, own goals, missing fields, suffix mutation, prior chronology and license manifest.
@@ -278,3 +280,15 @@ Snapshot registry:128 entries, TTL7200s, UUID server IDs, fully revalidated recu
 Historical bundle schema replay-bundle-v1, normalizer pitchapi-checkpoint-v1: validated Universitario/Sport Huancayo m_1zqjaw, end_of_FirstHalf, halftime2–1, 8/4shots, 11v11 after one prefix substitution. FirstHalf events/statistics/shots only; final scores, ratings, later periods and whole-response hashes are excluded. Bundle includes integrity hash, actual acquisition/preparation timestamps, source/rights references and modelling assumptions. It is ignored under data/unapproved/phase2, usage local-only/public approval pending; no actual continuation or raw response is bundled. Local loader has no provider dependency, at most eight files/100KB each; invalid files quarantine and missing inventory remains explicit. No publicly packaged real replay is claimed.
 
 All seven requested match/snapshot REST routes are implemented alongside six original paths. See [API reference](docs/backend/api-reference.md), [Phase 2 report](docs/backend/phase2-report.md) and [benchmarks](docs/backend/phase2-benchmarks.json). Frontend, external AI, public deployment, distributed state and broader discovery remain outside this phase.
+
+
+## Phase 4 owner-approved scope - 5 December 2026
+
+Phase 4 is authorized in parallel with independent Phase 3 frontend work. All formation, assignment, player instruction and team-control changes remain manual. P0 AI: context-aware diagnosis, grounded simulation explanation and graceful deterministic fallback. P1 read-only tactical review may be deferred. Former natural-language mutation and action-confirmation workflows are superseded; configuration by natural language is P2. AI cannot mutate state, change numbers or initiate simulations. Numerical engine authority, immutable opposition and prefix-only snapshots remain mandatory. No frontend edits, public deployment, paid expenditure or Phase 5 is authorized. Provider-backed external processing remains restricted pending applicable permissions.
+
+Read-only architecture: trusted server snapshot / retained simulation -> minimized categorized evidence -> versioned task prompt -> Groq structured selection -> strict schema and evidence/section validation -> server-rendered analysis. No LLM-to-mutation pipeline is active in MVP; earlier interpretation designs are historical and superseded. Use bounded process-local result retention and response caching, independent timeouts/concurrency and sanitized deterministic fallback. No database or new agent framework.
+
+
+## Owner-approved AI provider revision - 6 December 2026
+
+Groq replaces Gemini as the sole active AI provider. Default `openai/gpt-oss-20b`, optional `openai/gpt-oss-120b`; both use strict structured chat-completions output with local grounding validation. Server configuration is `GROQ_API_KEY` / `GROQ_MODEL`; success source is `groq`. Existing deadlines, bounded retries/budget, read-only state boundaries, fallback and external-processing restrictions remain. Earlier Gemini verification/report entries are historical. No numerical/frontend/deployment changes or new dependency.

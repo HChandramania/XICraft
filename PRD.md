@@ -10,9 +10,9 @@ Goals: fast match comprehension; meaningful tactical agency; understandable unce
 ## 3. Users and journey
 - Invested supporter: as a fan of a struggling side, I want to test my preferred tactical changes and see the risks.
 - Tactical learner: I want evidence and explanations for why a tactical mismatch matters.
-- Casual supporter: I want accessible presets or natural-language instructions without knowing every role.
+- Casual supporter: I want accessible manual controls without knowing every role.
 
-Journey: choose live or replay mode, match and either participating side → checkpoint context → AI diagnosis → pitch editor / natural-language proposal → validate and confirm → simulate → compare distributions and trade-offs → inspect representative replay → optional actual continuation reveal → revise/reset. Preserve the original checkpoint and no-change configuration throughout. Do not expose the historical final score in selection, metadata or AI requests.
+Journey: choose live or replay mode, match and either participating side → checkpoint context → AI diagnosis → manual pitch editor → validate → simulate → compare distributions and trade-offs → inspect representative replay → optional actual continuation reveal → revise/reset. Preserve the original checkpoint and no-change configuration throughout. Do not expose the historical final score in selection, metadata or AI requests.
 
 ## 4. Priorities and acceptance criteria
 P0 = release blocker; P1 = add only after all P0 gates; P2 = stretch. Proposed numerical UX targets below are not measured results.
@@ -26,8 +26,8 @@ P0 = release blocker; P1 = add only after all P0 gates; P2 = stretch. Proposed n
 | FR-05 | P0 | Player instructions: limited position-appropriate role changes (e.g. fullback stay back/overlap or midfielder hold/advance); validate eligibility and ensure every enabled instruction changes a relevant model feature in a test fixture. |
 | FR-06 | P0 | Opposition: show fixed starting tactical profile with observed/inferred labels; it remains identical for baseline and alternative, while interactions can alter chances for both teams. |
 | FR-07 | P0 | AI diagnosis: explain at least one supported issue and possible trade-off using references to available checkpoint evidence; distinguish inference from fact; do not manufacture evidence. |
-| FR-08 | P0 | AI instruction interpretation: translate natural-language intent into allowed typed changes; present a diff and ambiguity warnings; require explicit confirmation; reject unsupported requests without changing state. |
-| FR-09 | P0 | Compatibility: validate formation, positions and instructions deterministically; AI can explain conflicts and risks; hard constraints cannot be overridden by AI. |
+| FR-08 | P2 | Natural-language tactical configuration is deferred post-MVP. Supersedes the former P0 interpretation/diff/confirmation workflow; MVP AI is advisory and cannot mutate tactics. |
+| FR-09 | P0 | Compatibility: validate formation, positions and instructions deterministically; hard constraints cannot be overridden by AI. Read-only AI compatibility assessment is P1. |
 | FR-10 | P0 | Simulation: start from immutable checkpoint; use numerical model to produce baseline and alternative outcome distributions, expected additional goals and shot estimates if modeled; same configuration/seed/version reproduces results. |
 | FR-11 | P0 | Comparison: show win/draw/loss probabilities from controlled-team perspective, baseline vs alternative, changes in percentage points, and uncertainty/assumptions; probabilities sum to 100% subject to rounding; no promise of success. |
 | FR-12 | P0 | Representative continuation: show an explicitly simulated timeline of goals/shots from a deterministic representative run; totals agree with its scoreline; do not present it as the forecast. |
@@ -74,7 +74,7 @@ Functional: all P0 FR/NFR criteria pass, no known leakage, no unlicensed public 
 | Problem identification | Pivotal match moment and fan-agency problem |
 | Understanding fans | Fast current-minute workflow; recognizable tactical choices |
 | Creativity | Live branch and historical counterfactual with fixed opposition and iterative experiment |
-| AI use | Grounded diagnosis, typed natural-language plan, compatibility explanation, result explanation |
+| AI use | Grounded diagnosis, manual tactical decisions, optional read-only compatibility assessment, result explanation |
 | UI/design | Interactive pitch, clear evidence and comparison, mobile/accessibility |
 | Execution | Public working demo, validation evidence, provenance and graceful fallback |
 
@@ -82,3 +82,8 @@ Functional: all P0 FR/NFR criteria pass, no known leakage, no unlicensed public 
 Apify is the approved primary live-data feasibility candidate, with no Actor selected or capabilities, pricing, schemas or publication rights verified. Sportmonks and API-Football are alternatives requiring a decision, not parallel implementations.
 
 One validated historical match is the proposed replay minimum; it does not replace live P0. A failed Phase 0B live gate requires an explicit owner decision, not silent downgrade. Additional matches and visual polish beyond essential usability cannot displace simulation feasibility, real AI flow or deployment. PRD changes require explicit approval; exact formations, role vocabulary, performance targets and source-dependent features require Phase 0 verification. The Phase 0A owner brief authorizes documentation and repository foundation only; Phase 0B awaits review and approval.
+
+
+## Phase 4 owner-approved scope - 5 December 2026
+
+Phase 4 is authorized in parallel with independent Phase 3 frontend work. All formation, assignment, player instruction and team-control changes remain manual. P0 AI: context-aware diagnosis, grounded simulation explanation and graceful deterministic fallback. P1 read-only tactical review may be deferred. Former natural-language mutation and action-confirmation workflows are superseded; configuration by natural language is P2. AI cannot mutate state, change numbers or initiate simulations. Numerical engine authority, immutable opposition and prefix-only snapshots remain mandatory. No frontend edits, public deployment, paid expenditure or Phase 5 is authorized. Provider-backed external processing remains restricted pending applicable permissions.

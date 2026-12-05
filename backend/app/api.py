@@ -1,7 +1,8 @@
 """Bounded REST API with synthetic contexts and server-owned provider checkpoints."""
 import threading
+import time
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -15,6 +16,11 @@ from .provider import DataError, PitchClient, ProviderSettings
 from .matches import HistoricalStore, MatchContext, PitchProvider, SnapshotRegistry, StoredSnapshot
 from .schemas import SnapshotSimulationRequest, TrustedSimulationRequest
 from .service import InvalidTactics, run_simulation, validate_request
+from .ai.config import AISettings
+from .ai.service import AIService, ResultRegistry
+from .ai.evidence import diagnosis, explanation
+from .ai.schemas import (AIServiceStatus, DiagnoseRequest, ExplainRequest,
+                         TacticalDiagnosis, SimulationExplanation)
 
 
 def error(status: int, code: str, message: str, details=()) -> JSONResponse:
@@ -62,13 +68,17 @@ class Health(FrozenModel):
 
 def create_app(settings: Settings | None = None, *, provider_settings: ProviderSettings | None = None,
                provider: PitchProvider | None = None, historical: HistoricalStore | None = None,
-               registry: SnapshotRegistry | None = None) -> FastAPI:
+               registry: SnapshotRegistry | None = None, ai_settings: AISettings | None = None,
+               ai_provider=None) -> FastAPI:
     settings = settings or Settings.from_env()
     provider_settings = provider_settings or ProviderSettings.from_env()
     owned_client = None if provider is not None else PitchClient(provider_settings)
     provider = provider or PitchProvider(owned_client)
     historical = historical or HistoricalStore(provider_settings.bundle_directory)
     registry = registry or SnapshotRegistry(provider_settings.snapshot_size, provider_settings.snapshot_ttl)
+    ai_settings = ai_settings or AISettings.from_env()
+    ai_service = AIService(ai_settings, ai_provider)
+    results = ResultRegistry(ai_settings)
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -80,11 +90,13 @@ def create_app(settings: Settings | None = None, *, provider_settings: ProviderS
                   description="Uncalibrated exploratory model. Provider facts require server-owned snapshots; public deployment is not approved.",
                   responses={status: {"model": ErrorResponse} for status in (400, 404, 413, 422, 503, 500)})
     app.state.provider, app.state.historical, app.state.registry = provider, historical, registry
+    app.state.ai, app.state.ai_results = ai_service, results
     slots = threading.BoundedSemaphore(settings.max_concurrent_simulations)
     app.add_middleware(BodyLimit, limit=settings.max_body_bytes)
     if settings.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
-                           allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+                           allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                           expose_headers=["X-XICraft-Simulation-Id"])
 
     @app.exception_handler(DataError)
     async def data_error(_request: Request, exc: DataError):
@@ -117,6 +129,38 @@ def create_app(settings: Settings | None = None, *, provider_settings: ProviderS
     @app.get("/api/v1/snapshots/{snapshot_id}", response_model=StoredSnapshot)
     def snapshot_detail(snapshot_id: str):
         return registry.get(snapshot_id)
+
+    @app.get("/api/v1/ai/status", response_model=AIServiceStatus)
+    def ai_status():
+        return ai_service.status()
+
+    @app.post("/api/v1/ai/diagnose", response_model=TacticalDiagnosis)
+    def ai_diagnose(body: DiagnoseRequest):
+        started = time.perf_counter()
+        if body.snapshot_id.startswith("demo:"):
+            try:
+                state = scenario(body.snapshot_id[5:]).snapshot
+            except KeyError:
+                raise HTTPException(404) from None
+            eligible = True
+        else:
+            state, eligible = registry.get(body.snapshot_id).checkpoint, False
+        try:
+            evidence = diagnosis(state, body.controlled_team_id, external_eligible=eligible,
+                                 snapshot_id=body.snapshot_id)
+        except ValueError:
+            return error(422, "unknown_controlled_team", "Controlled team must participate in the match")
+        return ai_service.analyze(evidence, evidence_ms=(time.perf_counter()-started)*1000)
+
+    @app.post("/api/v1/ai/explain", response_model=SimulationExplanation)
+    def ai_explain(body: ExplainRequest):
+        started = time.perf_counter()
+        result, eligible = results.get(body.simulation_id)
+        # Registry expiry/eviction is checked even if an interpretation was cached.
+        if not result.synthetic:
+            registry.get(result.snapshot_id)
+        evidence = explanation(result, body.simulation_id, external_eligible=eligible)
+        return ai_service.analyze(evidence, evidence_ms=(time.perf_counter()-started)*1000)
 
     def resolve(body):
         if isinstance(body, SnapshotSimulationRequest):
@@ -163,11 +207,17 @@ def create_app(settings: Settings | None = None, *, provider_settings: ProviderS
         return validate_request(resolve(body))
 
     @app.post("/api/v1/simulations", response_model=SimulationResult)
-    def simulations(body: SimulationRequest | SnapshotSimulationRequest):
+    def simulations(body: SimulationRequest | SnapshotSimulationRequest, response: Response):
         if not slots.acquire(blocking=False):
             return error(503, "simulation_busy", "Simulation capacity is busy; retry shortly")
         try:
-            return run_simulation(resolve(body))
+            resolved = resolve(body)
+            result = run_simulation(resolved)
+            # Only exact independently authored demo checkpoints qualify for external AI.
+            # A synthetic label on arbitrary client input is not processing authorization.
+            eligible = any(resolved.snapshot == scenario(sid).snapshot for sid in ("S02", "S04"))
+            response.headers["X-XICraft-Simulation-Id"] = results.put(result, external_eligible=eligible)
+            return result
         except InvalidTactics as exc:
             return error(422, "invalid_tactics", str(exc))
         finally:

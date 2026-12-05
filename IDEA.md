@@ -42,12 +42,12 @@ XICraft turns match observation into an interactive tactical experiment: a real 
 ## 6. Core experience
 1. Discover and select a supported live match, or choose a curated historical checkpoint without revealing its remaining result; control either participating team.
 2. Freeze an immutable snapshot at the supported intervention point. Review score, players on pitch, observed events and available checkpoint metrics; read a grounded tactical diagnosis.
-3. Edit formation, team instructions and limited player roles on a pitch, or describe a change in natural language and approve the interpreted proposal.
+3. Edit formation, team instructions and limited player roles on a pitch, using manual controls.
 4. Compare a no-change simulated baseline with the alternative using identical starting evidence and model version.
 5. Review outcome distribution, representative hypothetical timeline, and tactical benefits and risks. Optionally reveal actual historical continuation separately after simulation.
 6. Revise the plan and explore again.
 
-AI is a tactical interpreter and analyst, not a score oracle. Every numerical outcome comes from a reproducible simulator. Observed, derived, assumed and simulated information must be distinguished throughout. Historical continuation is an illustration, not proof that the intervention would work.
+AI is a read-only tactical analyst. Fans own every tactical decision; AI improves understanding of opportunities, risks and trade-offs. XICraft is AI-assisted, not AI-controlled. Every numerical outcome comes from a reproducible simulator. Observed, derived, assumed and simulated information must be distinguished throughout. Historical continuation is an illustration, not proof that the intervention would work.
 
 ## 7. Boundaries and limitations
 Event logs are not continuous tracking and do not establish causal tactical effects. Tactical profiles may be imperfect proxies. A fixed opposition omits manager adaptation. Player-level estimates may be sparse; use uncertainty and fallbacks rather than invented attributes. Simulation cannot recover the true unobserved counterfactual. The MVP may only support one carefully curated match. No claims of predictive accuracy without evaluation; no betting advice or guaranteed results. Public use of source data depends on license and attribution checks.
@@ -61,7 +61,7 @@ Expand supported live competitions and curated replay checkpoints after permissi
 | D01 | Confirmed | Football, live-first current-minute intervention; mandatory independent historical replay |
 | D02 | Confirmed | Fixed opponent policy with responsive outcomes |
 | D03 | Confirmed | Hybrid data/rules/statistical/probabilistic model; no LLM numeric outcomes |
-| D04 | Confirmed | Formation, team tactics, individual instructions; grounded AI diagnosis, interpretation, compatibility and explanation |
+| D04 | Confirmed | Formation, team tactics, individual instructions; read-only AI diagnosis and explanation; compatibility review P1; former interpretation scope superseded by Phase 4 |
 | D05 | Confirmed | No future leakage; hypothetical outcome labels; polished public demo |
 | D06 | Proposed | One reliable showcase match minimum, more only after core gate |
 | D07 | Pending | Match selection, source rights, exact controls, model coefficients, provider and deployment |
@@ -75,3 +75,8 @@ A second-screen experience lets a supporter branch from what they are watching i
 Live and historical providers normalize into one validated MatchState and share the numerical engine, tactical controls and grounded AI layer. Replay remains operational without Apify credentials, credits, availability or live fixtures. Apify is the approved first feasibility candidate because its Actor marketplace offers candidate acquisition services to investigate within the deadline; suitability is unverified. Community-maintained extraction can break with source changes, provide incomplete or stale fields, incur uncertain costs and carry unresolved underlying-source rights. No Actor is selected or approved. Sportmonks and API-Football are alternatives requiring an explicit decision, not parallel integrations.
 
 Observed source data, derived metrics, inferred tactical attributes, explicit neutral modelling assumptions and simulated outcomes must have distinct labels and provenance. A reported starting formation is not a verified current formation. No fabricated live information, player attributes or tactical observations may fill gaps.
+
+
+## Phase 4 owner-approved scope - 5 December 2026
+
+Phase 4 is authorized in parallel with independent Phase 3 frontend work. All formation, assignment, player instruction and team-control changes remain manual. P0 AI: context-aware diagnosis, grounded simulation explanation and graceful deterministic fallback. P1 read-only tactical review may be deferred. Former natural-language mutation and action-confirmation workflows are superseded; configuration by natural language is P2. AI cannot mutate state, change numbers or initiate simulations. Numerical engine authority, immutable opposition and prefix-only snapshots remain mandatory. No frontend edits, public deployment, paid expenditure or Phase 5 is authorized. Provider-backed external processing remains restricted pending applicable permissions.

@@ -7,7 +7,7 @@ A live-first, AI-powered football tactical sandbox for the Dream11 hiring assign
 Historical replay is a mandatory secondary experience and reliable demonstration mode, independent of live credentials, credits, outages or fixture availability. The total build budget is 36 hours; the absolute submission deadline and budget start time are not supplied.
 
 ## Current status
-Phase 2 backend is implemented and verified locally: PitchAPI transport, conservative live normalization, immutable server-owned snapshots, snapshot-backed simulation and credential-free local historical replay. Numerical equations and coefficients remain unchanged. See the [Phase 2 report](docs/backend/phase2-report.md) for tests, real-provider evidence and acceptance limits. Live discovery is explicitly partial because the provider date inventory misclassifies ongoing matches and no dedicated live-list route is documented. The real replay bundle stays ignored/local-only; a clean checkout has synthetic demos and an empty historical inventory until a validated permitted bundle is installed. No frontend, external AI or public deployment exists. Stop for Phase 2 review.
+Phase 2 backend is implemented and verified locally: PitchAPI transport, conservative live normalization, immutable server-owned snapshots, snapshot-backed simulation and credential-free local historical replay. Numerical equations and coefficients remain unchanged. See the [Phase 2 report](docs/backend/phase2-report.md) for tests, real-provider evidence and acceptance limits. Live discovery is explicitly partial because the provider date inventory misclassifies ongoing matches and no dedicated live-list route is documented. The real replay bundle stays ignored/local-only; a clean checkout has synthetic demos and an empty historical inventory until a validated permitted bundle is installed. Phase 4 read-only advisory AI backend is authorized in parallel with independently developed Phase 3 frontend. Public deployment remains unapproved.
 
 PitchAPI is the owner-approved primary provider for both live and historical match experiences. Provider-level usage permission is ESTABLISHED under [PitchAPI Terms of Use](https://pitchapi.dev/terms), version last updated 29 November 2026, verified 5 December 2026. The published grant covers commercial use, research, publishing, redistribution and derivative works without field-of-use limits or mandatory provider attribution. Independent third-party upstream rights verification has NOT been completed; that remains a separate residual uncertainty, not a reason to reopen provider selection or delay independent synthetic simulation.
 
@@ -16,9 +16,9 @@ Retain server-only credentials, ignored raw/local data, bounded requests, data m
 ## Planned architecture
 LiveMatchProvider / HistoricalMatchProvider -> validation and normalization -> immutable MatchState -> tactical interaction rules -> shared numerical simulation -> results and grounded AI explanations.
 
-AI interprets instructions and explains grounded evidence; it never generates numerical outcomes. A frozen branch never consumes subsequent real events. PitchAPI is the approved primary provider. Apify, Sportmonks and API-Football remain inactive alternatives. Provider approval does not imply production integration, full coverage or independent upstream clearance.
+AI advises on tactics and explains grounded evidence; users make all changes manually; it never generates numerical outcomes. A frozen branch never consumes subsequent real events. PitchAPI is the approved primary provider. Apify, Sportmonks and API-Football remain inactive alternatives. Provider approval does not imply production integration, full coverage or independent upstream clearance.
 
-Python 3.13/FastAPI/Pydantic and the standard-library numerical kernel are implemented. Next.js/React/TypeScript, a server-side AI adapter and deployment remain later-phase work. NumPy is unnecessary for the approved kernel and has not been added.
+Python 3.13/FastAPI/Pydantic and the standard-library numerical kernel are implemented. Next.js/React/TypeScript frontend work proceeds independently in Phase 3; Phase 4 adds a read-only server AI adapter. Deployment remains gated. NumPy is unnecessary for the approved kernel and has not been added.
 
 ## Documentation
 - [IDEA.md](IDEA.md): vision, rationale and decision history.
@@ -83,3 +83,24 @@ Reproduce hardening, original E01-E12 and benchmark reruns, candidate analysis a
 python -B -m scripts.feasibility.simulation.hardening
 ```
 Writes synthetic phase0d-results.json; original0C artifacts remain unchanged (legacy reruns use ignored tmp). Default compare() remains the legacy research model; explicit CandidateCoefficients and a trusted expected snapshot hash select synthetic-shot-0d.1. This is a reviewed-candidate boundary, not a production API. The earlier direct0C commands above overwrite0C artifacts if explicitly run; use hardening for preservation-aware comparisons.
+
+
+## Phase 4 owner-approved scope - 5 December 2026
+
+Phase 4 is authorized in parallel with independent Phase 3 frontend work. All formation, assignment, player instruction and team-control changes remain manual. P0 AI: context-aware diagnosis, grounded simulation explanation and graceful deterministic fallback. P1 read-only tactical review may be deferred. Former natural-language mutation and action-confirmation workflows are superseded; configuration by natural language is P2. AI cannot mutate state, change numbers or initiate simulations. Numerical engine authority, immutable opposition and prefix-only snapshots remain mandatory. No frontend edits, public deployment, paid expenditure or Phase 5 is authorized. Provider-backed external processing remains restricted pending applicable permissions.
+
+
+## Advisory AI backend (Phase 4)
+
+All tactical editing is manual. `GET /api/v1/ai/status`, `POST /api/v1/ai/diagnose` and `POST /api/v1/ai/explain` provide independent read-only panels. Diagnose accepts a stored snapshot ID or the explicit fictional `demo:S02` / `demo:S04` references. Simulation responses expose `X-XICraft-Simulation-Id`; retain that header to request an explanation. Existing simulation JSON and numerical behavior are preserved.
+
+AI starts disabled and requires no credentials for deterministic summaries. Configure server-only `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-20b`, `AI_ENABLED=true` and `AI_FREE_TIER_CONFIRMED=true` only after verifying unpaid project access. Optional settings are in `.env.example`. The six-attempt cap is process-local; the explicit smoke script additionally persists its six-attempt budget. No paid access is authorized. Provider-backed data always uses local deterministic summaries until external-processing permission is established; only exact authored fictional demos qualify for Groq. Groq prioritizes server-authored evidence rather than producing unrestricted prose.
+
+```powershell
+.venv/Scripts/python.exe -B scripts/run_tests.py
+.venv/Scripts/python.exe -B scripts/benchmark_ai.py
+# Optional, only with configured credentials and verified free-tier access:
+.venv/Scripts/python.exe -B scripts/smoke_groq.py --authorized-phase4
+```
+
+See the [AI API reference](docs/backend/ai-api-reference.md), [frontend handoff](docs/frontend/ai-integration-handoff.md) and [Phase 4 report](docs/backend/phase4-report.md). Real Groq smoke and quality remain pending when credentials are absent. No frontend source, public deployment or Phase 5 work is included.

@@ -1,0 +1,281 @@
+{
+  "headline": "Simulation explanation: hypothetical tactical trade-offs",
+  "sections": [
+    {
+      "section": "overall",
+      "items": [
+        {
+          "evidence_id": "E001",
+          "category": "simulated",
+          "team": "controlled",
+          "text": "The nominal analytical controlled-team win probability is decreased (-0.043697 percentage points). This is an uncalibrated hypothetical comparison.",
+          "source_fields": [
+            "explanation.analytical_delta_pp.win",
+            "baseline_plan",
+            "alternative_plan"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        },
+        {
+          "evidence_id": "E002",
+          "category": "simulated",
+          "team": "controlled",
+          "text": "Sampled controlled-team win/draw/loss probabilities: baseline 0.064000/0.207000/0.729000, alternative 0.064000/0.207000/0.729000. Sampling can hide tiny analytical differences; neither is an actual match forecast.",
+          "source_fields": [
+            "baseline.probabilities",
+            "alternative.probabilities"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "changes",
+      "items": [
+        {
+          "evidence_id": "E003",
+          "category": "derived",
+          "team": "controlled",
+          "text": "width 0.5 → 1. Opposition policy is unchanged.",
+          "source_fields": [
+            "explanation.tactical_changes",
+            "opposition_policy"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "attacking",
+      "items": [
+        {
+          "evidence_id": "E004",
+          "category": "simulated",
+          "team": "controlled",
+          "text": "The controlled team's expected remaining shots decreased (5.700000 → 5.679517); expected remaining goals decreased (0.570000 → 0.567952). Modelled chance quality 0.100000 → 0.100000.",
+          "source_fields": [
+            "explanation.baseline.parameters",
+            "explanation.alternative.parameters"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "defensive",
+      "items": [
+        {
+          "evidence_id": "E005",
+          "category": "simulated",
+          "team": "opposition",
+          "text": "The opposition team's expected remaining shots unchanged (5.700000 → 5.700000); expected remaining goals unchanged (0.570000 → 0.570000). Modelled chance quality 0.100000 → 0.100000.",
+          "source_fields": [
+            "explanation.baseline.parameters",
+            "explanation.alternative.parameters"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "trade_offs",
+      "items": [
+        {
+          "evidence_id": "E006",
+          "category": "assumed",
+          "team": "both",
+          "text": "Signed rule contributions describe modelling mechanisms, not measured causal effects. Both teams' opportunity and quality can respond while opposition policy stays fixed.",
+          "source_fields": [
+            "rule_ledger"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        },
+        {
+          "evidence_id": "E007",
+          "category": "simulated",
+          "team": "controlled",
+          "text": "C01: controlled log_rate contribution -0.003600. Conserved central, wide and box access interacts with the fixed block; defensive cover protects chance quality.",
+          "source_fields": [
+            "rule_ledger"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "sensitivity",
+      "items": [
+        {
+          "evidence_id": "E008",
+          "category": "simulated",
+          "team": "controlled",
+          "text": "The win-difference direction is stable within the tested coefficient perturbations. Tested range [-0.054583, -0.032796] percentage points. This is an engineering sensitivity range, not a calibrated confidence interval or statistical significance test.",
+          "source_fields": [
+            "explanation.sensitivity.win"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "experiments",
+      "items": [
+        {
+          "evidence_id": "E009",
+          "category": "assumed",
+          "team": "controlled",
+          "text": "Manually change one tactical intention at a time and compare attacking access with defensive exposure. Keep the checkpoint fixed; use the effect ledger and sensitivity before treating a nominal gain as useful.",
+          "source_fields": [
+            "explanation.tactical_changes",
+            "rule_ledger",
+            "explanation.sensitivity"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "limitations",
+      "items": [
+        {
+          "evidence_id": "E010",
+          "category": "assumed",
+          "team": "none",
+          "text": "Uncalibrated illustrative coefficients, baseline priors and constant-rate continuation cannot establish what would happen in the actual match. Fixed opposition omits manager adaptation; sampled timelines are hypothetical and contain no actual future events.",
+          "source_fields": [
+            "explanation.assumptions",
+            "explanation.limitations",
+            "opposition_policy"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        },
+        {
+          "evidence_id": "E011",
+          "category": "unknown",
+          "team": "none",
+          "text": "Missing and partial checkpoint evidence remains missing; additional simulation runs reduce Monte Carlo error, not structural model uncertainty.",
+          "source_fields": [
+            "explanation.missing_evidence",
+            "paired_delta_mc_se_pp"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "analysis_type": "explanation",
+    "response_source": "deterministic",
+    "model_identifier": null,
+    "prompt_version": "explanation-selection-v1",
+    "snapshot_id": "S02-synthetic",
+    "controlled_team_id": "Aster",
+    "simulation_id": "simulation-37d631e0d0c7195ce74ee68b44d60cc7c60bddbfdf747451816e23c5cf6e8884",
+    "evidence_hash": "a4e20d8d730d771d0fa62f62f8ebe83c722dab8c66395e6a1e4d59d2d384cc7a",
+    "generated_at_utc": "2026-12-05T14:46:58.872707Z",
+    "fallback_used": true,
+    "fallback_reason": "disabled",
+    "cached": false,
+    "limitations": [
+      "AI selects and orders server-authored evidence; no unrestricted generated prose.",
+      "Selection relevance can be imperfect; grounding checks do not validate football expertise.",
+      "Numerical model is uncalibrated; all tactical changes remain manual."
+    ],
+    "timings_ms": {
+      "evidence": 1.808000000892207,
+      "prompt": 0.0,
+      "provider": 0.0,
+      "parse": 0.0,
+      "grounding": 0.0,
+      "total": 2.132599998731166
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "recorded_at_utc": "2026-12-05T14:46:58.931059+00:00",
+  "provider_requests": 0,
+  "external_provider_latency": null,
+  "scope": "Local synthetic fixtures; mocked generation is not real LLM latency or tactical quality.",
+  "measurements": {
+    "diagnosis_evidence": {
+      "median_ms": 0.09359998512081802,
+      "min_ms": 0.09190000128000975,
+      "max_ms": 0.14290001126937568,
+      "n": 7
+    },
+    "explanation_evidence": {
+      "median_ms": 0.07759997970424592,
+      "min_ms": 0.07700000423938036,
+      "max_ms": 0.14069999451749027,
+      "n": 7
+    },
+    "prompt": {
+      "median_ms": 0.060600024880841374,
+      "min_ms": 0.05900001269765198,
+      "max_ms": 0.07819998427294195,
+      "n": 7
+    },
+    "parse": {
+      "median_ms": 0.009500014130026102,
+      "min_ms": 0.009099981980398297,
+      "max_ms": 0.017499987734481692,
+      "n": 7
+    },
+    "grounding": {
+      "median_ms": 0.006799993570894003,
+      "min_ms": 0.006599992047995329,
+      "max_ms": 0.011500000255182385,
+      "n": 7
+    },
+    "deterministic_fallback": {
+      "median_ms": 0.2840999804902822,
+      "min_ms": 0.27840002439916134,
+      "max_ms": 0.3285999991931021,
+      "n": 7
+    },
+    "mocked_provider_end_to_end": {
+      "median_ms": 0.8882999827619642,
+      "min_ms": 0.8580999856349081,
+      "max_ms": 0.9655999892856926,
+      "n": 7
+    },
+    "cached_analysis": {
+      "median_ms": 0.1244999875780195,
+      "min_ms": 0.12039998546242714,
+      "max_ms": 0.13780000153928995,
+      "n": 7
+    },
+    "simulation_result_retention": {
+      "median_ms": 0.26530001196078956,
+      "min_ms": 0.25590002769604325,
+      "max_ms": 0.47920001088641584,
+      "n": 7
+    },
+    "numerical_service_2000_runs": {
+      "median_ms": 85.61789998202585,
+      "min_ms": 85.00659998389892,
+      "max_ms": 86.25829999800771,
+      "n": 5
+    },
+    "in_process_http_diagnosis_fallback": {
+      "median_ms": 3.811000002315268,
+      "min_ms": 3.2942000252660364,
+      "max_ms": 4.189300001598895,
+      "n": 7
+    },
+    "in_process_http_explanation_fallback": {
+      "median_ms": 3.6250000121071935,
+      "min_ms": 3.130299999611452,
+      "max_ms": 4.299399995943531,
+      "n": 7
+    }
+  }
+}

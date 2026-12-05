@@ -1,0 +1,269 @@
+{
+  "headline": "Tactical briefing: explore the trade-offs manually",
+  "sections": [
+    {
+      "section": "situation",
+      "items": [
+        {
+          "evidence_id": "E001",
+          "category": "synthetic",
+          "team": "both",
+          "text": "The controlled team is trailing, 0–1, at minute 45 (HT). The model uses 45 remaining regulation minutes.",
+          "source_fields": [
+            "score",
+            "minute",
+            "period",
+            "remaining_minutes"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently constructed synthetic fixture",
+              "evidence_ids": [],
+              "method": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "observations",
+      "items": [
+        {
+          "evidence_id": "E002",
+          "category": "synthetic",
+          "team": "controlled",
+          "text": "The controlled team has 6 checkpoint shots.",
+          "source_fields": [
+            "teams.controlled.evidence.shots"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        },
+        {
+          "evidence_id": "E005",
+          "category": "synthetic",
+          "team": "opposition",
+          "text": "The opposition team has 6 checkpoint shots.",
+          "source_fields": [
+            "teams.opposition.evidence.shots"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        },
+        {
+          "evidence_id": "E003",
+          "category": "synthetic",
+          "team": "controlled",
+          "text": "The controlled team's reported starting formation is 4-3-3. This does not establish its current formation.",
+          "source_fields": [
+            "teams.controlled.starting_formation"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        },
+        {
+          "evidence_id": "E004",
+          "category": "synthetic",
+          "team": "controlled",
+          "text": "The controlled team's supplied checkpoint shot-quality sum is 0.6 across 6 covered shots; coverage is not assumed complete.",
+          "source_fields": [
+            "teams.controlled.evidence.quality_sum",
+            "teams.controlled.evidence.shots_with_quality"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        },
+        {
+          "evidence_id": "E006",
+          "category": "synthetic",
+          "team": "opposition",
+          "text": "The opposition team's reported starting formation is 4-3-3. This does not establish its current formation.",
+          "source_fields": [
+            "teams.opposition.starting_formation"
+          ],
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "problems",
+      "items": [
+        {
+          "evidence_id": "E008",
+          "category": "derived",
+          "team": "controlled",
+          "text": "Chasing the score creates a reason to investigate attacking access, but committing resources can reduce defensive cover.",
+          "source_fields": [
+            "score",
+            "rules.C01",
+            "rules.C02"
+          ],
+          "provenance": []
+        }
+      ]
+    },
+    {
+      "section": "considerations",
+      "items": [
+        {
+          "evidence_id": "E009",
+          "category": "assumed",
+          "team": "controlled",
+          "text": "Manually compare a central-versus-wide resource balance. More width can take resources away from central and box access; it is not universally beneficial.",
+          "source_fields": [
+            "rules.C01",
+            "model.role_budget"
+          ],
+          "provenance": []
+        },
+        {
+          "evidence_id": "E010",
+          "category": "derived",
+          "team": "controlled",
+          "text": "The original model plan 4-3-3 allocates cover 0.360, central 0.250, wide 0.210 and box 0.180 of its conserved outfield resource budget. These are derived role assumptions, not observed player movement. Forward instructions transfer resources into the box and can reduce cover.",
+          "source_fields": [
+            "teams.controlled.original_plan",
+            "model.role_budget"
+          ],
+          "provenance": []
+        },
+        {
+          "evidence_id": "E011",
+          "category": "assumed",
+          "team": "opposition",
+          "text": "The model's opposition width profile is compact. Investigate wide access while retaining box support; compactness is a modelling input, not a verified current defensive observation.",
+          "source_fields": [
+            "teams.opposition.profile.defensive_width",
+            "rules.C01"
+          ],
+          "provenance": []
+        },
+        {
+          "evidence_id": "E012",
+          "category": "assumed",
+          "team": "opposition",
+          "text": "The assumed opposition buildup is relatively short: extra pressure has a positive shot-access channel, with escape and exposure costs still possible. This is a rule interpretation, not observed pressing performance.",
+          "source_fields": [
+            "teams.opposition.original_plan.tactics.directness",
+            "rules.C03"
+          ],
+          "provenance": []
+        }
+      ]
+    },
+    {
+      "section": "risks",
+      "items": [
+        {
+          "evidence_id": "E013",
+          "category": "assumed",
+          "team": "both",
+          "text": "Pressing interacts with opposition directness; higher tempo can trade chance quality for attacking commitment. Current pressing effectiveness and player performance are not established by these inputs.",
+          "source_fields": [
+            "rules.C02",
+            "rules.C03"
+          ],
+          "provenance": []
+        }
+      ]
+    },
+    {
+      "section": "missing",
+      "items": [
+        {
+          "evidence_id": "E014",
+          "category": "unknown",
+          "team": "none",
+          "text": "Verified current formations, tracking-based pressing effectiveness and player performance assessments are unavailable. No future continuation is used.",
+          "source_fields": [
+            "teams.current_formation_status",
+            "missing_data"
+          ],
+          "provenance": []
+        }
+      ]
+    },
+    {
+      "section": "assumptions",
+      "items": [
+        {
+          "evidence_id": "E015",
+          "category": "assumed",
+          "team": "opposition",
+          "text": "Opposition defensive width 0.1 and counter threat 0.3 are assumed inputs. Both policies use uncalibrated tactical rules; the opposition policy remains fixed. Regulation duration omits stoppage time.",
+          "source_fields": [
+            "teams.opposition.profile",
+            "model.regulation_policy",
+            "model.coefficients"
+          ],
+          "provenance": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "analysis_type": "diagnosis",
+    "response_source": "deterministic",
+    "model_identifier": null,
+    "prompt_version": "diagnosis-selection-v1",
+    "snapshot_id": "demo:S02",
+    "controlled_team_id": "Aster",
+    "simulation_id": null,
+    "evidence_hash": "dbb8fc5e518a369f528e4604dcd732dc2dd060a488eb991f797b38deb35ba7d9",
+    "generated_at_utc": "2026-12-05T14:46:58.774608Z",
+    "fallback_used": true,
+    "fallback_reason": "disabled",
+    "cached": false,
+    "limitations": [
+      "AI selects and orders server-authored evidence; no unrestricted generated prose.",
+      "Selection relevance can be imperfect; grounding checks do not validate football expertise.",
+      "Numerical model is uncalibrated; all tactical changes remain manual."
+    ],
+    "timings_ms": {
+      "evidence": 1.189000002341345,
+      "prompt": 0.0,
+      "provider": 0.0,
+      "parse": 0.0,
+      "grounding": 0.0,
+      "total": 1.5505999908782542
+    }
+  }
+}
