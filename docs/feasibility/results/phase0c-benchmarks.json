@@ -1,0 +1,125 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "os": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "logical_cpus": 16,
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "dependencies": "Python standard library only"
+  },
+  "method": "Full compare(), including validation, rules, paired sampling, analytical reference and provenance hashes; no disk result writes in timed block.",
+  "warmup_runs": 100,
+  "benchmarks": [
+    {
+      "runs": 500,
+      "repeats": 5,
+      "seconds": [
+        0.042927300004521385,
+        0.032720499992137775,
+        0.026697599998442456,
+        0.0266082999878563,
+        0.027112299998407252
+      ],
+      "median_seconds": 0.027112299998407252,
+      "range_seconds": [
+        0.0266082999878563,
+        0.042927300004521385
+      ],
+      "alternative_wdl": {
+        "win": 0.246,
+        "draw": 0.38,
+        "loss": 0.374
+      },
+      "error_vs_analytical": {
+        "win": -0.0016626383338700645,
+        "draw": 0.040243545373991496,
+        "loss": -0.038580907040121404
+      },
+      "mc_se": {
+        "win": 0.019260529587734602,
+        "draw": 0.021707141681944216,
+        "loss": 0.021639038795658184
+      },
+      "paired_delta_mc_se_pp": {
+        "win": 1.501875914489959,
+        "draw": 2.1427044510919977,
+        "loss": 1.700736608067234
+      }
+    },
+    {
+      "runs": 2000,
+      "repeats": 5,
+      "seconds": [
+        0.09400969999842346,
+        0.0932114999886835,
+        0.09094019999611191,
+        0.10235169999941718,
+        0.09496059999219142
+      ],
+      "median_seconds": 0.09400969999842346,
+      "range_seconds": [
+        0.09094019999611191,
+        0.10235169999941718
+      ],
+      "alternative_wdl": {
+        "win": 0.232,
+        "draw": 0.362,
+        "loss": 0.406
+      },
+      "error_vs_analytical": {
+        "win": -0.01566263833387005,
+        "draw": 0.02224354537399148,
+        "loss": -0.006580907040121375
+      },
+      "mc_se": {
+        "win": 0.009438643970401681,
+        "draw": 0.010746069048726608,
+        "loss": 0.010980983562504773
+      },
+      "paired_delta_mc_se_pp": {
+        "win": 0.7640422961558854,
+        "draw": 1.1261762235295245,
+        "loss": 0.9005695490945594
+      }
+    },
+    {
+      "runs": 10000,
+      "repeats": 5,
+      "seconds": [
+        0.510503500001505,
+        0.4507780999992974,
+        0.4342077000037534,
+        0.423142799991183,
+        0.44749920000322163
+      ],
+      "median_seconds": 0.44749920000322163,
+      "range_seconds": [
+        0.423142799991183,
+        0.510503500001505
+      ],
+      "alternative_wdl": {
+        "win": 0.2439,
+        "draw": 0.3443,
+        "loss": 0.4118
+      },
+      "error_vs_analytical": {
+        "win": -0.0037626383338700553,
+        "draw": 0.004543545373991487,
+        "loss": -0.0007809070401214036
+      },
+      "mc_se": {
+        "win": 0.004294331030556447,
+        "draw": 0.0047513946373670115,
+        "loss": 0.004921592831594259
+      },
+      "paired_delta_mc_se_pp": {
+        "win": 0.35213440596452145,
+        "draw": 0.5062240771453173,
+        "loss": 0.39674108729628055
+      }
+    }
+  ],
+  "provisional_runs": 2000,
+  "target_pass": true
+}

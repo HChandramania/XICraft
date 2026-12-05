@@ -1,0 +1,122 @@
+{
+  "recorded_at_utc": "2026-12-05T12:21:28.023255+00:00",
+  "python": "3.13.15",
+  "runs": 2000,
+  "seed": 20261205,
+  "metrics": {
+    "historical_load": {
+      "samples_seconds": [
+        0.00235499998962041,
+        0.0034730999905150384,
+        0.002862599998479709,
+        0.0021407000022009015,
+        0.002165700003388338
+      ],
+      "median_seconds": 0.00235499998962041,
+      "min_seconds": 0.0021407000022009015,
+      "max_seconds": 0.0034730999905150384
+    },
+    "historical_context_retrieval": {
+      "samples_seconds": [
+        2.5999906938523054e-06,
+        8.00006091594696e-07,
+        3.00002284348011e-07,
+        2.00001522898674e-07,
+        1.9998697098344564e-07
+      ],
+      "median_seconds": 3.00002284348011e-07,
+      "min_seconds": 1.9998697098344564e-07,
+      "max_seconds": 2.5999906938523054e-06
+    },
+    "snapshot_creation": {
+      "samples_seconds": [
+        0.0014507000014418736,
+        0.0013659999967785552,
+        0.0012489000073401257,
+        0.0021195000008447096,
+        0.002494000000297092
+      ],
+      "median_seconds": 0.0014507000014418736,
+      "min_seconds": 0.0012489000073401257,
+      "max_seconds": 0.002494000000297092
+    },
+    "snapshot_retrieval": {
+      "samples_seconds": [
+        1.8799997633323073e-05,
+        8.999995770864189e-06,
+        3.300010575912893e-06,
+        2.8999929782003164e-06,
+        3.2999960239976645e-06
+      ],
+      "median_seconds": 3.300010575912893e-06,
+      "min_seconds": 2.8999929782003164e-06,
+      "max_seconds": 1.8799997633323073e-05
+    },
+    "snapshot_simulation_service": {
+      "samples_seconds": [
+        0.11928079999051988,
+        0.1094677000073716,
+        0.10958420000679325,
+        0.11098090000450611,
+        0.11304789999849163
+      ],
+      "median_seconds": 0.11098090000450611,
+      "min_seconds": 0.1094677000073716,
+      "max_seconds": 0.11928079999051988
+    },
+    "snapshot_simulation_http": {
+      "samples_seconds": [
+        0.1160741999919992,
+        0.12535630000638776,
+        0.1520195000048261,
+        0.14416089998849202,
+        0.13276110000151675
+      ],
+      "median_seconds": 0.13276110000151675,
+      "min_seconds": 0.1160741999919992,
+      "max_seconds": 0.1520195000048261
+    },
+    "historical_context_http": {
+      "samples_seconds": [
+        0.0043664999975590035,
+        0.003453299999819137,
+        0.003964600007748231,
+        0.0041702000016812235,
+        0.003256099997088313
+      ],
+      "median_seconds": 0.003964600007748231,
+      "min_seconds": 0.003256099997088313,
+      "max_seconds": 0.0043664999975590035
+    },
+    "snapshot_creation_http": {
+      "samples_seconds": [
+        0.005720899993320927,
+        0.0058099000016227365,
+        0.005542499988223426,
+        0.005147700008819811,
+        0.006915799996932037
+      ],
+      "median_seconds": 0.005720899993320927,
+      "min_seconds": 0.005147700008819811,
+      "max_seconds": 0.006915799996932037
+    }
+  },
+  "smoke": {
+    "/health": 200,
+    "/docs": 200,
+    "/openapi.json": 200,
+    "/api/v1/matches/live": 200,
+    "/api/v1/matches/historical": 200,
+    "/api/v1/matches/historical/universitario-huancayo-ht": 200,
+    "snapshot_create": 200,
+    "snapshot_get": 200,
+    "snapshot_validate": 200,
+    "snapshot_simulation": 200
+  },
+  "provider_requests": 0,
+  "notes": [
+    "Five local repetitions per measurement; no hosted latency guarantee.",
+    "Real local replay data and API examples remain ignored and local-only.",
+    "Provider disabled; real Uvicorn ephemeral loopback HTTP with lifespan startup/shutdown."
+  ]
+}

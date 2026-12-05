@@ -1,0 +1,1861 @@
+{
+  "schema_version": "simulation-result-v1",
+  "model_version": "xicraft-experimental-v1",
+  "snapshot_id": "S02-synthetic",
+  "snapshot_hash": "f0a815816e3e28bde1d0dc21a999fcd6a896c0b46fe75c9ca8f5065555436bdf",
+  "synthetic": true,
+  "snapshot_authority": "client-submitted synthetic; not provider-verified",
+  "source_type": "synthetic",
+  "seed": 20261205,
+  "runs": 2000,
+  "context": {
+    "controlled_team_id": "Aster",
+    "opposition_team_id": "Birch",
+    "initial_score": [
+      0,
+      1
+    ],
+    "intervention_minute": 45.0,
+    "horizon_minutes": 45.0
+  },
+  "team_order": [
+    "Aster",
+    "Birch"
+  ],
+  "baseline_plan": {
+    "formation": "4-3-3",
+    "assignments": [
+      {
+        "slot": 0,
+        "player_id": "Aster-fictional-00"
+      },
+      {
+        "slot": 1,
+        "player_id": "Aster-fictional-01"
+      },
+      {
+        "slot": 2,
+        "player_id": "Aster-fictional-02"
+      },
+      {
+        "slot": 3,
+        "player_id": "Aster-fictional-03"
+      },
+      {
+        "slot": 4,
+        "player_id": "Aster-fictional-04"
+      },
+      {
+        "slot": 5,
+        "player_id": "Aster-fictional-05"
+      },
+      {
+        "slot": 6,
+        "player_id": "Aster-fictional-06"
+      },
+      {
+        "slot": 7,
+        "player_id": "Aster-fictional-07"
+      },
+      {
+        "slot": 8,
+        "player_id": "Aster-fictional-08"
+      },
+      {
+        "slot": 9,
+        "player_id": "Aster-fictional-09"
+      },
+      {
+        "slot": 10,
+        "player_id": "Aster-fictional-10"
+      }
+    ],
+    "tactics": {
+      "mentality": 0.5,
+      "pressing": 0.5,
+      "line": 0.5,
+      "width": 0.5,
+      "tempo": 0.5,
+      "directness": 0.5
+    },
+    "instructions": []
+  },
+  "alternative_plan": {
+    "formation": "4-3-3",
+    "assignments": [
+      {
+        "slot": 0,
+        "player_id": "Aster-fictional-00"
+      },
+      {
+        "slot": 1,
+        "player_id": "Aster-fictional-01"
+      },
+      {
+        "slot": 2,
+        "player_id": "Aster-fictional-02"
+      },
+      {
+        "slot": 3,
+        "player_id": "Aster-fictional-03"
+      },
+      {
+        "slot": 4,
+        "player_id": "Aster-fictional-04"
+      },
+      {
+        "slot": 5,
+        "player_id": "Aster-fictional-05"
+      },
+      {
+        "slot": 6,
+        "player_id": "Aster-fictional-06"
+      },
+      {
+        "slot": 7,
+        "player_id": "Aster-fictional-07"
+      },
+      {
+        "slot": 8,
+        "player_id": "Aster-fictional-08"
+      },
+      {
+        "slot": 9,
+        "player_id": "Aster-fictional-09"
+      },
+      {
+        "slot": 10,
+        "player_id": "Aster-fictional-10"
+      }
+    ],
+    "tactics": {
+      "mentality": 0.5,
+      "pressing": 0.5,
+      "line": 0.5,
+      "width": 1,
+      "tempo": 0.5,
+      "directness": 0.5
+    },
+    "instructions": []
+  },
+  "opposition_policy": {
+    "team_id": "Birch",
+    "fixed_plan": {
+      "formation": "4-3-3",
+      "assignments": [
+        {
+          "slot": 0,
+          "player_id": "Birch-fictional-00"
+        },
+        {
+          "slot": 1,
+          "player_id": "Birch-fictional-01"
+        },
+        {
+          "slot": 2,
+          "player_id": "Birch-fictional-02"
+        },
+        {
+          "slot": 3,
+          "player_id": "Birch-fictional-03"
+        },
+        {
+          "slot": 4,
+          "player_id": "Birch-fictional-04"
+        },
+        {
+          "slot": 5,
+          "player_id": "Birch-fictional-05"
+        },
+        {
+          "slot": 6,
+          "player_id": "Birch-fictional-06"
+        },
+        {
+          "slot": 7,
+          "player_id": "Birch-fictional-07"
+        },
+        {
+          "slot": 8,
+          "player_id": "Birch-fictional-08"
+        },
+        {
+          "slot": 9,
+          "player_id": "Birch-fictional-09"
+        },
+        {
+          "slot": 10,
+          "player_id": "Birch-fictional-10"
+        }
+      ],
+      "tactics": {
+        "mentality": 0.3,
+        "pressing": 0.3,
+        "line": 0.2,
+        "width": 0.3,
+        "tempo": 0.3,
+        "directness": 0.2
+      },
+      "instructions": []
+    },
+    "attributes": {
+      "defensive_width": 0.1,
+      "counter_threat": 0.3,
+      "status": "assumed"
+    },
+    "provenance": [
+      {
+        "field": "*",
+        "category": "synthetic",
+        "source_ref": "independently authored fictional fixture",
+        "evidence_ids": [],
+        "method": "All child fields synthetic; role eligibility is a broad development assumption."
+      }
+    ]
+  },
+  "baseline": {
+    "probabilities": {
+      "win": 0.064,
+      "draw": 0.207,
+      "loss": 0.729
+    },
+    "probability_mc_se": {
+      "win": 0.005472842040475863,
+      "draw": 0.00905955296910394,
+      "loss": 0.009938787652425219
+    },
+    "parameters": [
+      {
+        "team_id": "Aster",
+        "shots_per_minute": 0.12666666666666665,
+        "quality": 0.1,
+        "horizon": 45.0,
+        "provenance": [
+          "shrinkage; prior assumed, not calibrated",
+          "synthetic shot count (zero retained) with assumed pseudo-exposure"
+        ],
+        "expected_remaining_shots": 5.699999999999999,
+        "expected_remaining_goals": 0.57,
+        "sample_mean_remaining_shots": 5.632,
+        "sample_mean_remaining_goals": 0.558,
+        "expected_final_goals": 0.57
+      },
+      {
+        "team_id": "Birch",
+        "shots_per_minute": 0.12666666666666665,
+        "quality": 0.1,
+        "horizon": 45.0,
+        "provenance": [
+          "shrinkage; prior assumed, not calibrated",
+          "synthetic shot count (zero retained) with assumed pseudo-exposure"
+        ],
+        "expected_remaining_shots": 5.699999999999999,
+        "expected_remaining_goals": 0.57,
+        "sample_mean_remaining_shots": 5.6935,
+        "sample_mean_remaining_goals": 0.5685,
+        "expected_final_goals": 1.5699999999999998
+      }
+    ],
+    "final_score_distribution": {
+      "0-1": 0.3315,
+      "0-2": 0.1795,
+      "0-3": 0.0505,
+      "0-4": 0.0105,
+      "0-5": 0.0005,
+      "1-1": 0.174,
+      "1-2": 0.107,
+      "1-3": 0.028,
+      "1-4": 0.0065,
+      "2-1": 0.0485,
+      "2-2": 0.0315,
+      "2-3": 0.0125,
+      "2-4": 0.0025,
+      "3-1": 0.0095,
+      "3-2": 0.005,
+      "3-3": 0.0015,
+      "4-1": 0.0005,
+      "5-1": 0.0005
+    },
+    "representative_run_index": 0,
+    "representative_timeline": [
+      {
+        "minute": 45.03125737927042,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 49.871677062069224,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 59.77931918603866,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 66.00450359120953,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 66.55126240924228,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 73.22250887779077,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 74.67633764435834,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 76.4872710332846,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 78.28862553685053,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 85.99845670503517,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      }
+    ],
+    "representative_final_score": [
+      0,
+      1
+    ]
+  },
+  "alternative": {
+    "probabilities": {
+      "win": 0.064,
+      "draw": 0.207,
+      "loss": 0.729
+    },
+    "probability_mc_se": {
+      "win": 0.005472842040475863,
+      "draw": 0.00905955296910394,
+      "loss": 0.009938787652425219
+    },
+    "parameters": [
+      {
+        "team_id": "Aster",
+        "shots_per_minute": 0.12621148648259248,
+        "quality": 0.1,
+        "horizon": 45.0,
+        "provenance": [
+          "shrinkage; prior assumed, not calibrated",
+          "synthetic shot count (zero retained) with assumed pseudo-exposure"
+        ],
+        "expected_remaining_shots": 5.679516891716662,
+        "expected_remaining_goals": 0.5679516891716662,
+        "sample_mean_remaining_shots": 5.614,
+        "sample_mean_remaining_goals": 0.558,
+        "expected_final_goals": 0.5679516891716662
+      },
+      {
+        "team_id": "Birch",
+        "shots_per_minute": 0.12666666666666665,
+        "quality": 0.1,
+        "horizon": 45.0,
+        "provenance": [
+          "shrinkage; prior assumed, not calibrated",
+          "synthetic shot count (zero retained) with assumed pseudo-exposure"
+        ],
+        "expected_remaining_shots": 5.699999999999999,
+        "expected_remaining_goals": 0.57,
+        "sample_mean_remaining_shots": 5.6935,
+        "sample_mean_remaining_goals": 0.5685,
+        "expected_final_goals": 1.5699999999999998
+      }
+    ],
+    "final_score_distribution": {
+      "0-1": 0.3315,
+      "0-2": 0.1795,
+      "0-3": 0.0505,
+      "0-4": 0.0105,
+      "0-5": 0.0005,
+      "1-1": 0.174,
+      "1-2": 0.107,
+      "1-3": 0.028,
+      "1-4": 0.0065,
+      "2-1": 0.0485,
+      "2-2": 0.0315,
+      "2-3": 0.0125,
+      "2-4": 0.0025,
+      "3-1": 0.0095,
+      "3-2": 0.005,
+      "3-3": 0.0015,
+      "4-1": 0.0005,
+      "5-1": 0.0005
+    },
+    "representative_run_index": 0,
+    "representative_timeline": [
+      {
+        "minute": 45.03125737927042,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 49.871677062069224,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 59.77931918603866,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 66.00450359120953,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 66.55126240924228,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 73.22250887779077,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 74.67633764435834,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 76.4872710332846,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 78.28862553685053,
+        "team_id": "Aster",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      },
+      {
+        "minute": 85.99845670503517,
+        "team_id": "Birch",
+        "event_type": "shot",
+        "goal": false,
+        "quality": 0.1,
+        "running_score": [
+          0,
+          1
+        ]
+      }
+    ],
+    "representative_final_score": [
+      0,
+      1
+    ]
+  },
+  "probability_delta_pp": {
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 0.0
+  },
+  "paired_delta_mc_se_pp": {
+    "win": 0.0,
+    "draw": 0.0,
+    "loss": 0.0
+  },
+  "rule_ledger": [
+    {
+      "rule_id": "C01",
+      "team_id": "Aster",
+      "variable": "log_rate",
+      "baseline_term": 0.24480000000000002,
+      "alternative_term": 0.24120000000000003,
+      "contribution": -0.003599999999999992,
+      "triggering_conditions": "own={'mentality': 0.5, 'pressing': 0.5, 'line': 0.5, 'width': 1, 'tempo': 0.5, 'directness': 0.5}; rival={'mentality': 0.3, 'pressing': 0.3, 'line': 0.2, 'width': 0.3, 'tempo': 0.3, 'directness': 0.2}; own_features={'cover': 0.36000000000000004, 'central': 0.1875, 'wide': 0.3175, 'box': 0.135}; rival_profile={'defensive_width': 0.1, 'counter_threat': 0.3}",
+      "explanation": "Conserved central/wide/box resources face the fixed block; cover protects the other team's quality.",
+      "status": "uncalibrated modelling hypothesis"
+    }
+  ],
+  "analytical_baseline": {
+    "win": 0.07020170027295064,
+    "draw": 0.2135586998125478,
+    "loss": 0.7162395999145016,
+    "truncated_tail_bound": 1.270095140171179e-13,
+    "final_score_distribution": {
+      "0-1": 0.3198190218163039,
+      "0-2": 0.1822968424352932,
+      "0-3": 0.05195460009405856,
+      "0-4": 0.009871374017871127,
+      "0-5": 0.0014066707975466353,
+      "0-6": 0.0001603604709203164,
+      "0-7": 1.523424473743006e-05,
+      "0-8": 1.2405027857621618e-06,
+      "0-9": 8.838582348555402e-08,
+      "0-10": 5.597768820751754e-09,
+      "0-11": 3.1907282278284994e-10,
+      "0-12": 1.6533773544202222e-11,
+      "0-13": 7.853542433496055e-13,
+      "1-1": 0.1822968424352932,
+      "1-2": 0.10390920018811713,
+      "1-3": 0.02961412205361338,
+      "1-4": 0.005626683190186542,
+      "1-5": 0.0008018023546015822,
+      "1-6": 9.140546842458036e-05,
+      "1-7": 8.683519500335133e-06,
+      "1-8": 7.070865878844322e-07,
+      "1-9": 5.0379919386765794e-08,
+      "1-10": 3.1907282278284995e-09,
+      "1-11": 1.8187150898622444e-10,
+      "1-12": 9.424250920195265e-12,
+      "1-13": 4.4765191870927515e-13,
+      "2-1": 0.05195460009405856,
+      "2-2": 0.02961412205361338,
+      "2-3": 0.008440024785279812,
+      "2-4": 0.0016036047092031645,
+      "2-5": 0.0002285136710614509,
+      "2-6": 2.6050558501005402e-05,
+      "2-7": 2.474803057595513e-06,
+      "2-8": 2.0151967754706318e-07,
+      "2-9": 1.435827702522825e-08,
+      "2-10": 9.093575449311223e-10,
+      "2-11": 5.1833380061073966e-11,
+      "2-12": 2.685911512255651e-12,
+      "2-13": 1.275807968321434e-13,
+      "3-1": 0.009871374017871127,
+      "3-2": 0.005626683190186542,
+      "3-3": 0.0016036047092031645,
+      "3-4": 0.00030468489474860127,
+      "3-5": 4.3417597501675674e-05,
+      "3-6": 4.9496061151910265e-06,
+      "3-7": 4.702125809431475e-07,
+      "3-8": 3.828873873394201e-08,
+      "3-9": 2.7280726347933677e-09,
+      "3-10": 1.7277793353691325e-10,
+      "3-11": 9.848342211604054e-12,
+      "3-12": 5.103231873285737e-13,
+      "3-13": 2.4240351398107247e-14,
+      "4-1": 0.0014066707975466353,
+      "4-2": 0.0008018023546015822,
+      "4-3": 0.0002285136710614509,
+      "4-4": 4.3417597501675674e-05,
+      "4-5": 6.187007643988782e-06,
+      "4-6": 7.053188714147211e-07,
+      "4-7": 6.700529278439851e-08,
+      "4-8": 5.456145269586735e-09,
+      "4-9": 3.887503504580548e-10,
+      "4-10": 2.4620855529010133e-11,
+      "4-11": 1.4033887651535775e-12,
+      "4-12": 7.272105419432173e-14,
+      "4-13": 3.4542500742302824e-15,
+      "5-1": 0.0001603604709203164,
+      "5-2": 9.140546842458036e-05,
+      "5-3": 2.6050558501005402e-05,
+      "5-4": 4.9496061151910265e-06,
+      "5-5": 7.053188714147211e-07,
+      "5-6": 8.04063513412782e-08,
+      "5-7": 7.63860337742143e-09,
+      "5-8": 6.220005607328876e-10,
+      "5-9": 4.4317539952218245e-11,
+      "5-10": 2.806777530307155e-12,
+      "5-11": 1.599863192275078e-13,
+      "5-12": 8.290200178152676e-15,
+      "5-13": 3.9378450846225213e-16,
+      "6-1": 1.523424473743006e-05,
+      "6-2": 8.683519500335133e-06,
+      "6-3": 2.474803057595513e-06,
+      "6-4": 4.702125809431475e-07,
+      "6-5": 6.700529278439851e-08,
+      "6-6": 7.63860337742143e-09,
+      "6-7": 7.256673208550357e-10,
+      "6-8": 5.909005326962433e-11,
+      "6-9": 4.210166295460733e-12,
+      "6-10": 2.666438653791797e-13,
+      "6-11": 1.519870032661324e-14,
+      "6-12": 7.875690169245043e-16,
+      "6-13": 3.7409528303913954e-17,
+      "7-1": 1.2405027857621618e-06,
+      "7-2": 7.070865878844322e-07,
+      "7-3": 2.0151967754706318e-07,
+      "7-4": 3.828873873394201e-08,
+      "7-5": 5.456145269586735e-09,
+      "7-6": 6.220005607328876e-10,
+      "7-7": 5.909005326962433e-11,
+      "7-8": 4.811618623383694e-12,
+      "7-9": 3.4282782691608823e-13,
+      "7-10": 2.1712429038018916e-14,
+      "7-11": 1.237608455167078e-15,
+      "7-12": 6.413061994956676e-17,
+      "7-13": 3.046204447604421e-18,
+      "8-1": 8.838582348555402e-08,
+      "8-2": 5.0379919386765794e-08,
+      "8-3": 1.435827702522825e-08,
+      "8-4": 2.7280726347933677e-09,
+      "8-5": 3.887503504580548e-10,
+      "8-6": 4.4317539952218245e-11,
+      "8-7": 4.210166295460733e-12,
+      "8-8": 3.4282782691608823e-13,
+      "8-9": 2.4426482667771282e-14,
+      "8-10": 1.5470105689588477e-15,
+      "8-11": 8.81796024306543e-17,
+      "8-12": 4.569306671406632e-18,
+      "8-13": 2.17042066891815e-19,
+      "9-1": 5.597768820751754e-09,
+      "9-2": 3.1907282278284995e-09,
+      "9-3": 9.093575449311223e-10,
+      "9-4": 1.7277793353691325e-10,
+      "9-5": 2.4620855529010133e-11,
+      "9-6": 2.806777530307155e-12,
+      "9-7": 2.666438653791797e-13,
+      "9-8": 2.1712429038018916e-14,
+      "9-9": 1.5470105689588477e-15,
+      "9-10": 9.797733603406034e-17,
+      "9-11": 5.5847081539414386e-18,
+      "9-12": 2.8938942252241995e-19,
+      "9-13": 1.3745997569814948e-20,
+      "10-1": 3.1907282278284994e-10,
+      "10-2": 1.8187150898622444e-10,
+      "10-3": 5.1833380061073966e-11,
+      "10-4": 9.848342211604054e-12,
+      "10-5": 1.4033887651535775e-12,
+      "10-6": 1.599863192275078e-13,
+      "10-7": 1.519870032661324e-14,
+      "10-8": 1.237608455167078e-15,
+      "10-9": 8.81796024306543e-17,
+      "10-10": 5.5847081539414386e-18,
+      "10-11": 3.1832836477466196e-19,
+      "10-12": 1.6495197083777937e-20,
+      "10-13": 7.835218614794519e-22,
+      "11-1": 1.6533773544202222e-11,
+      "11-2": 9.424250920195265e-12,
+      "11-3": 2.685911512255651e-12,
+      "11-4": 5.103231873285737e-13,
+      "11-5": 7.272105419432173e-14,
+      "11-6": 8.290200178152676e-15,
+      "11-7": 7.875690169245043e-16,
+      "11-8": 6.413061994956676e-17,
+      "11-9": 4.569306671406632e-18,
+      "11-10": 2.8938942252241995e-19,
+      "11-11": 1.6495197083777937e-20,
+      "11-12": 8.547511216139474e-22,
+      "11-13": 4.0600678276662505e-23,
+      "12-1": 7.853542433496055e-13,
+      "12-2": 4.4765191870927515e-13,
+      "12-3": 1.275807968321434e-13,
+      "12-4": 2.4240351398107247e-14,
+      "12-5": 3.4542500742302824e-15,
+      "12-6": 3.9378450846225213e-16,
+      "12-7": 3.7409528303913954e-17,
+      "12-8": 3.046204447604421e-18,
+      "12-9": 2.17042066891815e-19,
+      "12-10": 1.3745997569814948e-20,
+      "12-11": 7.835218614794519e-22,
+      "12-12": 4.0600678276662505e-23,
+      "12-13": 1.9285322181414688e-24
+    }
+  },
+  "analytical_alternative": {
+    "win": 0.06976472555206764,
+    "draw": 0.2131093633660044,
+    "loss": 0.717125911081928,
+    "truncated_tail_bound": 1.2423395645555502e-13,
+    "final_score_distribution": {
+      "0-1": 0.3204747819528172,
+      "0-2": 0.1826706257131058,
+      "0-3": 0.05206112832823515,
+      "0-4": 0.00989161438236468,
+      "0-5": 0.0014095550494869667,
+      "0-6": 0.00016068927564151416,
+      "0-7": 1.5265481185943847e-05,
+      "0-8": 1.2430463251411415e-06,
+      "0-9": 8.856705066630633e-08,
+      "0-10": 5.6092465421994e-09,
+      "0-11": 3.1972705290536575e-10,
+      "0-12": 1.656767455964168e-11,
+      "0-13": 7.869645415829797e-13,
+      "1-1": 0.1820141937470239,
+      "1-2": 0.10374809043580363,
+      "1-3": 0.029568205774204034,
+      "1-4": 0.005617959097098767,
+      "1-5": 0.0008005591713365741,
+      "1-6": 9.126374553236944e-05,
+      "1-7": 8.670055825575096e-06,
+      "1-8": 7.059902600825435e-07,
+      "1-9": 5.030180603088122e-08,
+      "1-10": 3.1857810486224767e-09,
+      "1-11": 1.8158951977148114e-10,
+      "1-12": 9.409638751794931e-12,
+      "1-13": 4.469578407102592e-13,
+      "2-1": 0.05168763439592058,
+      "2-2": 0.029461951605674726,
+      "2-3": 0.008396656207617297,
+      "2-4": 0.0015953646794472866,
+      "2-5": 0.00022733946682123828,
+      "2-6": 2.591669921762116e-05,
+      "2-7": 2.4620864256740103e-06,
+      "2-8": 2.0048418037631223e-07,
+      "2-9": 1.4284497851812245e-08,
+      "2-10": 9.046848639481087e-10,
+      "2-11": 5.156703724504219e-11,
+      "2-12": 2.6721101117885496e-12,
+      "2-13": 1.269252303099561e-13,
+      "3-1": 0.009785359754816867,
+      "3-2": 0.005577655060245615,
+      "3-3": 0.0015896316921700001,
+      "3-4": 0.00030203002151230003,
+      "3-5": 4.3039278065502745e-05,
+      "3-6": 4.906477699467312e-06,
+      "3-7": 4.661153814493947e-07,
+      "3-8": 3.795510963230785e-08,
+      "3-9": 2.7043015613019337e-09,
+      "3-10": 1.7127243221578912e-10,
+      "3-11": 9.762528636299979e-12,
+      "3-12": 5.058764838809988e-13,
+      "3-13": 2.4029132984347445e-14,
+      "4-1": 0.0013894029004751702,
+      "4-2": 0.000791959653270847,
+      "4-3": 0.00022570850118219137,
+      "4-4": 4.288461522461637e-05,
+      "4-5": 6.1110576695078304e-06,
+      "4-6": 6.966605743238927e-07,
+      "4-7": 6.61827545607698e-08,
+      "4-8": 5.389167157091254e-09,
+      "4-9": 3.8397815994275184e-10,
+      "4-10": 2.431861679637428e-11,
+      "4-11": 1.3861611573933337e-12,
+      "4-12": 7.18283508831091e-14,
+      "4-13": 3.4118466669476824e-15,
+      "5-1": 0.00015782274485297702,
+      "5-2": 8.99589645661969e-05,
+      "5-3": 2.563830490136612e-05,
+      "5-4": 4.871277931259562e-06,
+      "5-5": 6.941571052044875e-07,
+      "5-6": 7.913390999331157e-08,
+      "5-7": 7.517721449364599e-09,
+      "5-8": 6.121573180196887e-10,
+      "5-9": 4.3616208908902815e-11,
+      "5-10": 2.7623598975638443e-12,
+      "5-11": 1.5745451416113912e-13,
+      "5-12": 8.15900664289539e-15,
+      "5-13": 3.87552815537531e-16,
+      "6-1": 1.4939282421492865e-05,
+      "6-2": 8.515390980250932e-06,
+      "6-3": 2.4268864293715157e-06,
+      "6-4": 4.61108421580588e-07,
+      "6-5": 6.570795007523378e-08,
+      "6-6": 7.49070630857665e-09,
+      "6-7": 7.116170993147818e-10,
+      "6-8": 5.794596380134651e-11,
+      "6-9": 4.128649920845938e-12,
+      "6-10": 2.6148116165357606e-13,
+      "6-11": 1.4904426214253833e-14,
+      "6-12": 7.723202674658803e-16,
+      "6-13": 3.6685212704629314e-17,
+      "7-1": 1.212112955185636e-06,
+      "7-2": 6.909043844558125e-07,
+      "7-3": 1.9690774956990658e-07,
+      "7-4": 3.741247241828225e-08,
+      "7-5": 5.331277319605219e-09,
+      "7-6": 6.07765614434995e-10,
+      "7-7": 5.773773337132452e-11,
+      "7-8": 4.7015011459507106e-12,
+      "7-9": 3.349819566489881e-13,
+      "7-10": 2.1215523921102573e-14,
+      "7-11": 1.2092848635028466e-15,
+      "7-12": 6.266294292696568e-17,
+      "7-13": 2.97648978903087e-18,
+      "8-1": 8.605270004556776e-08,
+      "8-2": 4.905003902597362e-08,
+      "8-3": 1.3979261122402482e-08,
+      "8-4": 2.6560596132564717e-09,
+      "8-5": 3.7848849488904713e-10,
+      "8-6": 4.314768841735137e-11,
+      "8-7": 4.0990303996483796e-12,
+      "8-8": 3.3377818968565375e-13,
+      "8-9": 2.378169601510283e-14,
+      "8-10": 1.5061740809565122e-15,
+      "8-11": 8.585192261452118e-17,
+      "8-12": 4.4486905354797334e-18,
+      "8-13": 2.1131280043528733e-19,
+      "9-1": 5.43041959429588e-09,
+      "9-2": 3.0953391687486515e-09,
+      "9-3": 8.821716630933657e-10,
+      "9-4": 1.6761261598773947e-10,
+      "9-5": 2.3884797778252872e-11,
+      "9-6": 2.722866946720827e-12,
+      "9-7": 2.5867235993847857e-13,
+      "9-8": 2.1063320737847535e-14,
+      "9-9": 1.500761602571637e-15,
+      "9-10": 9.504823482953699e-17,
+      "9-11": 5.417749385283607e-18,
+      "9-12": 2.807379226919687e-19,
+      "9-13": 1.3335051327868514e-20,
+      "10-1": 3.084215981491259e-10,
+      "10-2": 1.7580031094500175e-10,
+      "10-3": 5.01030886193255e-11,
+      "10-4": 9.519586837671846e-12,
+      "10-5": 1.3565411243682378e-12,
+      "10-6": 1.5464568817797908e-13,
+      "10-7": 1.4691340376908012e-14,
+      "10-8": 1.1962948592625094e-15,
+      "10-9": 8.523600872245379e-17,
+      "10-10": 5.398280552422072e-18,
+      "10-11": 3.077019914880581e-19,
+      "10-12": 1.5944557740744827e-20,
+      "10-13": 7.573664926853792e-22,
+      "11-1": 1.5924415240529172e-11,
+      "11-2": 9.076916687101627e-12,
+      "11-3": 2.5869212558239638e-12,
+      "11-4": 4.915150386065532e-13,
+      "11-5": 7.004089300143382e-14,
+      "11-6": 7.984661802163454e-15,
+      "11-7": 7.58542871205528e-16,
+      "11-8": 6.176706236959299e-17,
+      "11-9": 4.4009031938335e-18,
+      "11-10": 2.787238689427883e-19,
+      "11-11": 1.588726052973893e-20,
+      "11-12": 8.232489547228354e-22,
+      "11-13": 3.9104325349334684e-23,
+      "12-1": 7.536915445774639e-13,
+      "12-2": 4.2960418040915445e-13,
+      "12-3": 1.2243719141660902e-13,
+      "12-4": 2.3263066369155712e-14,
+      "12-5": 3.3149869576046886e-15,
+      "12-6": 3.7790851316693445e-16,
+      "12-7": 3.5901308750858774e-17,
+      "12-8": 2.9233922839984996e-18,
+      "12-9": 2.0829170023489308e-19,
+      "12-10": 1.3191807681543226e-20,
+      "12-11": 7.519330378479638e-22,
+      "12-12": 3.8963802870303574e-23,
+      "12-13": 1.8507806363394197e-24
+    }
+  },
+  "sensitivity": {
+    "model_version": "synthetic-shot-0d.1",
+    "allocation_version": "role-budget-0d.1",
+    "implementation_hash": "86aed2881cce09c3b840f843236f9a4b9acf437d1ea22f54e662384ce32d3ef1",
+    "method_version": "one-at-a-time-plus-joint-25pct-0d.1",
+    "snapshot_hash": "09401c30139a9de479123fa177cf56d00bab4fe94bd1871a06fd0c9c8ca9137c",
+    "plan_hash": "12d4dedf6dd6b75d8fdfeb36201b304b2ebd126e97483b14966c5f6c7bc5c9af",
+    "config_hash": "6ef9c60dd5520464b025163b744bc2918e8a216d86f4f6a06034052d51c37697",
+    "coefficient_hash": "9b15386d6b6c19dd459715867e3c5a88aaebface9d942e928052f9944f973e0c",
+    "method": "analytical Poisson thinning, no Monte Carlo sampling error",
+    "nominal_delta_pp": {
+      "win": -0.04369747208829988,
+      "draw": -0.0449336446543408,
+      "loss": 0.08863111674264346
+    },
+    "tested_configurations": 27,
+    "outcomes": {
+      "win": {
+        "range_pp": [
+          -0.054582925558070705,
+          -0.03279647127935048
+        ],
+        "crosses_zero": false,
+        "direction_stable": true,
+        "classification": "directionally stable across tested assumptions"
+      },
+      "draw": {
+        "range_pp": [
+          -0.05617047938896169,
+          -0.03369816416919913
+        ],
+        "crosses_zero": false,
+        "direction_stable": true,
+        "classification": "directionally stable across tested assumptions"
+      },
+      "loss": {
+        "range_pp": [
+          0.06649463544854406,
+          0.11075340494702823
+        ],
+        "crosses_zero": false,
+        "direction_stable": true,
+        "classification": "directionally stable across tested assumptions"
+      }
+    },
+    "cases": [
+      {
+        "case": "nominal",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "structure_rate*0.75",
+        "coefficients": {
+          "structure_rate": 0.3375,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.03279647127935048,
+          "draw": -0.03369816416919913,
+          "loss": 0.06649463544854406
+        }
+      },
+      {
+        "case": "structure_rate*1.25",
+        "coefficients": {
+          "structure_rate": 0.5625,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.054582925558070705,
+          "draw": -0.05617047938896169,
+          "loss": 0.11075340494702823
+        }
+      },
+      {
+        "case": "cover_quality*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.3375,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "cover_quality*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.5625,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "initiative_rate*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.15000000000000002,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "initiative_rate*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.25,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "initiative_exposure_quality*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.15000000000000002,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "initiative_exposure_quality*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.25,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "rushed_quality*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.07500000000000001,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "rushed_quality*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.125,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "press_rate*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.09,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "press_rate*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.15,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "press_escape_quality*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.07500000000000001,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "press_escape_quality*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.125,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "line_rate*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.07500000000000001,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "line_rate*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.125,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "line_exposure_quality*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.1875,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "line_exposure_quality*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.3125,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "block_quality*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.07500000000000001,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "block_quality*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.125,
+          "direct_rate": 0.08,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "direct_rate*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.06,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "direct_rate*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.1,
+          "direct_quality": 0.08
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "direct_quality*0.75",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.06
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "direct_quality*1.25",
+        "coefficients": {
+          "structure_rate": 0.45,
+          "cover_quality": 0.45,
+          "initiative_rate": 0.2,
+          "initiative_exposure_quality": 0.2,
+          "rushed_quality": 0.1,
+          "press_rate": 0.12,
+          "press_escape_quality": 0.1,
+          "line_rate": 0.1,
+          "line_exposure_quality": 0.25,
+          "block_quality": 0.1,
+          "direct_rate": 0.08,
+          "direct_quality": 0.1
+        },
+        "delta_pp": {
+          "win": -0.04369747208829988,
+          "draw": -0.0449336446543408,
+          "loss": 0.08863111674264346
+        }
+      },
+      {
+        "case": "all*0.75",
+        "coefficients": {
+          "structure_rate": 0.3375,
+          "cover_quality": 0.3375,
+          "initiative_rate": 0.15000000000000002,
+          "initiative_exposure_quality": 0.15000000000000002,
+          "rushed_quality": 0.07500000000000001,
+          "press_rate": 0.09,
+          "press_escape_quality": 0.07500000000000001,
+          "line_rate": 0.07500000000000001,
+          "line_exposure_quality": 0.1875,
+          "block_quality": 0.07500000000000001,
+          "direct_rate": 0.06,
+          "direct_quality": 0.06
+        },
+        "delta_pp": {
+          "win": -0.03279647127935048,
+          "draw": -0.03369816416919913,
+          "loss": 0.06649463544854406
+        }
+      },
+      {
+        "case": "all*1.25",
+        "coefficients": {
+          "structure_rate": 0.5625,
+          "cover_quality": 0.5625,
+          "initiative_rate": 0.25,
+          "initiative_exposure_quality": 0.25,
+          "rushed_quality": 0.125,
+          "press_rate": 0.15,
+          "press_escape_quality": 0.125,
+          "line_rate": 0.125,
+          "line_exposure_quality": 0.3125,
+          "block_quality": 0.125,
+          "direct_rate": 0.1,
+          "direct_quality": 0.1
+        },
+        "delta_pp": {
+          "win": -0.054582925558070705,
+          "draw": -0.05617047938896169,
+          "loss": 0.11075340494702823
+        }
+      }
+    ],
+    "evidence_warnings": [],
+    "assumptions": [
+      "+/-25% one-at-a-time and joint coefficient perturbations are engineering assumptions, not confidence intervals.",
+      "No joint corner enumeration, allocation-weight or prior perturbation in this lightweight range.",
+      "Only valid for independent constant-rate shots and fixed per-shot quality; not calibrated predictive confidence."
+    ]
+  },
+  "explanation": {
+    "schema_version": "explanation-v1",
+    "model_version": "xicraft-experimental-v1",
+    "snapshot_hash": "f0a815816e3e28bde1d0dc21a999fcd6a896c0b46fe75c9ca8f5065555436bdf",
+    "context": {
+      "controlled_team_id": "Aster",
+      "opposition_team_id": "Birch",
+      "initial_score": [
+        0,
+        1
+      ],
+      "intervention_minute": 45.0,
+      "horizon_minutes": 45.0
+    },
+    "tactical_attributes": [
+      {
+        "defensive_width": 0.5,
+        "counter_threat": 0.5,
+        "status": "assumed",
+        "team_id": "Aster"
+      },
+      {
+        "defensive_width": 0.1,
+        "counter_threat": 0.3,
+        "status": "assumed",
+        "team_id": "Birch"
+      }
+    ],
+    "tactical_changes": [
+      {
+        "field": "tactics",
+        "before": {
+          "mentality": 0.5,
+          "pressing": 0.5,
+          "line": 0.5,
+          "width": 0.5,
+          "tempo": 0.5,
+          "directness": 0.5
+        },
+        "after": {
+          "mentality": 0.5,
+          "pressing": 0.5,
+          "line": 0.5,
+          "width": 1,
+          "tempo": 0.5,
+          "directness": 0.5
+        }
+      }
+    ],
+    "computed_effects": [
+      {
+        "evidence_id": "effect-0",
+        "team_id": "Aster",
+        "rule_id": "C01",
+        "variable": "log_rate",
+        "contribution": -0.003599999999999992,
+        "interpretation": "Conserved central/wide/box resources face the fixed block; cover protects the other team's quality.",
+        "status": "uncalibrated modelling hypothesis"
+      }
+    ],
+    "baseline": {
+      "probabilities": {
+        "win": 0.064,
+        "draw": 0.207,
+        "loss": 0.729
+      },
+      "parameters": [
+        {
+          "team_id": "Aster",
+          "shots_per_minute": 0.12666666666666665,
+          "quality": 0.1,
+          "horizon": 45.0,
+          "provenance": [
+            "shrinkage; prior assumed, not calibrated",
+            "synthetic shot count (zero retained) with assumed pseudo-exposure"
+          ],
+          "expected_remaining_shots": 5.699999999999999,
+          "expected_remaining_goals": 0.57,
+          "sample_mean_remaining_shots": 5.632,
+          "sample_mean_remaining_goals": 0.558,
+          "expected_final_goals": 0.57
+        },
+        {
+          "team_id": "Birch",
+          "shots_per_minute": 0.12666666666666665,
+          "quality": 0.1,
+          "horizon": 45.0,
+          "provenance": [
+            "shrinkage; prior assumed, not calibrated",
+            "synthetic shot count (zero retained) with assumed pseudo-exposure"
+          ],
+          "expected_remaining_shots": 5.699999999999999,
+          "expected_remaining_goals": 0.57,
+          "sample_mean_remaining_shots": 5.6935,
+          "sample_mean_remaining_goals": 0.5685,
+          "expected_final_goals": 1.5699999999999998
+        }
+      ]
+    },
+    "alternative": {
+      "probabilities": {
+        "win": 0.064,
+        "draw": 0.207,
+        "loss": 0.729
+      },
+      "parameters": [
+        {
+          "team_id": "Aster",
+          "shots_per_minute": 0.12621148648259248,
+          "quality": 0.1,
+          "horizon": 45.0,
+          "provenance": [
+            "shrinkage; prior assumed, not calibrated",
+            "synthetic shot count (zero retained) with assumed pseudo-exposure"
+          ],
+          "expected_remaining_shots": 5.679516891716662,
+          "expected_remaining_goals": 0.5679516891716662,
+          "sample_mean_remaining_shots": 5.614,
+          "sample_mean_remaining_goals": 0.558,
+          "expected_final_goals": 0.5679516891716662
+        },
+        {
+          "team_id": "Birch",
+          "shots_per_minute": 0.12666666666666665,
+          "quality": 0.1,
+          "horizon": 45.0,
+          "provenance": [
+            "shrinkage; prior assumed, not calibrated",
+            "synthetic shot count (zero retained) with assumed pseudo-exposure"
+          ],
+          "expected_remaining_shots": 5.699999999999999,
+          "expected_remaining_goals": 0.57,
+          "sample_mean_remaining_shots": 5.6935,
+          "sample_mean_remaining_goals": 0.5685,
+          "expected_final_goals": 1.5699999999999998
+        }
+      ]
+    },
+    "sampled_delta_pp": {
+      "win": 0.0,
+      "draw": 0.0,
+      "loss": 0.0
+    },
+    "analytical_delta_pp": {
+      "win": -0.04369747208829988,
+      "draw": -0.0449336446543408,
+      "loss": 0.08863111674264346
+    },
+    "sensitivity": {
+      "win": {
+        "range_pp": [
+          -0.054582925558070705,
+          -0.03279647127935048
+        ],
+        "crosses_zero": false,
+        "direction_stable": true,
+        "classification": "directionally stable across tested assumptions"
+      },
+      "draw": {
+        "range_pp": [
+          -0.05617047938896169,
+          -0.03369816416919913
+        ],
+        "crosses_zero": false,
+        "direction_stable": true,
+        "classification": "directionally stable across tested assumptions"
+      },
+      "loss": {
+        "range_pp": [
+          0.06649463544854406,
+          0.11075340494702823
+        ],
+        "crosses_zero": false,
+        "direction_stable": true,
+        "classification": "directionally stable across tested assumptions"
+      }
+    },
+    "missing_evidence": [
+      "Verified current formations and provider freshness unavailable."
+    ],
+    "assumptions": [
+      "All numerical inputs synthetic or assumed; no calibration.",
+      "Regulation clock only; stoppage time omitted.",
+      "All tactical coefficients and priors uncalibrated hypotheses.",
+      "+/-25% one-at-a-time and joint coefficient perturbations are engineering assumptions, not confidence intervals.",
+      "No joint corner enumeration, allocation-weight or prior perturbation in this lightweight range.",
+      "Only valid for independent constant-rate shots and fixed per-shot quality; not calibrated predictive confidence."
+    ],
+    "limitations": [
+      "Independent constant-rate shots, fixed chance quality, no possession chains or score-state adaptation.",
+      "No fatigue, future substitutions/cards, stoppage time or empirical calibration.",
+      "Monte Carlo error is not structural uncertainty or predictive confidence."
+    ],
+    "authority": "All numbers are engine-owned uncalibrated hypothetical outputs. No invented evidence or causal certainty."
+  },
+  "data_quality": "synthetic complete",
+  "provenance": [
+    {
+      "field": "*",
+      "category": "synthetic",
+      "source_ref": "independently constructed synthetic fixture",
+      "evidence_ids": [],
+      "method": null
+    }
+  ],
+  "missing_data": [
+    "Verified current formations and provider freshness unavailable."
+  ],
+  "assumptions": [
+    "All numerical inputs synthetic or assumed; no calibration.",
+    "Regulation clock only; stoppage time omitted.",
+    "All tactical coefficients and priors uncalibrated hypotheses."
+  ],
+  "limitations": [
+    "Independent constant-rate shots, fixed chance quality, no possession chains or score-state adaptation.",
+    "No fatigue, future substitutions/cards, stoppage time or empirical calibration.",
+    "Monte Carlo error is not structural uncertainty or predictive confidence."
+  ],
+  "metadata": {
+    "kernel_version": "synthetic-shot-0d.1",
+    "numerical_snapshot_hash": "09401c30139a9de479123fa177cf56d00bab4fe94bd1871a06fd0c9c8ca9137c",
+    "config": {
+      "default_prior": {
+        "shots_per_minute": 0.12,
+        "quality": 0.1,
+        "category": "assumed"
+      },
+      "pseudo_minutes": 45.0,
+      "pseudo_shots": 10.0,
+      "max_rate": 0.5,
+      "min_quality": 0.005,
+      "max_quality": 0.5,
+      "max_log_rate_delta": 0.5,
+      "max_logit_quality_delta": 0.6,
+      "coefficient_scale": 1.0
+    },
+    "config_hash": "6ef9c60dd5520464b025163b744bc2918e8a216d86f4f6a06034052d51c37697",
+    "coefficients": {
+      "structure_rate": 0.45,
+      "cover_quality": 0.45,
+      "initiative_rate": 0.2,
+      "initiative_exposure_quality": 0.2,
+      "rushed_quality": 0.1,
+      "press_rate": 0.12,
+      "press_escape_quality": 0.1,
+      "line_rate": 0.1,
+      "line_exposure_quality": 0.25,
+      "block_quality": 0.1,
+      "direct_rate": 0.08,
+      "direct_quality": 0.08
+    },
+    "coefficient_hash": "9b15386d6b6c19dd459715867e3c5a88aaebface9d942e928052f9944f973e0c",
+    "implementation_hash": "86aed2881cce09c3b840f843236f9a4b9acf437d1ea22f54e662384ce32d3ef1",
+    "adapter_hash": "25ab64cf47b66015480272b343ba9881abd258a7291c10e8148b6f601d30ec05",
+    "rng": "Python random.Random MT19937; SHA256 namespaces; Poisson inverse-CDF v1",
+    "python_version": "3.13.15",
+    "regulation_policy": "90 minutes; stoppage time omitted"
+  }
+}

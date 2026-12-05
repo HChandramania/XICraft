@@ -1,0 +1,85 @@
+# XICraft Football
+
+**Same match. Your tactics. A different story.**
+
+A live-first, AI-powered football tactical sandbox for the Dream11 hiring assignment. Fans select either participating team, branch from a supported current match minute, change tactics and explore a hypothetical continuation while the real match proceeds independently.
+
+Historical replay is a mandatory secondary experience and reliable demonstration mode, independent of live credentials, credits, outages or fixture availability. The total build budget is 36 hours; the absolute submission deadline and budget start time are not supplied.
+
+## Current status
+Phase 2 backend is implemented and verified locally: PitchAPI transport, conservative live normalization, immutable server-owned snapshots, snapshot-backed simulation and credential-free local historical replay. Numerical equations and coefficients remain unchanged. See the [Phase 2 report](docs/backend/phase2-report.md) for tests, real-provider evidence and acceptance limits. Live discovery is explicitly partial because the provider date inventory misclassifies ongoing matches and no dedicated live-list route is documented. The real replay bundle stays ignored/local-only; a clean checkout has synthetic demos and an empty historical inventory until a validated permitted bundle is installed. No frontend, external AI or public deployment exists. Stop for Phase 2 review.
+
+PitchAPI is the owner-approved primary provider for both live and historical match experiences. Provider-level usage permission is ESTABLISHED under [PitchAPI Terms of Use](https://pitchapi.dev/terms), version last updated 29 November 2026, verified 5 December 2026. The published grant covers commercial use, research, publishing, redistribution and derivative works without field-of-use limits or mandatory provider attribution. Independent third-party upstream rights verification has NOT been completed; that remains a separate residual uncertainty, not a reason to reopen provider selection or delay independent synthetic simulation.
+
+Retain server-only credentials, ignored raw/local data, bounded requests, data minimization and immutable prefix-only snapshots with future-data leakage tests. Avoid unnecessary raw dataset redistribution and third-party crests, photos, editorial text or other copyrighted assets. Prefer minimized derived tactical summaries and engine-owned evidence for external AI; this preference does not certify independent upstream permissions or authorize sending raw payloads. Apify, Sportmonks and API-Football are inactive alternatives; no automatic fallback or renewed exhaustive provider search.
+
+## Planned architecture
+LiveMatchProvider / HistoricalMatchProvider -> validation and normalization -> immutable MatchState -> tactical interaction rules -> shared numerical simulation -> results and grounded AI explanations.
+
+AI interprets instructions and explains grounded evidence; it never generates numerical outcomes. A frozen branch never consumes subsequent real events. PitchAPI is the approved primary provider. Apify, Sportmonks and API-Football remain inactive alternatives. Provider approval does not imply production integration, full coverage or independent upstream clearance.
+
+Python 3.13/FastAPI/Pydantic and the standard-library numerical kernel are implemented. Next.js/React/TypeScript, a server-side AI adapter and deployment remain later-phase work. NumPy is unnecessary for the approved kernel and has not been added.
+
+## Documentation
+- [IDEA.md](IDEA.md): vision, rationale and decision history.
+- [PRD.md](PRD.md): scope, requirement IDs and acceptance criteria.
+- [TRD.md](TRD.md): proposed contracts, model and verification gates.
+- [AGENTS.md](AGENTS.md): repository workflow and guardrails.
+- [PROGRESS.md](PROGRESS.md): execution ledger, evidence and next gate.
+
+## Development prerequisites and secrets
+Use Python 3.13 (tested 3.13.15) from the repository root. Exact runtime and test dependencies are pinned in backend/requirements.txt and backend/requirements-dev.txt. No credentials are required for synthetic mode.
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r backend/requirements-dev.txt
+.venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe -B scripts/run_tests.py
+.venv/Scripts/python.exe -m uvicorn backend.app.api:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/docs` for OpenAPI controls. On POSIX use `.venv/bin/python` instead. No editable install or second package manager is required. Serve from the repository root because production intentionally reuses the retained numerical kernel.
+
+Read the [backend API reference](docs/backend/api-reference.md) for a tested PowerShell simulation request, complete generated JSON request/response and configuration. Run `.venv/Scripts/python.exe -B scripts/benchmark_backend.py` to reproduce local timings, loopback startup smoke and examples. This replaces only Phase 1 synthetic examples/benchmarks, never the original research results. The measured 2,000-run local API median is about 0.118 seconds; this is not a hosted SLA.
+
+The provider reads `PITCHAPI_API_KEY` from the process environment or the ignored root `.env`. Set `PITCHAPI_ENABLED=false` to disable provider acquisition. Missing credentials do not prevent startup, synthetic simulation or validated local replay. Actual keys, raw responses and replay bundles remain ignored. Use one worker; caches and snapshots are process-local. Configure optional `XICRAFT_CORS_ORIGINS` (comma-separated explicit origins), `XICRAFT_MAX_BODY_BYTES` (default 65536) and `XICRAFT_MAX_CONCURRENT_SIMULATIONS` (default 2) through the process environment. Default CORS permits no cross-origin browser access. Public rate limiting/resource protection must be finalized before deployment.
+
+## Feasibility evidence and checks
+Read the [Phase 0B report](docs/feasibility/phase0b-report.md), [rights matrix](docs/feasibility/data-rights.md) and [alternative providers](docs/feasibility/alternative-providers.md). Historical research candidate: Germany-Japan, match 3857284; this is not an approved public replay dataset. Raw data and credentials remain ignored. StatsBomb research findings require source credit/logo before publication; raw bundle redistribution/external AI use is not approved.
+
+Run the isolated feasibility suite:
+```powershell
+python -B -m unittest discover -s tests/feasibility -v
+```
+The Phase 0D run passed80 tests with zero skips (56 unchanged plus24 hardening regressions). Actual-source cases require ignored local research data and skip explicitly in a clean checkout. Synthetic cases need no network. The retained research scripts are not production providers. inspect_sources.py performs metadata GETs only but transfer can consume credits; inspect_historical.py uses local files by default. Read the rights report before any optional acquisition; no automatic provider run exists.
+
+## Phase 2 local workflow and next gate
+
+```powershell
+# Offline: requires the retained, ignored Phase 0B.1 source files.
+.venv/Scripts/python.exe -B scripts/prepare_replay.py
+$env:PITCHAPI_ENABLED='false'
+.venv/Scripts/python.exe -B scripts/benchmark_phase2.py
+.venv/Scripts/python.exe -m uvicorn backend.app.api:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+The replay is Universitario–Sport Huancayo (`m_1zqjaw`), halftime 2–1. Source future results are absent from the bundle. Preparation makes no HTTP call. Ordinary replay/simulation does not depend on provider credentials, availability or fixtures. Missing/invalid bundles produce a historical-unavailable inventory; fictional scenarios remain separately labelled at `/api/v1/demo/scenarios`.
+
+Use `GET /api/v1/matches/live` for bounded on-demand discovery, retrieve a match detail to check eligibility, then `POST .../snapshot` with `{}`. Send the returned snapshot ID, controlled-team ID and alternative tactics to the existing simulation endpoint. Full routes, tested examples, TTL settings and errors are in the [API reference](docs/backend/api-reference.md).
+
+The explicit authenticated smoke script requires `--authorized-phase2` and persists attempt reservations under ignored `data/unapproved/phase2-smoke/requests.json`; its Phase 2 cap is 30 across invocations. **21 attempts have been used; no further call is needed for the report.** Production client limits are per process, not account-wide. No automatic polling or provider fallback exists. Historical Phase 0B.1's separate ten-request script remains exhausted and unchanged.
+
+Review the bounded discovery coverage and local-only historical packaging before Phase 3. Public provider-data deployment remains unapproved; upstream rights verification is incomplete. No synthetic fallback is claimed to satisfy real replay. No next phase is authorized by this implementation.
+
+Reproduce the synthetic experiments and benchmark without network, credentials or raw data:
+```powershell
+python -B -m scripts.feasibility.simulation.experiments
+python -B -m scripts.feasibility.simulation.benchmark
+```
+These overwrite only synthetic result artifacts under docs/feasibility/results. The [methodology](docs/feasibility/simulation-methodology.md), [rules](docs/feasibility/tactical-rule-registry.md), [sensitivity findings](docs/feasibility/coefficient-sensitivity.md) and [proposed roadmap](docs/feasibility/implementation-roadmap.md) document assumptions and remaining approval gates.
+
+Reproduce hardening, original E01-E12 and benchmark reruns, candidate analysis and sensitivity:
+```powershell
+python -B -m scripts.feasibility.simulation.hardening
+```
+Writes synthetic phase0d-results.json; original0C artifacts remain unchanged (legacy reruns use ignored tmp). Default compare() remains the legacy research model; explicit CandidateCoefficients and a trusted expected snapshot hash select synthetic-shot-0d.1. This is a reviewed-candidate boundary, not a production API. The earlier direct0C commands above overwrite0C artifacts if explicitly run; use hardening for preservation-aware comparisons.

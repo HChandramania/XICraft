@@ -1,0 +1,78 @@
+{
+  "recorded_at_utc": "2026-12-05T09:46:41.764312+00:00",
+  "python_version": "3.13.15",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "runs": 2000,
+  "seed": 20261205,
+  "scenario": "S02",
+  "warmup_calls": 1,
+  "metrics": {
+    "request_validation": {
+      "median_seconds": 0.0008469000022159889,
+      "min_seconds": 0.0008424999978160486,
+      "max_seconds": 0.0012122000043746084,
+      "repetitions": 5
+    },
+    "baseline_and_tactics": {
+      "median_seconds": 0.00024319998919963837,
+      "min_seconds": 0.0002415000053588301,
+      "max_seconds": 0.0002832000027410686,
+      "repetitions": 5
+    },
+    "full_kernel_comparison": {
+      "median_seconds": 0.11552459999802522,
+      "min_seconds": 0.11365470000600908,
+      "max_seconds": 0.1298510000051465,
+      "repetitions": 5
+    },
+    "monte_carlo_with_precomputed_preparation": {
+      "median_seconds": 0.10733150001033209,
+      "min_seconds": 0.10451600000669714,
+      "max_seconds": 0.10832949999894481,
+      "repetitions": 5
+    },
+    "sensitivity_27_cases": {
+      "median_seconds": 0.040045600006124005,
+      "min_seconds": 0.03404729999601841,
+      "max_seconds": 0.041528800007654354,
+      "repetitions": 5
+    },
+    "response_serialization": {
+      "median_seconds": 0.00036669999826699495,
+      "min_seconds": 0.0003391999925952405,
+      "max_seconds": 0.0006675999902654439,
+      "repetitions": 5
+    },
+    "full_application_service": {
+      "median_seconds": 0.15403230000811163,
+      "min_seconds": 0.14832839999871794,
+      "max_seconds": 0.17432499999995343,
+      "repetitions": 5
+    },
+    "end_to_end_loopback_http": {
+      "median_seconds": 0.11844669999845792,
+      "min_seconds": 0.1149468999938108,
+      "max_seconds": 0.12194829998770729,
+      "repetitions": 5
+    }
+  },
+  "smoke": {
+    "/health": 200,
+    "/docs": 200,
+    "/openapi.json": 200,
+    "/api/v1/catalog/tactics": 200,
+    "/api/v1/demo/scenarios": 200,
+    "/api/v1/demo/scenarios/S02": 200,
+    "POST /api/v1/simulations/validate": 200,
+    "POST /api/v1/simulations": 200,
+    "both_scenarios_both_sides_noop": "PASS"
+  },
+  "response_bytes": 38187,
+  "phase0d_reported_comparison_plus_sensitivity_seconds": 0.13077,
+  "notes": [
+    "All HTTP uses an ephemeral loopback Uvicorn listener; no provider or LLM calls.",
+    "Sampling isolation precomputes validation, estimates, rule effects, analytical references and hashes; includes stream setup and branch summaries.",
+    "Mock-call overhead is included in the isolated sampling timing; full kernel timing is unmodified.",
+    "Five warm local measurements do not establish hosted latency, cold starts or public load capacity."
+  ]
+}

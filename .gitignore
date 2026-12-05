@@ -1,0 +1,41 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Node and builds
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+# Local tooling
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Experiments, unapproved source data and sensitive logs
+scratch/
+tmp/
+experiments/
+data/raw/
+data/unapproved/
+provider-data/
+*.log
+logs/
