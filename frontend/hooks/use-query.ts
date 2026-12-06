@@ -14,7 +14,7 @@ type Settled<T> = { key: string; data?: T; error?: ApiError };
  * Minimal fetch hook. Changing `deps` shows a loading state; `refetch` keeps
  * the current data visible while refreshing; `retry` starts from loading.
  */
-export function useQuery<T>(fn: () => Promise<T>, deps: React.DependencyList) {
+export function useQuery<T>(fn: (signal: AbortSignal) => Promise<T>, deps: React.DependencyList) {
   const depsKey = JSON.stringify(deps);
   const [settled, setSettled] = useState<Settled<T> | null>(null);
   const [nonce, setNonce] = useState(0);
@@ -23,7 +23,8 @@ export function useQuery<T>(fn: () => Promise<T>, deps: React.DependencyList) {
 
   useEffect(() => {
     let cancelled = false;
-    fn().then(
+    const controller = new AbortController();
+    Promise.resolve().then(() => fn(controller.signal)).then(
       (data) => {
         if (cancelled) return;
         setSettled({ key: runKey, data });
@@ -37,11 +38,12 @@ export function useQuery<T>(fn: () => Promise<T>, deps: React.DependencyList) {
     );
     return () => {
       cancelled = true;
+      controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [runKey]);
 
-  const sameDeps = settled?.key.split("#")[0] === depsKey;
+  const sameDeps = settled?.key.slice(0, settled.key.lastIndexOf("#")) === depsKey;
   const fresh = settled?.key === runKey;
   let state: QueryState<T>;
   if (!settled || !sameDeps || (!fresh && !refreshing)) state = { status: "loading" };

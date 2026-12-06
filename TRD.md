@@ -1,5 +1,9 @@
 # XICraft — Technical requirements and proposed design
 
+## Phase 5F release scope (owner approved 6 December 2026)
+
+For this submission, supported workflows are permitted live manager mode and explicitly labelled synthetic demos; manual formation, player-role and team-tactical controls; baseline/alternative simulations and comparison; Groq read-only diagnosis/explanation with deterministic fallback. Owner explicitly deferred manual substitutions during Phase5F clarification. Real historical replay, historical reveal, actual-vs-simulated analysis, additional observed-event contracts and additional AI capabilities are deferred; implementations are preserved. This approved release scope supersedes earlier mandatory historical requirements for this submission only. The owner subsequently confirmed public PitchAPI use for this non-commercial XICraft demonstration; supported live release access is authorized through the existing configuration flags, without claiming independent legal verification. Historical/substitution deferrals and the external-AI processing boundary remain unchanged.
+
 > Current provider decision (2026-12-05): PitchAPI is approved primary for live and historical data; provider-level permission is established. Earlier provisional/provider-blocked descriptions below are historical and superseded by section17. Independent upstream clearance is not claimed.
 Status: Phase 1 synthetic backend implemented for review; Phase 0D candidate accepted; PitchAPI primary approved; public-data deployment unapproved | 5 December 2026
 
@@ -292,3 +296,7 @@ Read-only architecture: trusted server snapshot / retained simulation -> minimiz
 ## Owner-approved AI provider revision - 6 December 2026
 
 Groq replaces Gemini as the sole active AI provider. Default `openai/gpt-oss-20b`, optional `openai/gpt-oss-120b`; both use strict structured chat-completions output with local grounding validation. Server configuration is `GROQ_API_KEY` / `GROQ_MODEL`; success source is `groq`. Existing deadlines, bounded retries/budget, read-only state boundaries, fallback and external-processing restrictions remain. Earlier Gemini verification/report entries are historical. No numerical/frontend/deployment changes or new dependency.
+
+## Owner-requested formation catalogue extension - 6 December 2026
+
+Latest owner request authorizes adding formation support after Phase5E; this is not Phase6/deployment authorization. Added3-4-2-1 as an explicit eleven-slot template using existing roles: GK;3CB;WB/CM/CM/WB;2AM;ST. Keep original five templates and all equations/coefficients/RNG unchanged. Shapes remain finite validated inputs, not arbitrary digit strings or approximate remapping. Starting formation remains source-reported; current formation remains unknown/assumed without evidence. Coordinate rows are presentation, not tracking. Actual catalogue/implementation/adapter source hashes record the change; original-input numerical parity is verified. Existing kernel/model tags remain because old numerical behaviour and streams are unchanged; no new empirical calibration claim. See [extension report](docs/backend/formation-extension.md).

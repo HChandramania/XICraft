@@ -1,4 +1,8 @@
 # XICraft — Product requirements
+
+## Phase 5F release scope (owner approved 6 December 2026)
+
+For this submission, supported workflows are permitted live manager mode and explicitly labelled synthetic demos; manual formation, player-role and team-tactical controls; baseline/alternative simulations and comparison; Groq read-only diagnosis/explanation with deterministic fallback. Owner explicitly deferred manual substitutions during Phase5F clarification. Real historical replay, historical reveal, actual-vs-simulated analysis, additional observed-event contracts and additional AI capabilities are deferred; implementations are preserved. This approved release scope supersedes earlier mandatory historical requirements for this submission only. The owner subsequently confirmed public PitchAPI use for this non-commercial XICraft demonstration; supported live release access is authorized through the existing configuration flags, without claiming independent legal verification. Historical/substitution deferrals and the external-AI processing boundary remain unchanged.
 Status: Phase 0A revision; approved product direction, feasibility pending | 5 December 2026 | 36-hour total build budget
 
 ## 1. Overview

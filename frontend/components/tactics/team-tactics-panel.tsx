@@ -83,9 +83,10 @@ export function TeamTacticsPanel({
       </div>
       {catalogue.team_tactics.map((dim) => {
         const value = draft.team[dim.key];
-        const idx = Math.max(0, dim.options.findIndex((o) => o.value === value));
-        const opt = dim.options[idx];
-        const origLabel = dim.options.find((o) => o.value === original.team[dim.key])?.label ?? "";
+        const options = dim.options.some((o) => o.value === value) ? dim.options : [...dim.options, { value, label: `Original ${value}`, description: "Exact original model value, preserved from the snapshot." }].sort((a, b) => Number(a.value) - Number(b.value));
+        const idx = Math.max(0, options.findIndex((o) => o.value === value));
+        const opt = options[idx];
+        const origLabel = dim.options.find((o) => o.value === original.team[dim.key])?.label ?? original.team[dim.key];
         const isChanged = value !== original.team[dim.key];
         const id = `tactic-${dim.key}`;
         const hasError = errorFields.has(`team.${dim.key}`);
@@ -118,16 +119,16 @@ export function TeamTacticsPanel({
               <>
                 <Slider
                   min={0}
-                  max={dim.options.length - 1}
+                  max={options.length - 1}
                   step={1}
                   value={[idx]}
-                  onValueChange={([i]) => onChange(dim.key, dim.options[i ?? 0]!.value)}
+                  onValueChange={([i]) => onChange(dim.key, options[i ?? 0]!.value)}
                   aria-labelledby={id}
                   aria-valuetext={opt?.label}
                   disabled={disabled}
                 />
                 <div className="flex justify-between text-[11px] text-muted" aria-hidden>
-                  {dim.options.map((o) => (
+                  {options.map((o) => (
                     <span key={o.value} className={cn(o.value === value && "text-fg")}>
                       {o.label}
                     </span>

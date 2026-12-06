@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from datetime import datetime
+from dataclasses import replace
+from itertools import groupby
 import hashlib
 import json
 import math
@@ -14,6 +16,7 @@ from .domain import (Assignment, CheckpointStatistics, PlayerState, ProviderMatc
 from .provider import DataError
 
 VERSION = "pitchapi-checkpoint-v1"
+PLAYER_CHANGE_ORDERING_VERSION = "disjoint-player-changes-v1"
 ASSUMPTIONS = (
     "Uncalibrated model; neutral .5 tactics and team profiles, equal-strength priors are assumed.",
     "Reported starting formation supplies nominal model slots; current formation is unknown.",
@@ -117,7 +120,7 @@ def _normalize(match, lineups, events, *, period, minute, retrieved_at, stats, s
         if len({p["player_id"] for p in roster}) != len(roster):
             fail("LINEUP_UNAVAILABLE", "Duplicate roster identity")
         rosters[tid] = {p["player_id"]: p for p in roster}
-    incidents, goals, seen, changes = [], [0, 0], {}, set()
+    incidents, goals, seen = [], [0, 0], {}
     for event in events:
         if historical:
             if event.get("period") != "FirstHalf":
@@ -136,7 +139,7 @@ def _normalize(match, lineups, events, *, period, minute, retrieved_at, stats, s
         integer(added, "incident added time", 30)
         # Hash only the allowlisted event projection, never ratings, images or suffix fields.
         tid = event.get("team_id")
-        outgoing = (event.get("player") if historical else event.get("player_out", event.get("player"))) or {}
+        outgoing = (event.get("player_out") if not historical and kind == "substitution" else event.get("player")) or {}
         incoming = (event.get("sub_in_player") if historical else event.get("player_in")) or {}
         projection = [kind, event_minute, added, tid, outgoing.get("id", outgoing.get("player_id")),
                       incoming.get("id", incoming.get("player_id")), event.get("is_own_goal")]
@@ -161,10 +164,6 @@ def _normalize(match, lineups, events, *, period, minute, retrieved_at, stats, s
             index = team_ids.index(tid)
             goals[1 - index if own else index] += 1
         if kind in ("substitution", "redcard", "red_card", "secondyellow", "second_yellow"):
-            order = (event_period, event_minute, added)
-            if order in changes:
-                fail("MATCH_CONTEXT_INCONSISTENT", "Same-minute player changes lack verified order")
-            changes.add(order)
             out_id, in_id = projection[4:6]
             if kind == "substitution" and (in_id not in rosters[tid] or in_id in starters[tid]):
                 fail("MATCH_CONTEXT_INCONSISTENT", "Incoming player is not an unused confirmed substitute")
@@ -178,10 +177,25 @@ def _normalize(match, lineups, events, *, period, minute, retrieved_at, stats, s
     # Reconstruction sorts incidents; reject unsorted provider player changes rather than assume array order.
     if incidents != sorted(incidents, key=lambda e: e.boundary):
         fail("MATCH_CONTEXT_INCONSISTENT", "Player incident order is unsupported")
+    # Disjoint changes commute: their final active set AND nominal slot mapping
+    # are independent of order. Shared-player changes still need source ordering.
+    canonical, batched = [], False
+    for _, values in groupby(incidents, key=lambda e: (e.boundary.period, e.boundary.elapsed_ms)):
+        batch = list(values)
+        if len(batch) > 1:
+            participants = [pid for event in batch for pid in (event.player_out, event.player_in) if pid is not None]
+            if len(participants) != len(set(participants)):
+                fail("MATCH_CONTEXT_INCONSISTENT", "Dependent same-minute player changes lack verified order")
+            batched = True
+        # This is a deterministic processing ordinal, NOT observed chronology.
+        canonical.extend(replace(event, boundary=Boundary(event.boundary.period, event.boundary.elapsed_ms, index))
+                         for index, event in enumerate(sorted(batch, key=lambda e: e.event_id)))
+    incidents = canonical
     state = reconstruct(starters, incidents, Boundary(1 if historical or period in ("1H", "HT") else 2, 120*60000, 9999))
-    if not state.eligible_11v11:
-        fail("UNSUPPORTED_PLAYER_COUNT", "Only eleven versus eleven intervention is supported")
     active = dict(state.on_pitch)
+    if not state.eligible_11v11:
+        fail("UNSUPPORTED_PLAYER_COUNT", "Only eleven versus eleven intervention is supported; "
+             f"checkpoint has {len(active[team_ids[0]])} home and {len(active[team_ids[1]])} away players.")
     if historical:
         score = tuple(goals)
     elif score != tuple(goals):
@@ -224,7 +238,8 @@ def _normalize(match, lineups, events, *, period, minute, retrieved_at, stats, s
             original_plan=TacticalConfig(formation=shapes[tid], assignments=tuple(Assignment(slot=i, player_id=p.player_id) for i,p in enumerate(players))),
             evidence=CheckpointStatistics(shots=count, quality_sum=quality_sum, shots_with_quality=coverage, category="checkpoint"),
             provenance=(provenance("identity/starting_formation", "observed", match_id),
-                        provenance("score/players/evidence", "derived", match_id, "Checkpoint-only incidents and scoped shot evidence"),
+                          provenance("score/players/evidence", "derived", match_id, "Checkpoint-only incidents and scoped shot evidence" +
+                                     (f"; {PLAYER_CHANGE_ORDERING_VERSION}: disjoint simultaneous changes commute, canonical processing does not establish source chronology" if batched else "")),
                         provenance("original_plan/profile", "assumed", match_id, ASSUMPTIONS[0]),
                         provenance("current_formation", "unknown", match_id))))
     return ProviderMatchState(snapshot_id="unregistered-checkpoint", source_type="historical" if historical else "live",
@@ -236,7 +251,8 @@ def _normalize(match, lineups, events, *, period, minute, retrieved_at, stats, s
                     provenance("statistics", "derived", match_id, "FirstHalf only" if historical else "Whole match through live document checkpoint; aggregate xG unused without shot coverage")),
         missing_data=("Verified current formations, actual tactical intent, player abilities and independent source freshness unknown.",
                       "Shots-on-target are display evidence only; aggregate live xG is excluded without verified coverage."),
-        assumptions=ASSUMPTIONS)
+        assumptions=ASSUMPTIONS + (("Disjoint same-time player changes use canonical processing; their source chronology is not inferred. "
+                                   f"Policy: {PLAYER_CHANGE_ORDERING_VERSION}.",) if batched else ()))
 
 
 def historical_checkpoint(match: dict, lineups: dict, events: dict, stats: dict, shots: dict,

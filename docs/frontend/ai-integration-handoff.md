@@ -1,5 +1,23 @@
 # Phase 4 frontend handoff
 
+## Phase 5D consumer implementation - 6 December 2026
+
+Actual consumers now use `lib/api/advisory.ts` and `components/ai/grounded-advisory-card.tsx`; legacy flat analysis types are used only by explicit standalone mock mode. All seven diagnosis/eight explanation sections, evidence text/categories/team/source fields/provenance, metadata and limitations are retained. UI displays **Groq - AI-selected analysis** versus **Deterministic model summary** based on validated metadata. GET status is configuration only, independent of manual POSTs.
+
+Diagnosis targets `demo:${source_id}` or stored `snapshot_id`, plus selected team; it describes the frozen checkpoint, never the edited draft. Explanation uses only `result.core.simulation_id`; expected snapshot/team come from immutable `core.wire`. Local route IDs/UUIDs and raw client evidence are never sent. Requests abort on keyed session change/unmount; cancelled late responses are ignored. Draft edits leave diagnosis scoped to the checkpoint and block new explanations for stale completed comparisons. Missing/expired references never trigger reconstruction or simulation.
+
+Two genuine Groq requests on authored fictional S02 were accepted on 6 December 2026 after owner verification of unpaid access. See [Phase 5D report](../integration/phase5d-report.md). This supersedes pending-consumer/provider statements in the historical Phase 4/5C sections below. Provider-backed data remains deterministic-only. Browser/mobile/keyboard and final release validation remain pending.
+
+## Phase 5C consumer handoff — 6 December 2026
+
+Actual simulation UI is connected; advisory requests remain deferred. A completed presentation result contains `core.wire` (full server simulation JSON), `core.simulation_id` (captured `X-XICraft-Simulation-Id` or null), `core.session` (frozen selected snapshot/team), `core.submitted_draft` and `core.plan_identity`. Only `core.simulation_id` belongs in `/ai/explain`; presentation `result.id` is a local UUID and `result.snapshot_id` is a frontend session-route key. Do not send either as an authoritative backend reference.
+
+Diagnosis should resolve provider `result.core.session.core.snapshot_id` or `demo:${source_id}` (`S02`/`S04`) and the participating `controlled_team_id`. Internal authored snapshot IDs `S02-synthetic`/`S04-late` are distinct from diagnosis references. Store/identity checks remain scoped to API origin and exact checkpoint/team/submitted plan; earlier results are visibly stale after manual edits. No AI should run on comparison switching or draft changes.
+
+The result store retains at most eight comparisons for the current browser session; the backend independently retains trusted results with bounded capacity/TTL. Missing header, backend restart or expiry must remain an explicit explanation error. Do not reconstruct trusted evidence from locally stored JSON or rerun simulation automatically. Local result JSON is display state, not an AI authority boundary.
+
+Keep `core.wire.probability_delta_pp` sampled deltas separate from `core.wire.sensitivity.nominal_delta_pp` analytical deltas. Native per-outcome sensitivity classifications and Monte Carlo errors are already shown; the ledger uses actual signed log/logit/native units. `sensitivity.model_version` identifies the kernel, whereas root `model_version` identifies the public model. Registry `content_hash` and simulation `snapshot_hash` use different Unicode serialization and must not be treated as the same digest. All original read-only/provider-processing restrictions below remain unchanged. Phase5C makes no Groq request or quality claim.
+
 Phase 3 frontend work remains independent; no frontend source was modified. The [AI API reference](../backend/ai-api-reference.md) contains complete schemas, executed examples, errors, limits and data policy.
 
 ## Three integration points

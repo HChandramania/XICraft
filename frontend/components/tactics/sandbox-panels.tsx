@@ -242,7 +242,7 @@ export function SimulationActionBar({
             </span>
           </>
         ) : (
-          <span>Original tactics — make a change to compare outcomes</span>
+          <span>Original tactics — run without changes to inspect the baseline</span>
         )}
         {blockedReason && changed ? <span className="hidden text-warn lg:inline">· {blockedReason}</span> : null}
       </div>

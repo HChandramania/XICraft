@@ -1,5 +1,7 @@
 # XICraft Football
 
+Phase5F submission profile: labelled synthetic demos, manual formations/roles/tactics, baseline/alternative comparison and Groq/fallback advice. Historical replay/reveal and substitutions are explicitly deferred for this release. Owner-confirmed public live access is now authorized through PITCHAPI_ENABLED=true and PITCHAPI_PUBLIC_USE_CONFIRMED=true, with server-only credentials and existing eligibility/budget guards. Deployment must use the sanitized source artifact, not this repository history. See [Phase5F deployment configuration](docs/integration/phase5f-report.md).
+
 **Same match. Your tactics. A different story.**
 
 A live-first, AI-powered football tactical sandbox for the Dream11 hiring assignment. Fans select either participating team, branch from a supported current match minute, change tactics and explore a hypothetical continuation while the real match proceeds independently.
@@ -7,6 +9,8 @@ A live-first, AI-powered football tactical sandbox for the Dream11 hiring assign
 Historical replay is a mandatory secondary experience and reliable demonstration mode, independent of live credentials, credits, outages or fixture availability. The total build budget is 36 hours; the absolute submission deadline and budget start time are not supplied.
 
 ## Current status
+
+Phase 5D connects manual, read-only tactical diagnosis and trusted simulation explanation to the existing backend, alongside core discovery, immutable sessions, manual tactics and numerical comparisons. Two genuine synthetic Groq requests passed validation; deterministic fallbacks remain independent of simulation. See the [frontend setup](frontend/README.md) and [Phase 5D report](docs/integration/phase5d-report.md). Phase 5E verifies the supported local journey in real desktop/mobile/tablet/keyboard Chrome tests and resolves targeted navigation/state/accessibility defects. Public release remains NO-GO; see the [acceptance report](docs/integration/phase5e-report.md) and [release blockers](docs/integration/release-blockers.md). Unverified hero media is excluded; the preserved layout uses an original CSS/SVG backdrop. The independent legacy mock workflow is explicit opt-in only. No public deployment or real replay packaging is authorized by this update.
 Phase 2 backend is implemented and verified locally: PitchAPI transport, conservative live normalization, immutable server-owned snapshots, snapshot-backed simulation and credential-free local historical replay. Numerical equations and coefficients remain unchanged. See the [Phase 2 report](docs/backend/phase2-report.md) for tests, real-provider evidence and acceptance limits. Live discovery is explicitly partial because the provider date inventory misclassifies ongoing matches and no dedicated live-list route is documented. The real replay bundle stays ignored/local-only; a clean checkout has synthetic demos and an empty historical inventory until a validated permitted bundle is installed. Phase 4 read-only advisory AI backend is authorized in parallel with independently developed Phase 3 frontend. Public deployment remains unapproved.
 
 PitchAPI is the owner-approved primary provider for both live and historical match experiences. Provider-level usage permission is ESTABLISHED under [PitchAPI Terms of Use](https://pitchapi.dev/terms), version last updated 29 November 2026, verified 5 December 2026. The published grant covers commercial use, research, publishing, redistribution and derivative works without field-of-use limits or mandatory provider attribution. Independent third-party upstream rights verification has NOT been completed; that remains a separate residual uncertainty, not a reason to reopen provider selection or delay independent synthetic simulation.
@@ -67,7 +71,7 @@ The replay is Universitario–Sport Huancayo (`m_1zqjaw`), halftime 2–1. Sourc
 
 Use `GET /api/v1/matches/live` for bounded on-demand discovery, retrieve a match detail to check eligibility, then `POST .../snapshot` with `{}`. Send the returned snapshot ID, controlled-team ID and alternative tactics to the existing simulation endpoint. Full routes, tested examples, TTL settings and errors are in the [API reference](docs/backend/api-reference.md).
 
-The explicit authenticated smoke script requires `--authorized-phase2` and persists attempt reservations under ignored `data/unapproved/phase2-smoke/requests.json`; its Phase 2 cap is 30 across invocations. **21 attempts have been used; no further call is needed for the report.** Production client limits are per process, not account-wide. No automatic polling or provider fallback exists. Historical Phase 0B.1's separate ten-request script remains exhausted and unchanged.
+The explicit authenticated smoke script requires `--authorized-phase2` and persists attempt reservations under ignored `data/unapproved/phase2-smoke/requests.json`; its Phase 2 cap is 30 across invocations. **24 attempts have been used**, including owner-requested selected-match retry and formation-extension diagnostics after Phase5E; no further call is needed for the report. Production client limits are per process, not account-wide. No automatic polling or provider fallback exists. Historical Phase 0B.1's separate ten-request script remains exhausted and unchanged.
 
 Review the bounded discovery coverage and local-only historical packaging before Phase 3. Public provider-data deployment remains unapproved; upstream rights verification is incomplete. No synthetic fallback is claimed to satisfy real replay. No next phase is authorized by this implementation.
 
@@ -104,3 +108,7 @@ AI starts disabled and requires no credentials for deterministic summaries. Conf
 ```
 
 See the [AI API reference](docs/backend/ai-api-reference.md), [frontend handoff](docs/frontend/ai-integration-handoff.md) and [Phase 4 report](docs/backend/phase4-report.md). Real Groq smoke and quality remain pending when credentials are absent. No frontend source, public deployment or Phase 5 work is included.
+
+## Additional formation support
+
+The current backend supports six templates, including3-4-2-1. It uses the existing validated role rules and unchanged coefficients; original-formation outcomes remain numerically identical. See the [formation extension report](docs/backend/formation-extension.md). Restart the backend to load it; the owner elected to leave the current service running until their own restart. The selected live fixture also has an independent ambiguous player-change ordering blocker, so formation support alone does not establish eligibility. No Phase6/public-release gate is cleared by this extension.

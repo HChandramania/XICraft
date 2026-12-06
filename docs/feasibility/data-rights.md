@@ -1,5 +1,12 @@
 # Data-rights verification
 
+## Phase 5E review - 6 December 2026
+
+Rechecked the existing [PitchAPI terms](https://pitchapi.dev/terms), still dated29 November2026; the provider-level decision below is unchanged. No new provider request, data grant, replay redistribution or source-data AI processing occurred. The ignored replay schema remains explicitly local-only; public packaging needs a separate recorded decision, and independent upstream evidence remains incomplete.
+
+The owner confirmed the hero image/video rights unverified. Their public files/consumers and stale optimized cache were removed, originals retained ignored with matching hashes, and an original CSS/SVG backdrop substituted. See [media remediation](../integration/media-remediation.md) for the artifact exclusion and separate prior-Git-history publication issue. This does not certify public historical-data permission or authorize history rewriting/deployment.
+
+
 ## Current owner decision: PitchAPI approved primary (2026-12-05)
 
 PitchAPI is the owner-approved primary provider for both live and historical match experiences. Provider-level usage permission is ESTABLISHED under [PitchAPI Terms of Use](https://pitchapi.dev/terms), version last updated 29 November 2026, verified 5 December 2026. The published grant covers commercial use, research, publishing, redistribution and derivative works without field-of-use limits or mandatory provider attribution. Independent third-party upstream rights verification has NOT been completed; that remains a separate residual uncertainty, not a reason to reopen provider selection or delay independent synthetic simulation.
@@ -122,3 +129,8 @@ Only exact independently authored server-demo checkpoints and validated simulati
 ## Groq migration - 6 December 2026
 
 Groq replaces Gemini under the latest owner instruction; prior Gemini-specific policy notes are historical. Exact independently authored demo evidence remains the only externally eligible class. Groq default inference non-retention has reliability/abuse exceptions and optional zero-data-retention settings; it does not establish upstream football-data permission. All provider-backed and arbitrary client-authored evidence still uses deterministic local summaries. See the current [AI provider verification](../backend/ai-api-reference.md). No new paid expenditure or data-publication authority follows.
+
+
+## Final live activation - owner confirmation, 6 December 2026
+
+The project owner explicitly confirms that PitchAPI permits public display and use of its football data for XICraft's non-commercial Dream11 assignment demonstration. This owner confirmation satisfies the project public-live activation gate for this stated use; it is not independent legal verification or a claim that upstream rights were independently audited. Enable PITCHAPI_ENABLED=true and PITCHAPI_PUBLIC_USE_CONFIRMED=true with the key supplied only through backend environment. Historical replay/data redistribution, original hero assets and external AI processing permissions are not expanded. Existing live evidence continues to use deterministic advisory fallback; Groq remains restricted to authorized synthetic evidence.

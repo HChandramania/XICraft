@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import {
   DndContext,
   MouseSensor,
@@ -107,6 +107,14 @@ function markerStyle(x: number, y: number): React.CSSProperties {
 function instructionVector(key: string, value: string, slotX: number): [number, number] {
   const inward = slotX < 50 ? 1 : slotX > 50 ? -1 : 0;
   switch (`${key}:${value}`) {
+    case "action:support_attack":
+      return [0, 9];
+    case "action:get_forward":
+      return [0, 14];
+    case "action:stay_wide":
+      return [-inward * 10, 0];
+    case "action:move_inside":
+      return [inward * 10, 0];
     case "forward_runs:often":
       return [0, 14];
     case "forward_runs:sometimes":
@@ -207,6 +215,7 @@ export function FootballPitch(props: PitchProps) {
   const { catalogue, formation, draft, original, squad, selectedSlot, onSelect, onSwap, disabled } = props;
   const [view, setView] = useState<PitchView>("edited");
   const [expanded, setExpanded] = useState(false);
+  const expandButton = useRef<HTMLButtonElement>(null);
   const [dragging, setDragging] = useState<string | null>(null);
   const selectedPlayer = selectedSlot ? squad.find((p) => p.id === draft.assignments[selectedSlot]) : null;
 
@@ -221,20 +230,8 @@ export function FootballPitch(props: PitchProps) {
     useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } }),
   );
 
-  useEffect(() => {
-    if (!expanded) return;
-    const onKey = (e: KeyboardEvent) => {
-      // Let an open popover close first; only the second Escape leaves full screen.
-      if (e.key === "Escape" && !document.querySelector("[data-radix-popper-content-wrapper]")) setExpanded(false);
-    };
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [expanded]);
+  // Activity hides rather than unmounts pages; temporary modal state must close.
+  useLayoutEffect(() => () => setExpanded(false), []);
 
   const handleMarker = (slotId: string) => {
     if (disabled) return;
@@ -264,10 +261,8 @@ export function FootballPitch(props: PitchProps) {
         "flex flex-col gap-3",
         expanded && "fixed inset-0 z-50 items-center justify-center bg-bg/95 p-3 backdrop-blur-md sm:p-6",
       )}
-      role={expanded ? "dialog" : undefined}
-      aria-modal={expanded || undefined}
-      aria-label={expanded ? "Pitch, full screen" : undefined}
     >
+      {expanded ? <DialogPrimitive.Title className="sr-only">Pitch, full screen</DialogPrimitive.Title> : null}
       <div className={cn("flex flex-wrap items-center justify-between gap-2", expanded && "w-full max-w-[min(100%,calc((100dvh-9rem)*105/68))]")}>
         {original ? (
           <ToggleGroup
@@ -294,6 +289,7 @@ export function FootballPitch(props: PitchProps) {
             </span>
           ) : null}
           <Button
+            ref={expandButton}
             variant="outline"
             size="icon-sm"
             onClick={() => setExpanded((v) => !v)}
@@ -356,7 +352,7 @@ export function FootballPitch(props: PitchProps) {
             const pid = shownDraft.assignments[slot.id];
             const player = squad.find((p) => p.id === pid);
             if (!player) return null;
-            if (showOriginal) return <StaticMarker key={slot.id} player={player} slotLabel={slot.label} x={slot.x} y={slot.y} />;
+            if (showOriginal) return <StaticMarker key={slot.id} player={player} role={slot.role} slotLabel={slot.label} x={slot.x} y={slot.y} />;
             return (
               <PlayerMarker
                 key={slot.id}
@@ -387,23 +383,28 @@ export function FootballPitch(props: PitchProps) {
         )}
       </p>
     </div>);
-  // Full screen renders into <body>: the page's <main> is its own stacking context, so a fixed
-  // overlay inside it would sit under the header. Popovers still portal later and stay on top.
-  return expanded ? createPortal(content, document.body) : content;
+  // Reuse Radix's modal focus containment, inert background and Escape handling.
+  // Portal to body keeps the pitch above the page header's stacking context.
+  return <DialogPrimitive.Root open={expanded} onOpenChange={setExpanded}>
+    {expanded ? <DialogPrimitive.Portal><DialogPrimitive.Content asChild aria-describedby={undefined}
+      onCloseAutoFocus={(event) => { event.preventDefault(); expandButton.current?.focus(); }}>
+      {content}
+    </DialogPrimitive.Content></DialogPrimitive.Portal> : content}
+  </DialogPrimitive.Root>;
 }
 
 function slotName(formation: Formation, id: string | number) {
   return formation.slots.find((s) => s.id === id)?.label ?? String(id);
 }
 
-function StaticMarker({ player, slotLabel, x, y }: { player: LineupPlayer; slotLabel: string; x: number; y: number }) {
+function StaticMarker({ player, role, slotLabel, x, y }: { player: LineupPlayer; role: LineupPlayer["position"]; slotLabel: string; x: number; y: number }) {
   return (
     <div
       style={markerStyle(x, y)}
       className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 p-1 left-[var(--v-left)] top-[var(--v-top)] md:left-[var(--h-left)] md:top-[var(--h-top)]"
     >
       <span className="grid size-9 place-items-center rounded-full border-2 border-white/50 bg-bg/80 font-display text-[15px] font-bold tabular text-fg/85 sm:size-10">
-        {player.shirt_number}
+        {player.shirt_number ?? role}
       </span>
       <span className="max-w-[78px] truncate rounded-md bg-black/55 px-1.5 py-px text-[10px] font-medium leading-tight text-white/85 sm:text-[11px]">
         {player.name.split(" ").slice(-1)[0]}
@@ -454,7 +455,7 @@ function PlayerMarker({
   const hasError = errorSlots.has(slotId);
   const hasWarning = warningSlots.has(slotId);
   const surname = player.name.split(" ").slice(-1)[0];
-  const outOfPosition = catalogue.role_groups[slot.role] !== catalogue.role_groups[player.position];
+  const outOfPosition = catalogue.backend ? !player.eligible_positions?.includes(slot.role) : catalogue.role_groups[slot.role] !== catalogue.role_groups[player.position];
 
   const style: React.CSSProperties = {
     ...markerStyle(x, y),
@@ -477,7 +478,7 @@ function PlayerMarker({
           onClick={onActivate}
           style={style}
           aria-pressed={selected}
-          aria-label={`${player.name}, ${slotLabel}, number ${player.shirt_number}${outOfPosition ? ", out of position" : ""}${changed ? ", changed" : ""}${
+          aria-label={`${player.name}, ${slotLabel}${player.shirt_number === null ? ", shirt number unavailable" : `, number ${player.shirt_number}`}${outOfPosition ? ", incompatible role" : ""}${changed ? ", changed" : ""}${
             swapTarget ? ". Press to swap with the selected player" : selected ? ". Selected" : ""
           }`}
           className={cn(
@@ -499,7 +500,7 @@ function PlayerMarker({
               isOver && "border-solid border-accent bg-accent/25",
             )}
           >
-            {player.shirt_number}
+            {player.shirt_number ?? slot.role}
             {changed ? <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border border-bg bg-accent" aria-hidden /> : null}
             {hasWarning || outOfPosition ? (
               <TriangleAlert className="absolute -bottom-1 -right-1.5 size-3.5 fill-bg text-warn" aria-hidden />
@@ -523,7 +524,7 @@ function PlayerMarker({
           <div>
             <p className="font-medium">{player.name}</p>
             <p className="mt-0.5 text-xs text-muted">
-              #{player.shirt_number} · Natural {player.position} · Playing {slotLabel}
+              {player.shirt_number === null ? "Shirt number unavailable" : `#${player.shirt_number}`} · Role {player.position} · Playing {slotLabel}
             </p>
           </div>
           <button type="button" onClick={() => onSelect(null)} className="rounded-full p-1 text-muted hover:text-fg cursor-pointer" aria-label="Close player editor">
@@ -532,7 +533,7 @@ function PlayerMarker({
         </div>
         {outOfPosition ? (
           <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-warn/10 px-2.5 py-1.5 text-xs text-[#fcd34d]">
-            <TriangleAlert className="size-3.5" aria-hidden /> Out of position — the backend may apply a penalty.
+            <TriangleAlert className="size-3.5" aria-hidden /> {catalogue.backend ? "Incompatible role — backend validation blocks this assignment." : "Out of position in the standalone mock model."}
           </p>
         ) : null}
         <div className="mt-4 space-y-3">

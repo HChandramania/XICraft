@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, FlaskConical, History, Menu, Radio, Search } from "lucide-react";
 import { GlassButton, LiquidGlassTabs, type GlassTab } from "@/components/ui/liquid-glass";
 import type { MatchSource, MatchSummary } from "@/types/api";
@@ -13,14 +11,16 @@ import { Skeleton } from "@/components/ui/feedback";
 import { FrameNotch } from "@/components/layout/brand";
 import { MethodologyDialog } from "@/components/layout/methodology-dialog";
 import { TeamBadge } from "./team-badge";
+import { PUBLIC_RELEASE } from "@/lib/release";
 import { LiveDot, statusLabel } from "./match-card";
 import { cn } from "@/lib/utils";
+import { FootballBackdrop } from "@/components/layout/football-backdrop";
 
-const NAV: GlassTab<MatchSource>[] = [
+const NAV: GlassTab<MatchSource>[] = ([
   { value: "live", label: "Live", icon: Radio },
   { value: "historical", label: "Historical", icon: History },
   { value: "demo", label: "Demo", icon: FlaskConical },
-];
+] satisfies GlassTab<MatchSource>[]).filter((s) => !PUBLIC_RELEASE || s.value !== "historical");
 
 export function Hero({
   featured,
@@ -182,36 +182,8 @@ export function Hero({
   );
 }
 
-/**
- * Looping background video. The still photo sits underneath as the poster,
- * the reduced-motion view and the fallback if the video is missing or fails.
- * Expects `${base}.webm` and `${base}.mp4`; override the base with
- * NEXT_PUBLIC_HERO_VIDEO_BASE.
- */
-const HERO_VIDEO = process.env.NEXT_PUBLIC_HERO_VIDEO_BASE ?? "/videos/hero";
-
 function HeroBackdrop() {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div className="absolute inset-0 -z-10" aria-hidden>
-      <Image src="/images/hero-stadium.jpg" alt="" fill priority sizes="100vw" className="animate-reveal object-cover object-[50%_40%]" />
-      {failed ? null : (
-        <video
-          className="absolute inset-0 size-full animate-reveal object-cover object-[50%_65%] motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          onError={() => setFailed(true)}
-        >
-          <source src={`${HERO_VIDEO}.webm`} type="video/webm" />
-          <source src={`${HERO_VIDEO}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
-        </video>
-      )}
-    </div>
-  );
+  return <FootballBackdrop className="-z-10 animate-reveal" />;
 }
 
 function FeaturedCard({ match, loading }: { match: MatchSummary | null; loading: boolean }) {

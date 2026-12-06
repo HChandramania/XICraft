@@ -10,10 +10,53 @@ import threading
 import time
 import uuid
 
-from pydantic import Field
-from .domain import FrozenModel, ProviderMatchState
+from pydantic import Field, ValidationError, StrictInt
+from .domain import FrozenModel, ProviderMatchState, Text, Score
 from .normalization import VERSION, historical_checkpoint, normalize, normalize_clock
 from .provider import Acquisition, DataError, PitchClient, ProviderSettings, SharedCache, utcnow
+from .reported_stats import ReportedStatistics, reported_statistics
+
+
+class ReportedPlayer(FrozenModel):
+    player_id: Text
+    name: Text
+
+
+class ReportedTeam(FrozenModel):
+    team_id: Text
+    name: Text
+    starting_players: tuple[ReportedPlayer, ...] = Field(default=(), max_length=11)
+
+
+class LiveOverview(FrozenModel):
+    """Reported display facts only; never an eligible simulation checkpoint."""
+    teams: tuple[ReportedTeam, ReportedTeam]
+    score: tuple[Score, Score]
+    minute: StrictInt = Field(ge=0, le=120)
+    clock_display: Text
+
+
+def live_overview(data: dict) -> LiveOverview | None:
+    try:
+        teams = []
+        for side in ("home", "away"):
+            identity = data[side + "_team"]
+            players = ()
+            sheet = (data.get("lineups") or {}).get(side)
+            if isinstance(sheet, dict) and sheet.get("confirmed") is True:
+                try:
+                    players = tuple(ReportedPlayer(player_id=p["player_id"], name=p["name"]) for p in sheet["starters"])
+                    if len(players) != 11 or len({p.player_id for p in players}) != 11:
+                        players = ()
+                except (KeyError, TypeError, ValidationError):
+                    players = ()
+            teams.append(ReportedTeam(team_id=identity["id"], name=identity["name"], starting_players=players))
+        if teams[0].team_id == teams[1].team_id:
+            return None
+        return LiveOverview(teams=tuple(teams), score=(data["score_home"], data["score_away"]),
+                            minute=data["clock"]["minute"], clock_display=data["clock"]["display"])
+    except (KeyError, TypeError, AttributeError, ValidationError):
+        return None
 
 
 class MatchContext(FrozenModel):
@@ -22,6 +65,8 @@ class MatchContext(FrozenModel):
     eligibility_code: str | None = None
     eligibility_reason: str | None = None
     checkpoint: ProviderMatchState | None = None
+    overview: LiveOverview | None = None
+    reported_stats: ReportedStatistics | None = None
     retrieved_at_utc: datetime
     cache_age_seconds: float = 0
     provider_fetched_at: datetime | None = None
@@ -111,6 +156,7 @@ class PitchProvider:
                 provider_fetched_at=data.get("fetched_at"), provider_age_seconds=data.get("age_seconds"),
                 provider_stale=data.get("stale"), raw_clock=json.dumps(
                     {k:data["clock"][k] for k in ("period", "minute", "added", "elapsed_seconds", "display")}, sort_keys=True))
+            metadata["reported_stats"] = reported_statistics(data.get("stats"))
             if data.get("stale") is not False:
                 raise DataError("MATCH_CONTEXT_INCONSISTENT", "Provider snapshot is stale or freshness is unknown", 422)
             if not isinstance(data.get("lineups"), dict):
@@ -125,6 +171,8 @@ class PitchProvider:
                               on_pitch=data["on_pitch"])
             return MatchContext(**metadata, eligible=True, checkpoint=state)
         except DataError as exc:
+            if data.get("match_id") == match_id:
+                metadata["overview"] = live_overview(data)
             return MatchContext(**metadata, eligible=False, eligibility_code=exc.code, eligibility_reason=exc.message)
         except (KeyError, TypeError, ValueError):
             raise DataError("PROVIDER_INVALID_RESPONSE", "Detailed live response schema is unsupported") from None

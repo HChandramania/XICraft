@@ -54,6 +54,7 @@ export function LiveDot() {
 
 export function MatchCard({ match, featured }: { match: MatchSummary; featured?: boolean }) {
   const eligible = match.eligibility.eligible;
+  const viewable = eligible || match.eligibility.unchecked;
   return (
     <article
       className={cn(
@@ -100,7 +101,7 @@ export function MatchCard({ match, featured }: { match: MatchSummary; featured?:
             <Lock className="size-3" aria-hidden /> {match.eligibility.reason ?? "Not available"}
           </span>
         )}
-        {eligible ? (
+        {viewable ? (
           <Button asChild variant="white" size="sm">
             <Link href={`/matches/${encodeURIComponent(match.id)}`}>
               View match <ArrowUpRight />

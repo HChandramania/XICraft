@@ -15,6 +15,7 @@ FORMATIONS = MappingProxyType({
     "4-4-2": ("GK", "FB", "CB", "CB", "FB", "W", "CM", "CM", "W", "ST", "ST"),
     "3-4-3": ("GK", "CB", "CB", "CB", "WB", "CM", "CM", "WB", "W", "ST", "W"),
     "3-5-2": ("GK", "CB", "CB", "CB", "WB", "CM", "DM", "CM", "WB", "ST", "ST"),
+    "3-4-2-1": ("GK", "CB", "CB", "CB", "WB", "CM", "CM", "WB", "AM", "AM", "ST"),
 })
 OUTFIELD = ("FB", "CB", "WB", "DM", "CM", "AM", "W", "ST")
 INSTRUCTIONS = MappingProxyType({

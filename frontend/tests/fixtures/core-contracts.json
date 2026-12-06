@@ -1,0 +1,4642 @@
+{
+  "notice": "Independently authored fictional contracts only; not acquired provider data or a playable real replay bundle.",
+  "demos": {
+    "S02": {
+      "scenario_id": "S02",
+      "title": "Trailing at halftime against a compact block",
+      "synthetic": true,
+      "snapshot": {
+        "snapshot_id": "S02-synthetic",
+        "schema_version": "matchstate-v1",
+        "source_type": "synthetic",
+        "source_provider": "xicraft-synthetic",
+        "provider_match_id": null,
+        "competition": "Fictional Development League",
+        "match_status": "halftime",
+        "period": "HT",
+        "minute": 45,
+        "remaining_minutes": 45,
+        "score": [
+          0,
+          1
+        ],
+        "teams": [
+          {
+            "team_id": "Aster",
+            "display_name": "Aster FC",
+            "score": 0,
+            "players": [
+              {
+                "player_id": "Aster-fictional-00",
+                "display_name": "Aster Player 1",
+                "position": "GK",
+                "eligible_positions": [
+                  "GK"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-01",
+                "display_name": "Aster Player 2",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-02",
+                "display_name": "Aster Player 3",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-03",
+                "display_name": "Aster Player 4",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-04",
+                "display_name": "Aster Player 5",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-05",
+                "display_name": "Aster Player 6",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-06",
+                "display_name": "Aster Player 7",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-07",
+                "display_name": "Aster Player 8",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-08",
+                "display_name": "Aster Player 9",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-09",
+                "display_name": "Aster Player 10",
+                "position": "ST",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-10",
+                "display_name": "Aster Player 11",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              }
+            ],
+            "original_plan": {
+              "formation": "4-3-3",
+              "assignments": [
+                {
+                  "slot": 0,
+                  "player_id": "Aster-fictional-00"
+                },
+                {
+                  "slot": 1,
+                  "player_id": "Aster-fictional-01"
+                },
+                {
+                  "slot": 2,
+                  "player_id": "Aster-fictional-02"
+                },
+                {
+                  "slot": 3,
+                  "player_id": "Aster-fictional-03"
+                },
+                {
+                  "slot": 4,
+                  "player_id": "Aster-fictional-04"
+                },
+                {
+                  "slot": 5,
+                  "player_id": "Aster-fictional-05"
+                },
+                {
+                  "slot": 6,
+                  "player_id": "Aster-fictional-06"
+                },
+                {
+                  "slot": 7,
+                  "player_id": "Aster-fictional-07"
+                },
+                {
+                  "slot": 8,
+                  "player_id": "Aster-fictional-08"
+                },
+                {
+                  "slot": 9,
+                  "player_id": "Aster-fictional-09"
+                },
+                {
+                  "slot": 10,
+                  "player_id": "Aster-fictional-10"
+                }
+              ],
+              "tactics": {
+                "mentality": 0.5,
+                "pressing": 0.5,
+                "line": 0.5,
+                "width": 0.5,
+                "tempo": 0.5,
+                "directness": 0.5
+              },
+              "instructions": []
+            },
+            "starting_formation": "4-3-3",
+            "current_formation": null,
+            "current_formation_status": "unknown",
+            "evidence": {
+              "shots": 6,
+              "quality_sum": 0.6,
+              "shots_with_quality": 6,
+              "category": "synthetic"
+            },
+            "profile": {
+              "defensive_width": 0.5,
+              "counter_threat": 0.5,
+              "status": "assumed"
+            },
+            "provenance": [
+              {
+                "field": "*",
+                "category": "synthetic",
+                "source_ref": "independently authored fictional fixture",
+                "evidence_ids": [],
+                "method": "All child fields synthetic; role eligibility is a broad development assumption."
+              }
+            ]
+          },
+          {
+            "team_id": "Birch",
+            "display_name": "Birch United",
+            "score": 1,
+            "players": [
+              {
+                "player_id": "Birch-fictional-00",
+                "display_name": "Birch Player 1",
+                "position": "GK",
+                "eligible_positions": [
+                  "GK"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-01",
+                "display_name": "Birch Player 2",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-02",
+                "display_name": "Birch Player 3",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-03",
+                "display_name": "Birch Player 4",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-04",
+                "display_name": "Birch Player 5",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-05",
+                "display_name": "Birch Player 6",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-06",
+                "display_name": "Birch Player 7",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-07",
+                "display_name": "Birch Player 8",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-08",
+                "display_name": "Birch Player 9",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-09",
+                "display_name": "Birch Player 10",
+                "position": "ST",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-10",
+                "display_name": "Birch Player 11",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              }
+            ],
+            "original_plan": {
+              "formation": "4-3-3",
+              "assignments": [
+                {
+                  "slot": 0,
+                  "player_id": "Birch-fictional-00"
+                },
+                {
+                  "slot": 1,
+                  "player_id": "Birch-fictional-01"
+                },
+                {
+                  "slot": 2,
+                  "player_id": "Birch-fictional-02"
+                },
+                {
+                  "slot": 3,
+                  "player_id": "Birch-fictional-03"
+                },
+                {
+                  "slot": 4,
+                  "player_id": "Birch-fictional-04"
+                },
+                {
+                  "slot": 5,
+                  "player_id": "Birch-fictional-05"
+                },
+                {
+                  "slot": 6,
+                  "player_id": "Birch-fictional-06"
+                },
+                {
+                  "slot": 7,
+                  "player_id": "Birch-fictional-07"
+                },
+                {
+                  "slot": 8,
+                  "player_id": "Birch-fictional-08"
+                },
+                {
+                  "slot": 9,
+                  "player_id": "Birch-fictional-09"
+                },
+                {
+                  "slot": 10,
+                  "player_id": "Birch-fictional-10"
+                }
+              ],
+              "tactics": {
+                "mentality": 0.3,
+                "pressing": 0.3,
+                "line": 0.2,
+                "width": 0.3,
+                "tempo": 0.3,
+                "directness": 0.2
+              },
+              "instructions": []
+            },
+            "starting_formation": "4-3-3",
+            "current_formation": null,
+            "current_formation_status": "unknown",
+            "evidence": {
+              "shots": 6,
+              "quality_sum": 0.6,
+              "shots_with_quality": 6,
+              "category": "synthetic"
+            },
+            "profile": {
+              "defensive_width": 0.1,
+              "counter_threat": 0.3,
+              "status": "assumed"
+            },
+            "provenance": [
+              {
+                "field": "*",
+                "category": "synthetic",
+                "source_ref": "independently authored fictional fixture",
+                "evidence_ids": [],
+                "method": "All child fields synthetic; role eligibility is a broad development assumption."
+              }
+            ]
+          }
+        ],
+        "source_updated_at_utc": null,
+        "retrieved_at_utc": null,
+        "provenance": [
+          {
+            "field": "*",
+            "category": "synthetic",
+            "source_ref": "independently constructed synthetic fixture",
+            "evidence_ids": [],
+            "method": null
+          }
+        ],
+        "missing_data": [
+          "Verified current formations and provider freshness unavailable."
+        ],
+        "assumptions": [
+          "All numerical inputs synthetic or assumed; no calibration.",
+          "Regulation clock only; stoppage time omitted."
+        ]
+      },
+      "suggested_controlled_team_id": "Aster",
+      "suggested_alternative": {
+        "formation": "4-3-3",
+        "assignments": [
+          {
+            "slot": 0,
+            "player_id": "Aster-fictional-00"
+          },
+          {
+            "slot": 1,
+            "player_id": "Aster-fictional-01"
+          },
+          {
+            "slot": 2,
+            "player_id": "Aster-fictional-02"
+          },
+          {
+            "slot": 3,
+            "player_id": "Aster-fictional-03"
+          },
+          {
+            "slot": 4,
+            "player_id": "Aster-fictional-04"
+          },
+          {
+            "slot": 5,
+            "player_id": "Aster-fictional-05"
+          },
+          {
+            "slot": 6,
+            "player_id": "Aster-fictional-06"
+          },
+          {
+            "slot": 7,
+            "player_id": "Aster-fictional-07"
+          },
+          {
+            "slot": 8,
+            "player_id": "Aster-fictional-08"
+          },
+          {
+            "slot": 9,
+            "player_id": "Aster-fictional-09"
+          },
+          {
+            "slot": 10,
+            "player_id": "Aster-fictional-10"
+          }
+        ],
+        "tactics": {
+          "mentality": 0.5,
+          "pressing": 0.5,
+          "line": 0.5,
+          "width": 1,
+          "tempo": 0.5,
+          "directness": 0.5
+        },
+        "instructions": []
+      }
+    },
+    "S04": {
+      "scenario_id": "S04",
+      "title": "Minute 65 against a direct counterattacking opponent",
+      "synthetic": true,
+      "snapshot": {
+        "snapshot_id": "S04-late",
+        "schema_version": "matchstate-v1",
+        "source_type": "synthetic",
+        "source_provider": "xicraft-synthetic",
+        "provider_match_id": null,
+        "competition": "Fictional Development League",
+        "match_status": "in_play",
+        "period": "2H",
+        "minute": 65,
+        "remaining_minutes": 25,
+        "score": [
+          0,
+          0
+        ],
+        "teams": [
+          {
+            "team_id": "Aster",
+            "display_name": "Aster FC",
+            "score": 0,
+            "players": [
+              {
+                "player_id": "Aster-fictional-00",
+                "display_name": "Aster Player 1",
+                "position": "GK",
+                "eligible_positions": [
+                  "GK"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-01",
+                "display_name": "Aster Player 2",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-02",
+                "display_name": "Aster Player 3",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-03",
+                "display_name": "Aster Player 4",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-04",
+                "display_name": "Aster Player 5",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-05",
+                "display_name": "Aster Player 6",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-06",
+                "display_name": "Aster Player 7",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-07",
+                "display_name": "Aster Player 8",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-08",
+                "display_name": "Aster Player 9",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-09",
+                "display_name": "Aster Player 10",
+                "position": "ST",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-10",
+                "display_name": "Aster Player 11",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              }
+            ],
+            "original_plan": {
+              "formation": "4-3-3",
+              "assignments": [
+                {
+                  "slot": 0,
+                  "player_id": "Aster-fictional-00"
+                },
+                {
+                  "slot": 1,
+                  "player_id": "Aster-fictional-01"
+                },
+                {
+                  "slot": 2,
+                  "player_id": "Aster-fictional-02"
+                },
+                {
+                  "slot": 3,
+                  "player_id": "Aster-fictional-03"
+                },
+                {
+                  "slot": 4,
+                  "player_id": "Aster-fictional-04"
+                },
+                {
+                  "slot": 5,
+                  "player_id": "Aster-fictional-05"
+                },
+                {
+                  "slot": 6,
+                  "player_id": "Aster-fictional-06"
+                },
+                {
+                  "slot": 7,
+                  "player_id": "Aster-fictional-07"
+                },
+                {
+                  "slot": 8,
+                  "player_id": "Aster-fictional-08"
+                },
+                {
+                  "slot": 9,
+                  "player_id": "Aster-fictional-09"
+                },
+                {
+                  "slot": 10,
+                  "player_id": "Aster-fictional-10"
+                }
+              ],
+              "tactics": {
+                "mentality": 0.5,
+                "pressing": 0.5,
+                "line": 0.5,
+                "width": 0.5,
+                "tempo": 0.5,
+                "directness": 0.5
+              },
+              "instructions": []
+            },
+            "starting_formation": "4-3-3",
+            "current_formation": null,
+            "current_formation_status": "unknown",
+            "evidence": {
+              "shots": 6,
+              "quality_sum": 0.6,
+              "shots_with_quality": 6,
+              "category": "synthetic"
+            },
+            "profile": {
+              "defensive_width": 0.5,
+              "counter_threat": 0.5,
+              "status": "assumed"
+            },
+            "provenance": [
+              {
+                "field": "*",
+                "category": "synthetic",
+                "source_ref": "independently authored fictional fixture",
+                "evidence_ids": [],
+                "method": "All child fields synthetic; role eligibility is a broad development assumption."
+              }
+            ]
+          },
+          {
+            "team_id": "Birch",
+            "display_name": "Birch United",
+            "score": 0,
+            "players": [
+              {
+                "player_id": "Birch-fictional-00",
+                "display_name": "Birch Player 1",
+                "position": "GK",
+                "eligible_positions": [
+                  "GK"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-01",
+                "display_name": "Birch Player 2",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-02",
+                "display_name": "Birch Player 3",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-03",
+                "display_name": "Birch Player 4",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-04",
+                "display_name": "Birch Player 5",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-05",
+                "display_name": "Birch Player 6",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-06",
+                "display_name": "Birch Player 7",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-07",
+                "display_name": "Birch Player 8",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-08",
+                "display_name": "Birch Player 9",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-09",
+                "display_name": "Birch Player 10",
+                "position": "ST",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-10",
+                "display_name": "Birch Player 11",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              }
+            ],
+            "original_plan": {
+              "formation": "4-3-3",
+              "assignments": [
+                {
+                  "slot": 0,
+                  "player_id": "Birch-fictional-00"
+                },
+                {
+                  "slot": 1,
+                  "player_id": "Birch-fictional-01"
+                },
+                {
+                  "slot": 2,
+                  "player_id": "Birch-fictional-02"
+                },
+                {
+                  "slot": 3,
+                  "player_id": "Birch-fictional-03"
+                },
+                {
+                  "slot": 4,
+                  "player_id": "Birch-fictional-04"
+                },
+                {
+                  "slot": 5,
+                  "player_id": "Birch-fictional-05"
+                },
+                {
+                  "slot": 6,
+                  "player_id": "Birch-fictional-06"
+                },
+                {
+                  "slot": 7,
+                  "player_id": "Birch-fictional-07"
+                },
+                {
+                  "slot": 8,
+                  "player_id": "Birch-fictional-08"
+                },
+                {
+                  "slot": 9,
+                  "player_id": "Birch-fictional-09"
+                },
+                {
+                  "slot": 10,
+                  "player_id": "Birch-fictional-10"
+                }
+              ],
+              "tactics": {
+                "mentality": 0.5,
+                "pressing": 0.3,
+                "line": 0.3,
+                "width": 0.5,
+                "tempo": 0.8,
+                "directness": 0.95
+              },
+              "instructions": []
+            },
+            "starting_formation": "4-3-3",
+            "current_formation": null,
+            "current_formation_status": "unknown",
+            "evidence": {
+              "shots": 6,
+              "quality_sum": 0.6,
+              "shots_with_quality": 6,
+              "category": "synthetic"
+            },
+            "profile": {
+              "defensive_width": 0.4,
+              "counter_threat": 1.0,
+              "status": "assumed"
+            },
+            "provenance": [
+              {
+                "field": "*",
+                "category": "synthetic",
+                "source_ref": "independently authored fictional fixture",
+                "evidence_ids": [],
+                "method": "All child fields synthetic; role eligibility is a broad development assumption."
+              }
+            ]
+          }
+        ],
+        "source_updated_at_utc": null,
+        "retrieved_at_utc": null,
+        "provenance": [
+          {
+            "field": "*",
+            "category": "synthetic",
+            "source_ref": "independently constructed synthetic fixture",
+            "evidence_ids": [],
+            "method": null
+          }
+        ],
+        "missing_data": [
+          "Verified current formations and provider freshness unavailable."
+        ],
+        "assumptions": [
+          "All numerical inputs synthetic or assumed; no calibration.",
+          "Regulation clock only; stoppage time omitted."
+        ]
+      },
+      "suggested_controlled_team_id": "Aster",
+      "suggested_alternative": {
+        "formation": "4-3-3",
+        "assignments": [
+          {
+            "slot": 0,
+            "player_id": "Aster-fictional-00"
+          },
+          {
+            "slot": 1,
+            "player_id": "Aster-fictional-01"
+          },
+          {
+            "slot": 2,
+            "player_id": "Aster-fictional-02"
+          },
+          {
+            "slot": 3,
+            "player_id": "Aster-fictional-03"
+          },
+          {
+            "slot": 4,
+            "player_id": "Aster-fictional-04"
+          },
+          {
+            "slot": 5,
+            "player_id": "Aster-fictional-05"
+          },
+          {
+            "slot": 6,
+            "player_id": "Aster-fictional-06"
+          },
+          {
+            "slot": 7,
+            "player_id": "Aster-fictional-07"
+          },
+          {
+            "slot": 8,
+            "player_id": "Aster-fictional-08"
+          },
+          {
+            "slot": 9,
+            "player_id": "Aster-fictional-09"
+          },
+          {
+            "slot": 10,
+            "player_id": "Aster-fictional-10"
+          }
+        ],
+        "tactics": {
+          "mentality": 0.5,
+          "pressing": 1,
+          "line": 1,
+          "width": 0.5,
+          "tempo": 0.5,
+          "directness": 0.5
+        },
+        "instructions": []
+      }
+    }
+  },
+  "summaries": [
+    {
+      "scenario_id": "S02",
+      "title": "Trailing at halftime against a compact block",
+      "synthetic": true,
+      "minute": 45.0,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "title": "Minute 65 against a direct counterattacking opponent",
+      "synthetic": true,
+      "minute": 65.0,
+      "score": [
+        0,
+        0
+      ]
+    }
+  ],
+  "catalogue": {
+    "model_version": "xicraft-experimental-v1",
+    "formations": [
+      {
+        "formation_id": "4-3-3",
+        "name": "4-3-3",
+        "slots": [
+          {
+            "slot": 0,
+            "role": "GK",
+            "eligible_player_roles": [
+              "GK"
+            ],
+            "x": 0.5,
+            "y": 0.08
+          },
+          {
+            "slot": 1,
+            "role": "FB",
+            "eligible_player_roles": [
+              "FB"
+            ],
+            "x": 0.2,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 2,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.4,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 3,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.6,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 4,
+            "role": "FB",
+            "eligible_player_roles": [
+              "FB"
+            ],
+            "x": 0.8,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 5,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.25,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 6,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.5,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 7,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.75,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 8,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.25,
+            "y": 0.8999999999999999
+          },
+          {
+            "slot": 9,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.5,
+            "y": 0.8999999999999999
+          },
+          {
+            "slot": 10,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.75,
+            "y": 0.8999999999999999
+          }
+        ]
+      },
+      {
+        "formation_id": "4-2-3-1",
+        "name": "4-2-3-1",
+        "slots": [
+          {
+            "slot": 0,
+            "role": "GK",
+            "eligible_player_roles": [
+              "GK"
+            ],
+            "x": 0.5,
+            "y": 0.08
+          },
+          {
+            "slot": 1,
+            "role": "FB",
+            "eligible_player_roles": [
+              "FB"
+            ],
+            "x": 0.2,
+            "y": 0.285
+          },
+          {
+            "slot": 2,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.4,
+            "y": 0.285
+          },
+          {
+            "slot": 3,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.6,
+            "y": 0.285
+          },
+          {
+            "slot": 4,
+            "role": "FB",
+            "eligible_player_roles": [
+              "FB"
+            ],
+            "x": 0.8,
+            "y": 0.285
+          },
+          {
+            "slot": 5,
+            "role": "DM",
+            "eligible_player_roles": [
+              "DM"
+            ],
+            "x": 0.3333333333333333,
+            "y": 0.49
+          },
+          {
+            "slot": 6,
+            "role": "DM",
+            "eligible_player_roles": [
+              "DM"
+            ],
+            "x": 0.6666666666666666,
+            "y": 0.49
+          },
+          {
+            "slot": 7,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.25,
+            "y": 0.695
+          },
+          {
+            "slot": 8,
+            "role": "AM",
+            "eligible_player_roles": [
+              "AM"
+            ],
+            "x": 0.5,
+            "y": 0.695
+          },
+          {
+            "slot": 9,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.75,
+            "y": 0.695
+          },
+          {
+            "slot": 10,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.5,
+            "y": 0.8999999999999999
+          }
+        ]
+      },
+      {
+        "formation_id": "4-4-2",
+        "name": "4-4-2",
+        "slots": [
+          {
+            "slot": 0,
+            "role": "GK",
+            "eligible_player_roles": [
+              "GK"
+            ],
+            "x": 0.5,
+            "y": 0.08
+          },
+          {
+            "slot": 1,
+            "role": "FB",
+            "eligible_player_roles": [
+              "FB"
+            ],
+            "x": 0.2,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 2,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.4,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 3,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.6,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 4,
+            "role": "FB",
+            "eligible_player_roles": [
+              "FB"
+            ],
+            "x": 0.8,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 5,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.2,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 6,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.4,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 7,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.6,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 8,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.8,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 9,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.3333333333333333,
+            "y": 0.8999999999999999
+          },
+          {
+            "slot": 10,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.6666666666666666,
+            "y": 0.8999999999999999
+          }
+        ]
+      },
+      {
+        "formation_id": "3-4-3",
+        "name": "3-4-3",
+        "slots": [
+          {
+            "slot": 0,
+            "role": "GK",
+            "eligible_player_roles": [
+              "GK"
+            ],
+            "x": 0.5,
+            "y": 0.08
+          },
+          {
+            "slot": 1,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.25,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 2,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.5,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 3,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.75,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 4,
+            "role": "WB",
+            "eligible_player_roles": [
+              "WB"
+            ],
+            "x": 0.2,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 5,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.4,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 6,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.6,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 7,
+            "role": "WB",
+            "eligible_player_roles": [
+              "WB"
+            ],
+            "x": 0.8,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 8,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.25,
+            "y": 0.8999999999999999
+          },
+          {
+            "slot": 9,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.5,
+            "y": 0.8999999999999999
+          },
+          {
+            "slot": 10,
+            "role": "W",
+            "eligible_player_roles": [
+              "W"
+            ],
+            "x": 0.75,
+            "y": 0.8999999999999999
+          }
+        ]
+      },
+      {
+        "formation_id": "3-5-2",
+        "name": "3-5-2",
+        "slots": [
+          {
+            "slot": 0,
+            "role": "GK",
+            "eligible_player_roles": [
+              "GK"
+            ],
+            "x": 0.5,
+            "y": 0.08
+          },
+          {
+            "slot": 1,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.25,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 2,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.5,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 3,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.75,
+            "y": 0.35333333333333333
+          },
+          {
+            "slot": 4,
+            "role": "WB",
+            "eligible_player_roles": [
+              "WB"
+            ],
+            "x": 0.16666666666666666,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 5,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.3333333333333333,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 6,
+            "role": "DM",
+            "eligible_player_roles": [
+              "DM"
+            ],
+            "x": 0.5,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 7,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.6666666666666666,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 8,
+            "role": "WB",
+            "eligible_player_roles": [
+              "WB"
+            ],
+            "x": 0.8333333333333334,
+            "y": 0.6266666666666666
+          },
+          {
+            "slot": 9,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.3333333333333333,
+            "y": 0.8999999999999999
+          },
+          {
+            "slot": 10,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.6666666666666666,
+            "y": 0.8999999999999999
+          }
+        ]
+      },
+      {
+        "formation_id": "3-4-2-1",
+        "name": "3-4-2-1",
+        "slots": [
+          {
+            "slot": 0,
+            "role": "GK",
+            "eligible_player_roles": [
+              "GK"
+            ],
+            "x": 0.5,
+            "y": 0.08
+          },
+          {
+            "slot": 1,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.25,
+            "y": 0.285
+          },
+          {
+            "slot": 2,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.5,
+            "y": 0.285
+          },
+          {
+            "slot": 3,
+            "role": "CB",
+            "eligible_player_roles": [
+              "CB"
+            ],
+            "x": 0.75,
+            "y": 0.285
+          },
+          {
+            "slot": 4,
+            "role": "WB",
+            "eligible_player_roles": [
+              "WB"
+            ],
+            "x": 0.2,
+            "y": 0.49
+          },
+          {
+            "slot": 5,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.4,
+            "y": 0.49
+          },
+          {
+            "slot": 6,
+            "role": "CM",
+            "eligible_player_roles": [
+              "CM"
+            ],
+            "x": 0.6,
+            "y": 0.49
+          },
+          {
+            "slot": 7,
+            "role": "WB",
+            "eligible_player_roles": [
+              "WB"
+            ],
+            "x": 0.8,
+            "y": 0.49
+          },
+          {
+            "slot": 8,
+            "role": "AM",
+            "eligible_player_roles": [
+              "AM"
+            ],
+            "x": 0.3333333333333333,
+            "y": 0.695
+          },
+          {
+            "slot": 9,
+            "role": "AM",
+            "eligible_player_roles": [
+              "AM"
+            ],
+            "x": 0.6666666666666666,
+            "y": 0.695
+          },
+          {
+            "slot": 10,
+            "role": "ST",
+            "eligible_player_roles": [
+              "ST"
+            ],
+            "x": 0.5,
+            "y": 0.8999999999999999
+          }
+        ]
+      }
+    ],
+    "team_controls": [
+      {
+        "name": "mentality",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "neutral": 0.5,
+        "suggested_options": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "name": "pressing",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "neutral": 0.5,
+        "suggested_options": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "name": "line",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "neutral": 0.5,
+        "suggested_options": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "name": "width",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "neutral": 0.5,
+        "suggested_options": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "name": "tempo",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "neutral": 0.5,
+        "suggested_options": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "name": "directness",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "neutral": 0.5,
+        "suggested_options": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    "player_instructions": [
+      {
+        "role": "GK",
+        "actions": [
+          "hold_position"
+        ]
+      },
+      {
+        "role": "CB",
+        "actions": [
+          "hold_position",
+          "support_attack"
+        ]
+      },
+      {
+        "role": "DM",
+        "actions": [
+          "hold_position",
+          "support_attack",
+          "move_inside"
+        ]
+      },
+      {
+        "role": "CM",
+        "actions": [
+          "hold_position",
+          "support_attack",
+          "get_forward",
+          "move_inside"
+        ]
+      },
+      {
+        "role": "FB",
+        "actions": [
+          "hold_position",
+          "support_attack",
+          "get_forward",
+          "stay_wide",
+          "move_inside"
+        ]
+      },
+      {
+        "role": "WB",
+        "actions": [
+          "hold_position",
+          "support_attack",
+          "get_forward",
+          "stay_wide",
+          "move_inside"
+        ]
+      },
+      {
+        "role": "AM",
+        "actions": [
+          "hold_position",
+          "support_attack",
+          "get_forward",
+          "stay_wide",
+          "move_inside"
+        ]
+      },
+      {
+        "role": "W",
+        "actions": [
+          "hold_position",
+          "support_attack",
+          "get_forward",
+          "stay_wide",
+          "move_inside"
+        ]
+      },
+      {
+        "role": "ST",
+        "actions": [
+          "hold_position",
+          "support_attack",
+          "get_forward",
+          "stay_wide",
+          "move_inside"
+        ]
+      }
+    ],
+    "constraints": [
+      "Exactly eleven distinct on-pitch players and slots; one goalkeeper.",
+      "Slot role must occur in player's eligible_positions.",
+      "At most one compatible instruction per player.",
+      "hold_position is the explicit neutral instruction."
+    ],
+    "coordinate_status": "UI layout metadata; not observed tracking"
+  },
+  "reported_stats": {
+    "possession": {
+      "home": 58.0,
+      "away": 42.0
+    },
+    "shots": {
+      "home": 7.0,
+      "away": 15.0
+    },
+    "shots_on_target": {
+      "home": 0.0,
+      "away": 6.0
+    },
+    "xg": {
+      "home": 0.64,
+      "away": 1.92
+    }
+  },
+  "context": {
+    "match_id": "fictional-provider-match",
+    "eligible": true,
+    "eligibility_code": null,
+    "eligibility_reason": null,
+    "checkpoint": {
+      "snapshot_id": "snapshot-fictional-contract",
+      "schema_version": "matchstate-v1",
+      "source_type": "historical",
+      "source_provider": "pitchapi",
+      "provider_match_id": "fictional-provider-match",
+      "competition": "Fictional Development League",
+      "match_status": "halftime",
+      "period": "HT",
+      "minute": 45,
+      "remaining_minutes": 45,
+      "score": [
+        0,
+        1
+      ],
+      "teams": [
+        {
+          "team_id": "Aster",
+          "display_name": "Aster FC",
+          "score": 0,
+          "players": [
+            {
+              "player_id": "Aster-fictional-00",
+              "display_name": "Aster Player 1",
+              "position": "GK",
+              "eligible_positions": [
+                "GK"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-01",
+              "display_name": "Aster Player 2",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-02",
+              "display_name": "Aster Player 3",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-03",
+              "display_name": "Aster Player 4",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-04",
+              "display_name": "Aster Player 5",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-05",
+              "display_name": "Aster Player 6",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-06",
+              "display_name": "Aster Player 7",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-07",
+              "display_name": "Aster Player 8",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-08",
+              "display_name": "Aster Player 9",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-09",
+              "display_name": "Aster Player 10",
+              "position": "ST",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-10",
+              "display_name": "Aster Player 11",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            }
+          ],
+          "original_plan": {
+            "formation": "4-3-3",
+            "assignments": [
+              {
+                "slot": 0,
+                "player_id": "Aster-fictional-00"
+              },
+              {
+                "slot": 1,
+                "player_id": "Aster-fictional-01"
+              },
+              {
+                "slot": 2,
+                "player_id": "Aster-fictional-02"
+              },
+              {
+                "slot": 3,
+                "player_id": "Aster-fictional-03"
+              },
+              {
+                "slot": 4,
+                "player_id": "Aster-fictional-04"
+              },
+              {
+                "slot": 5,
+                "player_id": "Aster-fictional-05"
+              },
+              {
+                "slot": 6,
+                "player_id": "Aster-fictional-06"
+              },
+              {
+                "slot": 7,
+                "player_id": "Aster-fictional-07"
+              },
+              {
+                "slot": 8,
+                "player_id": "Aster-fictional-08"
+              },
+              {
+                "slot": 9,
+                "player_id": "Aster-fictional-09"
+              },
+              {
+                "slot": 10,
+                "player_id": "Aster-fictional-10"
+              }
+            ],
+            "tactics": {
+              "mentality": 0.5,
+              "pressing": 0.5,
+              "line": 0.5,
+              "width": 0.5,
+              "tempo": 0.5,
+              "directness": 0.5
+            },
+            "instructions": []
+          },
+          "starting_formation": "4-3-3",
+          "current_formation": null,
+          "current_formation_status": "unknown",
+          "evidence": {
+            "shots": 6,
+            "quality_sum": 0.6,
+            "shots_with_quality": 6,
+            "category": "synthetic"
+          },
+          "profile": {
+            "defensive_width": 0.5,
+            "counter_threat": 0.5,
+            "status": "assumed"
+          },
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        },
+        {
+          "team_id": "Birch",
+          "display_name": "Birch United",
+          "score": 1,
+          "players": [
+            {
+              "player_id": "Birch-fictional-00",
+              "display_name": "Birch Player 1",
+              "position": "GK",
+              "eligible_positions": [
+                "GK"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-01",
+              "display_name": "Birch Player 2",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-02",
+              "display_name": "Birch Player 3",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-03",
+              "display_name": "Birch Player 4",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-04",
+              "display_name": "Birch Player 5",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-05",
+              "display_name": "Birch Player 6",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-06",
+              "display_name": "Birch Player 7",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-07",
+              "display_name": "Birch Player 8",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-08",
+              "display_name": "Birch Player 9",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-09",
+              "display_name": "Birch Player 10",
+              "position": "ST",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-10",
+              "display_name": "Birch Player 11",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            }
+          ],
+          "original_plan": {
+            "formation": "4-3-3",
+            "assignments": [
+              {
+                "slot": 0,
+                "player_id": "Birch-fictional-00"
+              },
+              {
+                "slot": 1,
+                "player_id": "Birch-fictional-01"
+              },
+              {
+                "slot": 2,
+                "player_id": "Birch-fictional-02"
+              },
+              {
+                "slot": 3,
+                "player_id": "Birch-fictional-03"
+              },
+              {
+                "slot": 4,
+                "player_id": "Birch-fictional-04"
+              },
+              {
+                "slot": 5,
+                "player_id": "Birch-fictional-05"
+              },
+              {
+                "slot": 6,
+                "player_id": "Birch-fictional-06"
+              },
+              {
+                "slot": 7,
+                "player_id": "Birch-fictional-07"
+              },
+              {
+                "slot": 8,
+                "player_id": "Birch-fictional-08"
+              },
+              {
+                "slot": 9,
+                "player_id": "Birch-fictional-09"
+              },
+              {
+                "slot": 10,
+                "player_id": "Birch-fictional-10"
+              }
+            ],
+            "tactics": {
+              "mentality": 0.3,
+              "pressing": 0.3,
+              "line": 0.2,
+              "width": 0.3,
+              "tempo": 0.3,
+              "directness": 0.2
+            },
+            "instructions": []
+          },
+          "starting_formation": "4-3-3",
+          "current_formation": null,
+          "current_formation_status": "unknown",
+          "evidence": {
+            "shots": 6,
+            "quality_sum": 0.6,
+            "shots_with_quality": 6,
+            "category": "synthetic"
+          },
+          "profile": {
+            "defensive_width": 0.1,
+            "counter_threat": 0.3,
+            "status": "assumed"
+          },
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        }
+      ],
+      "source_updated_at_utc": null,
+      "retrieved_at_utc": "2026-12-06T00:00:00Z",
+      "provenance": [
+        {
+          "field": "*",
+          "category": "synthetic",
+          "source_ref": "independently constructed synthetic fixture",
+          "evidence_ids": [],
+          "method": null
+        }
+      ],
+      "missing_data": [
+        "Verified current formations and provider freshness unavailable."
+      ],
+      "assumptions": [
+        "All numerical inputs synthetic or assumed; no calibration.",
+        "Regulation clock only; stoppage time omitted."
+      ]
+    },
+    "overview": null,
+    "reported_stats": null,
+    "retrieved_at_utc": "2026-12-06T00:00:00Z",
+    "cache_age_seconds": 0.0,
+    "provider_fetched_at": null,
+    "provider_age_seconds": null,
+    "provider_stale": false,
+    "source_updated_at_utc": null,
+    "raw_clock": null,
+    "consistency": "Independently authored fictional provider-shaped test context, not real replay."
+  },
+  "stored": {
+    "snapshot_id": "snapshot-fictional-contract",
+    "checkpoint": {
+      "snapshot_id": "snapshot-fictional-contract",
+      "schema_version": "matchstate-v1",
+      "source_type": "historical",
+      "source_provider": "pitchapi",
+      "provider_match_id": "fictional-provider-match",
+      "competition": "Fictional Development League",
+      "match_status": "halftime",
+      "period": "HT",
+      "minute": 45,
+      "remaining_minutes": 45,
+      "score": [
+        0,
+        1
+      ],
+      "teams": [
+        {
+          "team_id": "Aster",
+          "display_name": "Aster FC",
+          "score": 0,
+          "players": [
+            {
+              "player_id": "Aster-fictional-00",
+              "display_name": "Aster Player 1",
+              "position": "GK",
+              "eligible_positions": [
+                "GK"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-01",
+              "display_name": "Aster Player 2",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-02",
+              "display_name": "Aster Player 3",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-03",
+              "display_name": "Aster Player 4",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-04",
+              "display_name": "Aster Player 5",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-05",
+              "display_name": "Aster Player 6",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-06",
+              "display_name": "Aster Player 7",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-07",
+              "display_name": "Aster Player 8",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-08",
+              "display_name": "Aster Player 9",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-09",
+              "display_name": "Aster Player 10",
+              "position": "ST",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Aster-fictional-10",
+              "display_name": "Aster Player 11",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            }
+          ],
+          "original_plan": {
+            "formation": "4-3-3",
+            "assignments": [
+              {
+                "slot": 0,
+                "player_id": "Aster-fictional-00"
+              },
+              {
+                "slot": 1,
+                "player_id": "Aster-fictional-01"
+              },
+              {
+                "slot": 2,
+                "player_id": "Aster-fictional-02"
+              },
+              {
+                "slot": 3,
+                "player_id": "Aster-fictional-03"
+              },
+              {
+                "slot": 4,
+                "player_id": "Aster-fictional-04"
+              },
+              {
+                "slot": 5,
+                "player_id": "Aster-fictional-05"
+              },
+              {
+                "slot": 6,
+                "player_id": "Aster-fictional-06"
+              },
+              {
+                "slot": 7,
+                "player_id": "Aster-fictional-07"
+              },
+              {
+                "slot": 8,
+                "player_id": "Aster-fictional-08"
+              },
+              {
+                "slot": 9,
+                "player_id": "Aster-fictional-09"
+              },
+              {
+                "slot": 10,
+                "player_id": "Aster-fictional-10"
+              }
+            ],
+            "tactics": {
+              "mentality": 0.5,
+              "pressing": 0.5,
+              "line": 0.5,
+              "width": 0.5,
+              "tempo": 0.5,
+              "directness": 0.5
+            },
+            "instructions": []
+          },
+          "starting_formation": "4-3-3",
+          "current_formation": null,
+          "current_formation_status": "unknown",
+          "evidence": {
+            "shots": 6,
+            "quality_sum": 0.6,
+            "shots_with_quality": 6,
+            "category": "synthetic"
+          },
+          "profile": {
+            "defensive_width": 0.5,
+            "counter_threat": 0.5,
+            "status": "assumed"
+          },
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        },
+        {
+          "team_id": "Birch",
+          "display_name": "Birch United",
+          "score": 1,
+          "players": [
+            {
+              "player_id": "Birch-fictional-00",
+              "display_name": "Birch Player 1",
+              "position": "GK",
+              "eligible_positions": [
+                "GK"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-01",
+              "display_name": "Birch Player 2",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-02",
+              "display_name": "Birch Player 3",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-03",
+              "display_name": "Birch Player 4",
+              "position": "CB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-04",
+              "display_name": "Birch Player 5",
+              "position": "FB",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-05",
+              "display_name": "Birch Player 6",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-06",
+              "display_name": "Birch Player 7",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-07",
+              "display_name": "Birch Player 8",
+              "position": "CM",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-08",
+              "display_name": "Birch Player 9",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-09",
+              "display_name": "Birch Player 10",
+              "position": "ST",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            },
+            {
+              "player_id": "Birch-fictional-10",
+              "display_name": "Birch Player 11",
+              "position": "W",
+              "eligible_positions": [
+                "FB",
+                "CB",
+                "WB",
+                "DM",
+                "CM",
+                "AM",
+                "W",
+                "ST"
+              ],
+              "provenance": [
+                {
+                  "field": "*",
+                  "category": "synthetic",
+                  "source_ref": "independently authored fictional fixture",
+                  "evidence_ids": [],
+                  "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                }
+              ]
+            }
+          ],
+          "original_plan": {
+            "formation": "4-3-3",
+            "assignments": [
+              {
+                "slot": 0,
+                "player_id": "Birch-fictional-00"
+              },
+              {
+                "slot": 1,
+                "player_id": "Birch-fictional-01"
+              },
+              {
+                "slot": 2,
+                "player_id": "Birch-fictional-02"
+              },
+              {
+                "slot": 3,
+                "player_id": "Birch-fictional-03"
+              },
+              {
+                "slot": 4,
+                "player_id": "Birch-fictional-04"
+              },
+              {
+                "slot": 5,
+                "player_id": "Birch-fictional-05"
+              },
+              {
+                "slot": 6,
+                "player_id": "Birch-fictional-06"
+              },
+              {
+                "slot": 7,
+                "player_id": "Birch-fictional-07"
+              },
+              {
+                "slot": 8,
+                "player_id": "Birch-fictional-08"
+              },
+              {
+                "slot": 9,
+                "player_id": "Birch-fictional-09"
+              },
+              {
+                "slot": 10,
+                "player_id": "Birch-fictional-10"
+              }
+            ],
+            "tactics": {
+              "mentality": 0.3,
+              "pressing": 0.3,
+              "line": 0.2,
+              "width": 0.3,
+              "tempo": 0.3,
+              "directness": 0.2
+            },
+            "instructions": []
+          },
+          "starting_formation": "4-3-3",
+          "current_formation": null,
+          "current_formation_status": "unknown",
+          "evidence": {
+            "shots": 6,
+            "quality_sum": 0.6,
+            "shots_with_quality": 6,
+            "category": "synthetic"
+          },
+          "profile": {
+            "defensive_width": 0.1,
+            "counter_threat": 0.3,
+            "status": "assumed"
+          },
+          "provenance": [
+            {
+              "field": "*",
+              "category": "synthetic",
+              "source_ref": "independently authored fictional fixture",
+              "evidence_ids": [],
+              "method": "All child fields synthetic; role eligibility is a broad development assumption."
+            }
+          ]
+        }
+      ],
+      "source_updated_at_utc": null,
+      "retrieved_at_utc": "2026-12-06T00:00:00Z",
+      "provenance": [
+        {
+          "field": "*",
+          "category": "synthetic",
+          "source_ref": "independently constructed synthetic fixture",
+          "evidence_ids": [],
+          "method": null
+        }
+      ],
+      "missing_data": [
+        "Verified current formations and provider freshness unavailable."
+      ],
+      "assumptions": [
+        "All numerical inputs synthetic or assumed; no calibration.",
+        "Regulation clock only; stoppage time omitted."
+      ]
+    },
+    "context": {
+      "match_id": "fictional-provider-match",
+      "eligible": true,
+      "eligibility_code": null,
+      "eligibility_reason": null,
+      "checkpoint": {
+        "snapshot_id": "snapshot-fictional-contract",
+        "schema_version": "matchstate-v1",
+        "source_type": "historical",
+        "source_provider": "pitchapi",
+        "provider_match_id": "fictional-provider-match",
+        "competition": "Fictional Development League",
+        "match_status": "halftime",
+        "period": "HT",
+        "minute": 45,
+        "remaining_minutes": 45,
+        "score": [
+          0,
+          1
+        ],
+        "teams": [
+          {
+            "team_id": "Aster",
+            "display_name": "Aster FC",
+            "score": 0,
+            "players": [
+              {
+                "player_id": "Aster-fictional-00",
+                "display_name": "Aster Player 1",
+                "position": "GK",
+                "eligible_positions": [
+                  "GK"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-01",
+                "display_name": "Aster Player 2",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-02",
+                "display_name": "Aster Player 3",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-03",
+                "display_name": "Aster Player 4",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-04",
+                "display_name": "Aster Player 5",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-05",
+                "display_name": "Aster Player 6",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-06",
+                "display_name": "Aster Player 7",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-07",
+                "display_name": "Aster Player 8",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-08",
+                "display_name": "Aster Player 9",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-09",
+                "display_name": "Aster Player 10",
+                "position": "ST",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Aster-fictional-10",
+                "display_name": "Aster Player 11",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              }
+            ],
+            "original_plan": {
+              "formation": "4-3-3",
+              "assignments": [
+                {
+                  "slot": 0,
+                  "player_id": "Aster-fictional-00"
+                },
+                {
+                  "slot": 1,
+                  "player_id": "Aster-fictional-01"
+                },
+                {
+                  "slot": 2,
+                  "player_id": "Aster-fictional-02"
+                },
+                {
+                  "slot": 3,
+                  "player_id": "Aster-fictional-03"
+                },
+                {
+                  "slot": 4,
+                  "player_id": "Aster-fictional-04"
+                },
+                {
+                  "slot": 5,
+                  "player_id": "Aster-fictional-05"
+                },
+                {
+                  "slot": 6,
+                  "player_id": "Aster-fictional-06"
+                },
+                {
+                  "slot": 7,
+                  "player_id": "Aster-fictional-07"
+                },
+                {
+                  "slot": 8,
+                  "player_id": "Aster-fictional-08"
+                },
+                {
+                  "slot": 9,
+                  "player_id": "Aster-fictional-09"
+                },
+                {
+                  "slot": 10,
+                  "player_id": "Aster-fictional-10"
+                }
+              ],
+              "tactics": {
+                "mentality": 0.5,
+                "pressing": 0.5,
+                "line": 0.5,
+                "width": 0.5,
+                "tempo": 0.5,
+                "directness": 0.5
+              },
+              "instructions": []
+            },
+            "starting_formation": "4-3-3",
+            "current_formation": null,
+            "current_formation_status": "unknown",
+            "evidence": {
+              "shots": 6,
+              "quality_sum": 0.6,
+              "shots_with_quality": 6,
+              "category": "synthetic"
+            },
+            "profile": {
+              "defensive_width": 0.5,
+              "counter_threat": 0.5,
+              "status": "assumed"
+            },
+            "provenance": [
+              {
+                "field": "*",
+                "category": "synthetic",
+                "source_ref": "independently authored fictional fixture",
+                "evidence_ids": [],
+                "method": "All child fields synthetic; role eligibility is a broad development assumption."
+              }
+            ]
+          },
+          {
+            "team_id": "Birch",
+            "display_name": "Birch United",
+            "score": 1,
+            "players": [
+              {
+                "player_id": "Birch-fictional-00",
+                "display_name": "Birch Player 1",
+                "position": "GK",
+                "eligible_positions": [
+                  "GK"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-01",
+                "display_name": "Birch Player 2",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-02",
+                "display_name": "Birch Player 3",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-03",
+                "display_name": "Birch Player 4",
+                "position": "CB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-04",
+                "display_name": "Birch Player 5",
+                "position": "FB",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-05",
+                "display_name": "Birch Player 6",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-06",
+                "display_name": "Birch Player 7",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-07",
+                "display_name": "Birch Player 8",
+                "position": "CM",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-08",
+                "display_name": "Birch Player 9",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-09",
+                "display_name": "Birch Player 10",
+                "position": "ST",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "player_id": "Birch-fictional-10",
+                "display_name": "Birch Player 11",
+                "position": "W",
+                "eligible_positions": [
+                  "FB",
+                  "CB",
+                  "WB",
+                  "DM",
+                  "CM",
+                  "AM",
+                  "W",
+                  "ST"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              }
+            ],
+            "original_plan": {
+              "formation": "4-3-3",
+              "assignments": [
+                {
+                  "slot": 0,
+                  "player_id": "Birch-fictional-00"
+                },
+                {
+                  "slot": 1,
+                  "player_id": "Birch-fictional-01"
+                },
+                {
+                  "slot": 2,
+                  "player_id": "Birch-fictional-02"
+                },
+                {
+                  "slot": 3,
+                  "player_id": "Birch-fictional-03"
+                },
+                {
+                  "slot": 4,
+                  "player_id": "Birch-fictional-04"
+                },
+                {
+                  "slot": 5,
+                  "player_id": "Birch-fictional-05"
+                },
+                {
+                  "slot": 6,
+                  "player_id": "Birch-fictional-06"
+                },
+                {
+                  "slot": 7,
+                  "player_id": "Birch-fictional-07"
+                },
+                {
+                  "slot": 8,
+                  "player_id": "Birch-fictional-08"
+                },
+                {
+                  "slot": 9,
+                  "player_id": "Birch-fictional-09"
+                },
+                {
+                  "slot": 10,
+                  "player_id": "Birch-fictional-10"
+                }
+              ],
+              "tactics": {
+                "mentality": 0.3,
+                "pressing": 0.3,
+                "line": 0.2,
+                "width": 0.3,
+                "tempo": 0.3,
+                "directness": 0.2
+              },
+              "instructions": []
+            },
+            "starting_formation": "4-3-3",
+            "current_formation": null,
+            "current_formation_status": "unknown",
+            "evidence": {
+              "shots": 6,
+              "quality_sum": 0.6,
+              "shots_with_quality": 6,
+              "category": "synthetic"
+            },
+            "profile": {
+              "defensive_width": 0.1,
+              "counter_threat": 0.3,
+              "status": "assumed"
+            },
+            "provenance": [
+              {
+                "field": "*",
+                "category": "synthetic",
+                "source_ref": "independently authored fictional fixture",
+                "evidence_ids": [],
+                "method": "All child fields synthetic; role eligibility is a broad development assumption."
+              }
+            ]
+          }
+        ],
+        "source_updated_at_utc": null,
+        "retrieved_at_utc": "2026-12-06T00:00:00Z",
+        "provenance": [
+          {
+            "field": "*",
+            "category": "synthetic",
+            "source_ref": "independently constructed synthetic fixture",
+            "evidence_ids": [],
+            "method": null
+          }
+        ],
+        "missing_data": [
+          "Verified current formations and provider freshness unavailable."
+        ],
+        "assumptions": [
+          "All numerical inputs synthetic or assumed; no calibration.",
+          "Regulation clock only; stoppage time omitted."
+        ]
+      },
+      "overview": null,
+      "reported_stats": null,
+      "retrieved_at_utc": "2026-12-06T00:00:00Z",
+      "cache_age_seconds": 0.0,
+      "provider_fetched_at": null,
+      "provider_age_seconds": null,
+      "provider_stale": false,
+      "source_updated_at_utc": null,
+      "raw_clock": null,
+      "consistency": "Independently authored fictional provider-shaped test context, not real replay."
+    },
+    "created_at_utc": "2026-12-06T00:00:00Z",
+    "expires_at_utc": "2026-12-06T02:00:00Z",
+    "content_hash": "0f8120b92f99605e1b5d1f28b8f6cdc64f7bbf77723690ee18b79be1997e6956",
+    "normalizer_version": "pitchapi-checkpoint-v1"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "Synthetic client-submitted context is not a server-verified provider snapshot.",
+      "All probabilities are uncalibrated hypothetical outputs."
+    ]
+  }
+}

@@ -58,7 +58,7 @@ const opt = (value: string, label: string, description: string) => ({ value, lab
 export const CATALOGUE: Catalogue = {
   version: "mock-catalogue-0.1",
   formations: FORMATIONS,
-  role_groups: { GK: "GK", CB: "DEF", FB: "DEF", DM: "MID", CM: "MID", AM: "MID", W: "FWD", ST: "FWD" },
+  role_groups: { GK: "GK", CB: "DEF", FB: "DEF", WB: "DEF", DM: "MID", CM: "MID", AM: "MID", W: "FWD", ST: "FWD" },
   team_tactics: [
     {
       key: "mentality",
@@ -128,6 +128,7 @@ export const CATALOGUE: Catalogue = {
     },
   ],
   player_instructions: {
+    WB: [], // Legacy mock formations use FB; real WB actions come from FastAPI.
     GK: [
       { key: "distribution", label: "Distribution", default: "mixed", options: [opt("short", "Short", "Play out to defenders."), opt("mixed", "Mixed", "Choose by situation."), opt("long", "Long", "Kick long towards forwards.")] },
     ],

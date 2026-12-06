@@ -53,12 +53,35 @@ export function switchFormation(
   c: Catalogue,
   draft: TacticsDraft,
   newFormationId: string,
-): { draft: TacticsDraft; resets: InstructionReset[] } {
+  squad?: LineupPlayer[],
+): { draft: TacticsDraft; resets: InstructionReset[]; issue?: string } {
   const oldF = formationById(c, draft.formation);
   const newF = formationById(c, newFormationId);
   if (!oldF || !newF || oldF.id === newF.id) return { draft, resets: [] };
 
   const pool = oldF.slots.map((slot) => ({ slot, pid: draft.assignments[slot.id]! }));
+  if (c.backend && squad) {
+    // Match only eligible players to slots. This is editor layout, not an outcome
+    // rule; the server still validates every resulting plan.
+    const bySlot = new Map<string, string>();
+    const place = (pid: string, visited: Set<string>): boolean => {
+      const player = squad.find((p) => p.id === pid);
+      const from = pool.find((p) => p.pid === pid)?.slot;
+      const candidates = newF.slots.filter((s) => player?.eligible_positions?.includes(s.role)).sort((a, b) => (from ? dist(from, a) - dist(from, b) : 0));
+      for (const slot of candidates) {
+        if (visited.has(slot.id)) continue;
+        visited.add(slot.id);
+        const existing = bySlot.get(slot.id);
+        if (!existing || place(existing, visited)) { bySlot.set(slot.id, pid); return true; }
+      }
+      return false;
+    };
+    if (!pool.every(({ pid }) => place(pid, new Set()))) return { draft, resets: [], issue: "These on-pitch players cannot fill every role in that formation. Choose another formation; eligibility is fixed by the snapshot." };
+    const assignments = Object.fromEntries(bySlot);
+    const player_instructions = Object.fromEntries(newF.slots.map((slot) => [assignments[slot.id], adaptInstructions(c, slot.role, draft.player_instructions[assignments[slot.id]]).values]));
+    const resets = newF.slots.flatMap((slot) => { const pid = assignments[slot.id]; const keys = adaptInstructions(c, slot.role, draft.player_instructions[pid]).reset; return keys.length ? [{ playerId: pid, slotLabel: slot.label, keys }] : []; });
+    return { draft: { ...draft, formation: newF.id, assignments, player_instructions }, resets };
+  }
   const assigned: Record<string, string> = {};
   const open = new Set(newF.slots.map((s) => s.id));
   const group = (r: RoleCode) => c.role_groups[r];
@@ -101,12 +124,16 @@ export function swapSlots(
   draft: TacticsDraft,
   slotA: string,
   slotB: string,
-): { draft: TacticsDraft; resets: InstructionReset[] } {
+  squad?: LineupPlayer[],
+): { draft: TacticsDraft; resets: InstructionReset[]; issue?: string } {
   const f = formationById(c, draft.formation);
   if (!f || slotA === slotB) return { draft, resets: [] };
   const a = draft.assignments[slotA];
   const b = draft.assignments[slotB];
   if (!a || !b) return { draft, resets: [] };
+  if (c.backend && squad && (!squad.find((p) => p.id === a)?.eligible_positions?.includes(f.slots.find((s) => s.id === slotB)!.role) || !squad.find((p) => p.id === b)?.eligible_positions?.includes(f.slots.find((s) => s.id === slotA)!.role))) {
+    return { draft, resets: [], issue: "This swap is incompatible with the players' snapshot role eligibility. Choose compatible slots." };
+  }
   const assignments = { ...draft.assignments, [slotA]: b, [slotB]: a };
   const player_instructions = { ...draft.player_instructions };
   const resets: InstructionReset[] = [];
@@ -141,7 +168,7 @@ export function changedFields(original: TacticsDraft, draft: TacticsDraft) {
     if (sameFormation && originalSlot.get(pid) !== slot) players.add(pid);
     const oi = original.player_instructions[pid] ?? {};
     const ni = draft.player_instructions[pid] ?? {};
-    if (Object.keys(ni).some((k) => ni[k] !== oi[k])) players.add(pid);
+    if ([...new Set([...Object.keys(ni), ...Object.keys(oi)])].some((k) => (ni[k] ?? (k === "action" ? "hold_position" : undefined)) !== (oi[k] ?? (k === "action" ? "hold_position" : undefined)))) players.add(pid);
   }
   const formation = original.formation !== draft.formation;
   return { formation, team, players, any: formation || team.size > 0 || players.size > 0 };

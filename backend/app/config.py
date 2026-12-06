@@ -1,6 +1,7 @@
 """Frozen production selection of the approved kernel; no client coefficient overrides."""
 from dataclasses import dataclass
 import os
+from urllib.parse import urlsplit
 
 from scripts.feasibility.simulation.candidate_rules import CandidateCoefficients
 from scripts.feasibility.simulation.contracts import ModelConfig
@@ -42,17 +43,33 @@ class Settings:
     max_body_bytes: int = 65536
     max_concurrent_simulations: int = 2
     cors_origins: tuple[str, ...] = ()
+    public_release: bool = False
+    rate_global_per_minute: int = 300
+    rate_client_per_minute: int = 120
+    rate_max_clients: int = 1024
 
     def __post_init__(self):
         if not 1024 <= self.max_body_bytes <= 1048576:
             raise ValueError("Body limit must be between 1024 and 1048576 bytes")
         if not 1 <= self.max_concurrent_simulations <= 8:
             raise ValueError("Concurrency limit must be between 1 and 8")
+        if not (1 <= self.rate_client_per_minute <= self.rate_global_per_minute <= 10000 and 1 <= self.rate_max_clients <= 10000):
+            raise ValueError("Rate limits outside supported bounds")
         if any(origin == "*" or not origin.startswith(("http://", "https://")) for origin in self.cors_origins):
             raise ValueError("CORS requires explicit HTTP origins")
+        for origin in self.cors_origins:
+            parsed = urlsplit(origin)
+            if not parsed.netloc or parsed.path or parsed.query or parsed.fragment or parsed.username or parsed.password:
+                raise ValueError("CORS requires origins without paths or credentials")
+            if self.public_release and parsed.scheme != 'https':
+                raise ValueError("Public release CORS requires HTTPS")
 
     @classmethod
     def from_env(cls):
-        return cls(max_body_bytes=int(os.getenv("XICRAFT_MAX_BODY_BYTES", "65536")),
+        return cls(public_release=os.getenv("XICRAFT_PUBLIC_RELEASE", "false").lower() == "true",
+                   rate_global_per_minute=int(os.getenv("XICRAFT_RATE_GLOBAL_PER_MINUTE", "300")),
+                   rate_client_per_minute=int(os.getenv("XICRAFT_RATE_CLIENT_PER_MINUTE", "120")),
+                   rate_max_clients=int(os.getenv("XICRAFT_RATE_MAX_CLIENTS", "1024")),
+                   max_body_bytes=int(os.getenv("XICRAFT_MAX_BODY_BYTES", "65536")),
                    max_concurrent_simulations=int(os.getenv("XICRAFT_MAX_CONCURRENT_SIMULATIONS", "2")),
                    cors_origins=tuple(s.strip() for s in os.getenv("XICRAFT_CORS_ORIGINS", "").split(",") if s.strip()))

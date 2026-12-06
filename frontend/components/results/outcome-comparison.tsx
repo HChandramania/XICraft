@@ -19,8 +19,8 @@ export function OutcomeComparison({ result }: { result: SimulationResult }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <Headline label="Baseline win probability" value={b.win} />
-        <Headline label="Your win probability" value={a.win} from={b.win} accent />
+        <Headline label="Baseline win probability" value={b.win} digits={result.core ? 1 : 0} />
+        <Headline label="Your win probability" value={a.win} from={b.win} accent digits={result.core ? 1 : 0} />
         <div
           className={cn(
             "inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1.5 text-sm font-semibold tabular sm:self-end",
@@ -106,12 +106,12 @@ export function OutcomeComparison({ result }: { result: SimulationResult }) {
   );
 }
 
-function Headline({ label, value, from, accent }: { label: string; value: number; from?: number; accent?: boolean }) {
+function Headline({ label, value, from, accent, digits = 0 }: { label: string; value: number; from?: number; accent?: boolean; digits?: number }) {
   return (
     <div>
       <p className="text-xs text-muted">{label}</p>
       <p className={cn("font-display text-6xl font-extrabold leading-none tabular", accent && "text-accent")}>
-        <AnimatedNumber value={value} from={from} format={percentFormat(0)} />
+        <AnimatedNumber value={value} from={from} format={percentFormat(digits)} />
       </p>
     </div>
   );

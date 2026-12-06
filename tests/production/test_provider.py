@@ -213,7 +213,7 @@ class NormalizationTests(unittest.TestCase):
         d=fixture();d["match_id"]="m_Other1";self.assertFalse(self.detail(d).eligible)
 
     def test_unconfirmed_unsupported_shape_and_counts(self):
-        for field,value in (("confirmed",False),("formation","3-4-2-1")):
+        for field,value in (("confirmed",False),("formation","2-3-5")):
             d=fixture();d["lineups"]["home"][field]=value;self.assertFalse(self.detail(d).eligible)
         d=fixture();d["on_pitch"]["home"].pop();self.assertEqual(self.detail(d).eligibility_code,"UNSUPPORTED_PLAYER_COUNT")
 

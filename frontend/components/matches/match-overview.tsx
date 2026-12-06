@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Database, LoaderCircle, RefreshCw, Shirt } from "lucide-react";
 import type { Lineup, LineupPlayer, MatchDetail, PairedStat, Side } from "@/types/api";
@@ -20,8 +20,9 @@ import { SourceBadge, statusLabel } from "./match-card";
 import { cn, timeAgo } from "@/lib/utils";
 
 export function MatchOverview({ id }: { id: string }) {
-  const q = useQuery(() => matchesApi.get(id), [id]);
+  const q = useQuery((signal) => matchesApi.get(id, signal), [id]);
   const title = q.data ? `${q.data.home.short_name} v ${q.data.away.short_name}` : "Match";
+  const unsupported = ["UNSUPPORTED_PLAYER_COUNT", "MATCH_NOT_ELIGIBLE", "UNSUPPORTED_MATCH_PERIOD"].includes(q.error?.code ?? "");
   return (
     <AppShell back={{ href: "/", label: "Match Centre" }} crumbs={[{ label: "Match Centre", href: "/" }, { label: title }]}>
       {q.status === "loading" ? (
@@ -29,11 +30,11 @@ export function MatchOverview({ id }: { id: string }) {
       ) : q.status === "error" ? (
         <div className="mx-auto max-w-xl py-16">
           <Alert
-            tone="danger"
-            title={q.error.status === 404 ? "Match not found" : "Match couldn't be loaded"}
+            tone={unsupported ? "neutral" : "danger"}
+            title={unsupported ? "This match can't be managed" : q.error.status === 404 ? "Match not found" : "Match couldn't be loaded"}
             action={
               <>
-                {q.error.status !== 404 ? (
+                {!unsupported && q.error.status !== 404 ? (
                   <Button size="sm" variant="white" onClick={() => q.retry()}>
                     Try again
                   </Button>
@@ -48,26 +49,31 @@ export function MatchOverview({ id }: { id: string }) {
           </Alert>
         </div>
       ) : (
-        <OverviewBody match={q.data} onRefresh={() => q.refetch()} refreshing={q.refreshing} />
+        <OverviewBody key={q.data.id} match={q.data} onRefresh={() => q.refetch()} refreshing={q.refreshing} />
       )}
     </AppShell>
   );
 }
 
-function OverviewBody({ match, onRefresh, refreshing }: { match: MatchDetail; onRefresh: () => void; refreshing: boolean }) {
+export function OverviewBody({ match, onRefresh, refreshing }: { match: MatchDetail; onRefresh: () => void; refreshing: boolean }) {
   return (
     <div className="mx-auto max-w-7xl space-y-5 pt-4">
+      {match.context_unavailable ? <Alert tone="neutral" title="Reported match details — simulation unavailable">{match.eligibility.reason}<span className="block mt-1">Details below are a provider report and may be outdated or inconsistent.</span></Alert> : null}
       <MatchScoreboard match={match} onRefresh={onRefresh} refreshing={refreshing} />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div className="space-y-5">
           <MatchStats match={match} />
           <DataProvenance match={match} />
         </div>
-        <TeamSelector match={match} />
+        <TeamSelector key={`${match.id}:${match.provenance.fetched_at}:${match.eligibility.eligible}:${match.eligibility.reason ?? ""}`} match={match} onRefresh={onRefresh} refreshing={refreshing} />
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        <LineupList title={match.home.name} lineup={match.lineups.home} side="home" />
-        <LineupList title={match.away.name} lineup={match.lineups.away} side="away" />
+        {(["home", "away"] as const).map((side) => match.reported_starting_players ? (
+          <Card key={side}><CardHeader><CardTitle>{match[side].name} — reported starting lineup</CardTitle></CardHeader><CardContent>
+            <p className="mb-3 text-xs text-muted">Current players and positions are not verified.</p>
+            {match.reported_starting_players[side].length ? <ul className="space-y-2 text-sm">{match.reported_starting_players[side].map((p) => <li key={p.player_id}>{p.name}</li>)}</ul> : <p className="text-sm text-muted">Confirmed starting lineup unavailable.</p>}
+          </CardContent></Card>
+        ) : <LineupList key={side} title={match[side].name} lineup={match.lineups[side]} side={side} />)}
       </div>
     </div>
   );
@@ -84,7 +90,7 @@ export function MatchScoreboard({ match, onRefresh, refreshing }: { match: Match
           <Badge variant="outline">{match.competition}</Badge>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span>Updated {timeAgo(match.provenance.fetched_at)}</span>
+          <span>Retrieved {timeAgo(match.provenance.fetched_at)}</span>
           {match.provenance.freshness === "stale" ? <Badge variant="warn">Stale</Badge> : null}
           {onRefresh ? (
             <Button variant="outline" size="icon-sm" onClick={onRefresh} disabled={refreshing} aria-label="Refresh match">
@@ -104,7 +110,7 @@ export function MatchScoreboard({ match, onRefresh, refreshing }: { match: Match
             <span className="mx-2 text-fg/30">:</span>
             {match.score.away}
           </span>
-          <span className="mt-3 rounded-full bg-fg px-3 py-1 text-xs font-semibold text-bg tabular">{statusLabel(match)}</span>
+          <span className="mt-3 rounded-full bg-fg px-3 py-1 text-xs font-semibold text-bg tabular">{match.reported_clock ? `Reported ${match.reported_clock}` : statusLabel(match)}</span>
         </div>
         <div className="flex min-w-0 flex-col items-center gap-3 text-center sm:flex-row sm:justify-start sm:text-left">
           <TeamBadge name={match.away.name} short={match.away.short_name} size="lg" />
@@ -127,10 +133,11 @@ function MatchStats({ match }: { match: MatchDetail }) {
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between">
-        <CardTitle>Checkpoint statistics</CardTitle>
+        <CardTitle>{match.source === "live" ? "Reported match statistics" : "Checkpoint statistics"}</CardTitle>
         <span className="text-xs text-muted">at {match.checkpoint_minute}′</span>
       </CardHeader>
       <CardContent>
+        {match.source === "live" ? <p className="mb-3 text-xs text-muted">PitchAPI-reported values. Freshness: {match.provenance.freshness}. Reported xG is not a simulation prediction.</p> : null}
         <div className="mb-3 flex justify-between text-xs font-medium text-muted">
           <span>{match.home.short_name}</span>
           <span>{match.away.short_name}</span>
@@ -169,7 +176,7 @@ function StatRow({ label, stat, suffix = "", digits = 0 }: { label: string; stat
           </div>
         </div>
       ) : (
-        <p className="mt-1 text-center text-[11px] text-muted">Not supplied at this checkpoint — shown as unavailable, not zero.</p>
+        <p className="mt-1 text-center text-[11px] text-muted">Missing or unverified value — shown as unavailable, not zero.</p>
       )}
     </li>
   );
@@ -189,7 +196,9 @@ function DataProvenance({ match }: { match: MatchDetail }) {
           <dt className="text-muted">Source</dt>
           <dd>{match.provenance.provider}</dd>
           <dt className="text-muted">Fetched</dt>
-          <dd>{new Date(match.provenance.fetched_at).toLocaleString()}</dd>
+          <dd>{match.provenance.fetched_at ? new Date(match.provenance.fetched_at).toLocaleString() : "Unavailable"}</dd>
+          <dt className="text-muted">Source freshness</dt>
+          <dd>{match.provenance.freshness}</dd>
           <dt className="text-muted">Eligibility</dt>
           <dd>{match.eligibility.eligible ? "Either team can be controlled" : match.eligibility.reason}</dd>
         </dl>
@@ -210,23 +219,35 @@ function DataProvenance({ match }: { match: MatchDetail }) {
 
 /* ------------------------------------------------------- Team selector */
 
-function TeamSelector({ match }: { match: MatchDetail }) {
+function TeamSelector({ match, onRefresh, refreshing }: { match: MatchDetail; onRefresh: () => void; refreshing: boolean }) {
   const router = useRouter();
   const sides = match.eligibility.controllable_sides;
   const [side, setSide] = useState<Side | null>(sides.length === 1 ? sides[0]! : null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
+  const eligibilityLost = error?.status === 422;
+  const flight = useRef<AbortController | null>(null);
+  useEffect(() => () => flight.current?.abort(), []);
 
   const takeControl = async () => {
-    if (!side || pending) return;
+    if (!side || pending || eligibilityLost || flight.current) return;
+    const controller = new AbortController();
+    flight.current = controller;
     setPending(true);
     setError(null);
     try {
-      const snap = await snapshotsApi.create(match.id, side);
+      const snap = await snapshotsApi.create(match.id, side, controller.signal, match[side].id);
+      if (controller.signal.aborted) return;
       router.push(`/sandbox/${encodeURIComponent(snap.id)}`);
     } catch (e) {
+      if (controller.signal.aborted) return;
       setError(e instanceof ApiError ? e : new ApiError(0, "unknown", String(e)));
       setPending(false);
+    } finally {
+      if (flight.current === controller) {
+        flight.current = null;
+        setPending(false);
+      }
     }
   };
 
@@ -240,9 +261,10 @@ function TeamSelector({ match }: { match: MatchDetail }) {
       </div>
       <div className="glass flex flex-1 flex-col gap-4 rounded-b-2xl p-5">
         {!match.eligibility.eligible ? (
-          <Alert tone="neutral" title="This match can't be controlled">
-            {match.eligibility.reason}
-          </Alert>
+          <>
+            <Alert tone="neutral" title="This match can't be controlled">{match.eligibility.reason}</Alert>
+            <Button variant="primary" size="lg" disabled>Take control unavailable</Button>
+          </>
         ) : (
           <>
             <div role="radiogroup" aria-label="Team to control" className="grid gap-3 sm:grid-cols-2">
@@ -257,7 +279,7 @@ function TeamSelector({ match }: { match: MatchDetail }) {
                     type="button"
                     role="radio"
                     aria-checked={selected}
-                    disabled={!allowed || pending}
+                    disabled={!allowed || pending || eligibilityLost}
                     onClick={() => setSide(s)}
                     className={cn(
                       "relative flex flex-col gap-3 rounded-2xl border p-4 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
@@ -300,11 +322,14 @@ function TeamSelector({ match }: { match: MatchDetail }) {
               snapshot; the opposition&apos;s tactics stay fixed.
             </p>
             {error ? (
-              <Alert tone="danger" title="Couldn't create the snapshot" action={<Button size="sm" variant="white" onClick={takeControl}>Retry</Button>}>
+              <Alert tone={eligibilityLost ? "neutral" : "danger"} title={eligibilityLost ? "Match eligibility changed" : "Couldn't create the snapshot"} action={eligibilityLost
+                ? <Button size="sm" variant="white" onClick={onRefresh} disabled={refreshing}>Refresh match</Button>
+                : <Button size="sm" variant="white" onClick={takeControl}>Retry</Button>}>
                 {error.message}
+                {eligibilityLost ? <span className="mt-1 block">Refresh the match to check current eligibility before taking control.</span> : null}
               </Alert>
             ) : null}
-            <Button variant="primary" size="lg" className="mt-auto w-full" disabled={!side || pending} onClick={takeControl}>
+            <Button variant="primary" size="lg" className="mt-auto w-full" disabled={!side || pending || eligibilityLost} onClick={takeControl}>
               {pending ? (
                 <>
                   <LoaderCircle className="animate-spin" /> Creating snapshot…
@@ -323,6 +348,7 @@ function TeamSelector({ match }: { match: MatchDetail }) {
 }
 
 function FormationProvenance({ lineup }: { lineup: Lineup }) {
+  if (lineup.current_formation_status) return <span className="text-[11px] text-muted">{lineup.starting_formation === null ? "Starting shape unavailable; model layout" : `${lineup.formation_source} starting shape`} · Current: {lineup.current_formation ?? "unknown"}{lineup.current_formation ? " (assumed)" : ""}</span>;
   const label = `${lineup.formation_source === "reported" ? "Reported" : "Inferred"} · ${lineup.lineup_status === "starting" ? "starting" : "current"}`;
   return (
     <Tooltip
@@ -341,7 +367,7 @@ function FormationProvenance({ lineup }: { lineup: Lineup }) {
 
 /* ------------------------------------------------------------- Lineups */
 
-const DEPTH: Record<string, number> = { GK: 0, CB: 1, FB: 1, DM: 2, CM: 3, AM: 4, W: 4, ST: 5 };
+const DEPTH: Record<string, number> = { GK: 0, CB: 1, FB: 1, WB: 1, DM: 2, CM: 3, AM: 4, W: 4, ST: 5 };
 
 /**
  * Lays the XI out by formation lines for display only. Lines come from the
@@ -373,7 +399,7 @@ function LineupPitch({ rows, side }: { rows: LineupPlayer[][]; side: "home" | "a
     <div
       className="relative mx-auto aspect-[68/105] w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#1b3a22] to-[#13291a]"
       role="img"
-      aria-label={`Formation shape: ${rows.map((r) => r.map((p) => `${p.shirt_number} ${p.name}`).join(", ")).join("; ")}`}
+      aria-label={`Illustrative formation shape: ${rows.map((r) => r.map((p) => `${p.shirt_number ?? p.position} ${p.name}`).join(", ")).join("; ")}`}
     >
       <PitchLines vertical />
       {rows.map((row, ri) =>
@@ -388,7 +414,7 @@ function LineupPitch({ rows, side }: { rows: LineupPlayer[][]; side: "home" | "a
                   side === "home" ? "border-white/85 bg-bg/90 text-fg" : "border-accent/80 bg-bg/90 text-accent",
                 )}
               >
-                {p.shirt_number}
+                {p.shirt_number ?? p.position}
               </span>
               <span className="max-w-[64px] truncate rounded bg-black/55 px-1 text-[9px] leading-tight text-white">{p.name.split(" ").slice(-1)[0]}</span>
             </div>
@@ -399,7 +425,7 @@ function LineupPitch({ rows, side }: { rows: LineupPlayer[][]; side: "home" | "a
   );
 }
 
-function LineupList({ title, lineup, side }: { title: string; lineup: Lineup | null; side: "home" | "away" }) {
+export function LineupList({ title, lineup, side }: { title: string; lineup: Lineup | null; side: "home" | "away" }) {
   const rows = lineup ? shapeRows(lineup) : null;
   const [view, setView] = useState<"pitch" | "list">("pitch");
   const showPitch = view === "pitch" && rows;
@@ -434,19 +460,20 @@ function LineupList({ title, lineup, side }: { title: string; lineup: Lineup | n
             {showPitch ? (
               <>
                 <LineupPitch rows={rows} side={side} />
-                <p className="mt-3 text-center text-[11px] text-subtle">Shape drawn from the {lineup.formation_source} formation. Not positional tracking data.</p>
+                <p className="mt-3 text-center text-[11px] text-subtle">Illustrative layout using the {lineup.starting_formation === null ? "assumed editor" : `${lineup.formation_source} starting`} shape, with checkpoint players. Current formation is {lineup.current_formation_status ?? "not verified"}. Not positional tracking data.</p>
               </>
             ) : (
               <ol className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                 {lineup.players.map((p) => (
                   <li key={p.id} className="flex items-center gap-3 border-b border-border/60 py-2 text-sm">
-                    <span className="w-6 text-right font-display text-base font-bold tabular text-muted">{p.shirt_number}</span>
+                    <span className="w-6 text-right font-display text-base font-bold tabular text-muted">{p.shirt_number ?? "—"}</span>
                     <span className="flex-1 truncate">{p.name}</span>
                     <span className="text-[11px] font-medium text-fg/60">{p.position}</span>
                   </li>
                 ))}
               </ol>
             )}
+            <p className="mt-3 text-xs text-muted">Bench substitutes and original starting XI are not exposed by this checkpoint API. No manual substitutions are available.</p>
           </>
         ) : (
           <p className="text-sm text-muted">No lineup was supplied for this team.</p>

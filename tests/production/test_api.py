@@ -23,7 +23,7 @@ class ApiTests(unittest.TestCase):
     def test_health_catalog_and_demo_summaries(self):
         self.assertEqual(self.client.get("/health").json()["mode"], "synthetic, optional live and local historical replay")
         catalogue = self.client.get("/api/v1/catalog/tactics").json()
-        self.assertEqual(len(catalogue["formations"]), 5)
+        self.assertEqual(len(catalogue["formations"]), 6)
         for formation in catalogue["formations"]:
             self.assertEqual(len(formation["slots"]), 11)
             self.assertEqual(len({s["slot"] for s in formation["slots"]}), 11)

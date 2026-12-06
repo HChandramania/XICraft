@@ -12,7 +12,7 @@ Note = Annotated[str, Field(min_length=1, max_length=1000)]
 Number = StrictFloat | StrictInt
 Unit = Annotated[Number, Field(ge=0, le=1)]
 Role = Literal["GK", "CB", "FB", "WB", "DM", "CM", "AM", "W", "ST"]
-Formation = Literal["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "3-5-2"]
+Formation = Literal["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "3-5-2", "3-4-2-1"]
 Action = Literal["hold_position", "support_attack", "get_forward", "stay_wide", "move_inside"]
 Score = Annotated[StrictInt, Field(ge=0, le=30)]
 

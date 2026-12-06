@@ -1,5 +1,19 @@
 # Phase 1 backend API
 
+## Owner-requested formation extension - 6 December 2026
+
+The supported catalogue now includes **3-4-2-1**, alongside4-3-3,4-2-3-1,4-4-2,3-4-3 and3-5-2. Role order: GK; CB/CB/CB; WB/CM/CM/WB; AM/AM; ST. Slot layout remains presentation metadata; role allocation, coefficients, RNG and all existing formation definitions are unchanged. Backend schemas and frontend types/decoders are updated together; unknown shapes still reject. The frontend also accepts the complete previous five-template catalogue during backend restart rollout, while rejecting incomplete/unknown catalogues. See [extension report](formation-extension.md).
+
+The running user backend was intentionally left unchanged at the owner's request; restart it to load the new catalogue. Original shape/current shape distinctions and source freshness/lineup/event-order validation remain mandatory. Adding this formation does not make every provider fixture eligible.
+
+
+## Phase 5E runtime acceptance note - 6 December 2026
+
+Backend contracts, engine and dependencies remain unchanged. Actual Uvicorn/Chrome tests verify health, exact-origin CORS/exposed simulation header, immutable baseline/alternative and advisory references, strict inputs and body/run limits. A separate empty-replay Uvicorn process confirms clean checkouts expose no real replay unless a validated permitted bundle is installed. No reveal/observed-event endpoint was invented. See [Phase5E report](../integration/phase5e-report.md).
+
+Configuration distinction verified: provider controls, replay directory, simulation and CORS settings read process environment; only the PitchAPI key additionally reads ignored root `.env`. All AI settings support the existing root `.env` reader, with process values taking precedence. `.env.example` is a template, not a general dotenv loader. Public controls remain a release prerequisite.
+
+
 Synthetic development only. All probabilities are hypothetical and uncalibrated. A submitted snapshot is client-controlled context, never provider-verified live or historical information. No provider/LLM credentials, external requests, persistence or authentication are used.
 
 ## Setup and startup
@@ -23,7 +37,7 @@ For runtime only, install backend/requirements.txt instead. POSIX uses `.venv/bi
 | Method | Path | Result |
 |---|---|---|
 | GET | /health | Application/model version, health and synthetic mode |
-| GET | /api/v1/catalog/tactics | Five formations, slot indices/roles/coordinates, six controls, role/action constraints |
+| GET | /api/v1/catalog/tactics | Six formations, slot indices/roles/coordinates, six controls, role/action constraints |
 | GET | /api/v1/demo/scenarios | Two fictional scenario summaries |
 | GET | /api/v1/demo/scenarios/{scenario_id} | Immutable synthetic MatchState, both original plans and suggested alternative |
 | POST | /api/v1/simulations/validate | Deterministic tactical validity, structured errors and warnings; no simulation |
@@ -148,3 +162,25 @@ Settings: `PITCHAPI_API_KEY` (environment takes precedence over ignored .env), `
 ## Phase 4: read-only advisory analysis
 
 See [AI API reference](ai-api-reference.md) and [frontend handoff](../frontend/ai-integration-handoff.md). Added GET `/api/v1/ai/status`, POST `/api/v1/ai/diagnose` and POST `/api/v1/ai/explain`. Tactical review is P1 deferred; natural-language configuration is P2. No AI mutations or automatic simulation. Existing simulation JSON is unchanged; retain its additive `X-XICraft-Simulation-Id` response header for explanations. Results are server-retained, bounded and process-local. Provider-backed evidence returns explicitly labelled local deterministic summaries pending external-processing permission. AI is disabled by default and never blocks manual simulation. Numerical model/version remains unchanged.
+
+## Phase 5C frontend consumer notes — 6 December 2026
+
+No backend contract changed. Baseline/alternative are returned atomically by the existing POST; no branch CRUD or GET-result route exists. The frontend retains completed JSON and the exposed simulation reference in bounded browser-session state; local comparison IDs are not backend references. See the [Phase5C report](../integration/phase5c-report.md).
+
+Preserve two version namespaces: root `model_version=xicraft-experimental-v1`, sensitivity `model_version=synthetic-shot-0d.1` (kernel). Preserve distinct hashes: the registry's `content_hash` uses `ensure_ascii=False`; simulation `snapshot_hash` uses escaped JSON text. Unicode-bearing names can make them differ for the same checkpoint. The numerical projection hash is a third, separately labeled field. Clients should bind IDs, full submitted context and original/alternative/opposition plans; direct equality of these different digests is not a valid compatibility check.
+
+The current UI uses seed20261205/runs2000; its typed helper accepts only nonnegative JavaScript-safe integer seeds and1–10000 integer runs to avoid silent uint64 rounding. The backend's full uint64 contract is unchanged. No client coefficients, baseline override, manual bench substitution, actual historical reveal or AI execution were added. Missing reference header does not invalidate the returned numerical JSON but prevents a later trusted explanation request.
+
+## Discovery clocks versus intervention clocks - 6 December 2026
+
+The live inventory can report source periods/minutes outside supported intervention (for example ET2/minute92). Frontend discovery must distinguish a structurally valid reported fixture from a valid regulation-only MatchState: display its reported minute with an unavailable reason, rather than reject the whole response or clamp it to90. Only detailed validated checkpoints can enter simulation. Backend normalizer/domain semantics, extra-time rejection and chronological/freshness guards are unchanged. See [consumer regression](../frontend/live-list-clock-fix.md).
+
+
+### Read-only live overview (6 December 2026)
+
+Ineligible live detail contexts may include `overview`: two teams (`team_id`, `name`, `starting_players` with `player_id`/`name`), reported `score`, `minute`, and `clock_display`. Player lists are confirmed starting lists, never reconstructed current XI. Invalid essential display fields yield null; invalid player lists yield an empty list. All facts inherit provider freshness/consistency warnings. This optional projection is display-only and never authorizes snapshots. See [behavior and validation](../frontend/live-read-only-overview.md).
+
+
+### Reported live statistics (6 December 2026)
+
+Live detail contexts may include `reported_stats`: `possession`, `shots`, `shots_on_target`, `xg`, each with nullable numeric `home`/`away`. These are independently validated display values from the same reported whole-match document, available in eligible and ineligible contexts after match identity verification. They do not change checkpoint evidence or authorize simulations. Provider freshness warnings apply. See [mapping, bounds and tests](../frontend/live-reported-statistics.md).

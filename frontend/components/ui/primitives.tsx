@@ -126,6 +126,8 @@ export function Slider({ className, ...props }: React.ComponentProps<typeof Slid
       <SliderPrimitive.Thumb
         className="block size-4 rounded-[5px] border-2 border-accent bg-bg shadow transition-transform hover:scale-110 cursor-grab active:cursor-grabbing"
         aria-label={props["aria-label"]}
+        aria-labelledby={props["aria-labelledby"]}
+        aria-valuetext={props["aria-valuetext"]}
       />
     </SliderPrimitive.Root>
   );

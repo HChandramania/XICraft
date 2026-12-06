@@ -12,11 +12,15 @@ export function pct(value: number, digits = 0) {
 
 /** Formats a backend-supplied percentage-point delta. */
 export function pp(value: number, digits = 1) {
+  if (value !== 0 && Math.abs(value) < 10 ** -digits) digits = Math.max(digits, 3);
   const sign = value > 0 ? "+" : value < 0 ? "−" : "±";
-  return `${sign}${Math.abs(value).toFixed(digits)} pp`;
+  const magnitude = Math.abs(value);
+  const rounded = magnitude.toFixed(digits);
+  return `${sign}${value !== 0 && Number(rounded) === 0 ? magnitude.toPrecision(3) : rounded} pp`;
 }
 
-export function timeAgo(iso: string, now = Date.now()) {
+export function timeAgo(iso: string | null, now = Date.now()) {
+  if (!iso || !Number.isFinite(Date.parse(iso))) return "time unavailable";
   const diff = Math.max(0, now - new Date(iso).getTime());
   const s = Math.round(diff / 1000);
   if (s < 45) return "just now";

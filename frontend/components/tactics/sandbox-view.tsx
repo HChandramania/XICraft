@@ -5,22 +5,26 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Clock3 } from "lucide-react";
 import type { Catalogue, Snapshot, TacticsDraft, TeamTacticKey, ValidationResponse } from "@/types/api";
-import { aiApi, catalogueApi, simulationApi, snapshotsApi, tacticsApi, ApiError } from "@/lib/api";
+import { aiApi, catalogueApi, simulationApi, snapshotsApi, tacticsApi, ApiError, IS_MOCK } from "@/lib/api";
 import { useQuery } from "@/hooks/use-query";
 import { draftStore, resultStore } from "@/lib/session-store";
+import { resultIsStale, simulationStore } from "@/lib/simulation-store";
 import { changedFields, draftKey, formationById, switchFormation, swapSlots, type InstructionReset } from "@/lib/tactics";
 import { AppShell } from "@/components/layout/app-shell";
 import { Alert, Skeleton } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/button";
 import { TabPanel } from "@/components/ui/card";
+import { GroundedAdvisoryCard } from "@/components/ai/grounded-advisory-card";
+import { diagnosisTarget } from "@/lib/api/advisory";
 import { AIAdvisoryCard } from "@/components/ai/advisory-card";
 import { FootballPitch } from "./football-pitch";
 import { FormationSelect, TeamTacticsPanel } from "./team-tactics-panel";
 import { ChangesList, OppositionProfile, SandboxScoreboard, SimulationActionBar, TacticValidation } from "./sandbox-panels";
 
 export function SandboxView({ snapshotId }: { snapshotId: string }) {
-  const snap = useQuery(() => snapshotsApi.get(snapshotId), [snapshotId]);
-  const cat = useQuery(() => catalogueApi.get(), []);
+  const { bfcacheId } = useRouter();
+  const snap = useQuery((signal) => snapshotsApi.get(snapshotId, signal), [snapshotId]);
+  const cat = useQuery((signal) => catalogueApi.get(signal), []);
 
   if (snap.status === "error" || cat.status === "error") {
     const err = (snap.error ?? cat.error)!;
@@ -80,13 +84,16 @@ export function SandboxView({ snapshotId }: { snapshotId: string }) {
     );
   }
 
-  return <Workspace snapshot={snap.data} catalogue={cat.data} />;
+  // A fresh navigation must re-read the session draft (including a results reset).
+  // Next Activity preserves old page state unless this navigation identity changes.
+  return <Workspace key={`${snap.data.id}:${cat.data.version}:${bfcacheId}`} snapshot={snap.data} catalogue={cat.data} />;
 }
 
 function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Catalogue }) {
   const router = useRouter();
   const original = snapshot.original_tactics;
-  const [draft, setDraft] = useState<TacticsDraft>(() => draftStore.get(snapshot.id) ?? original);
+  const [draft, setDraft] = useState<TacticsDraft>(() => draftStore.get(snapshot.id, snapshot, catalogue) ?? original);
+  const [editIssue, setEditIssue] = useState<string | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [resets, setResets] = useState<InstructionReset[]>([]);
   const [validation, setValidation] = useState<{ key: string; res: ValidationResponse } | null>(null);
@@ -95,6 +102,9 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
   const [simulating, setSimulating] = useState(false);
   const [simError, setSimError] = useState<ApiError | null>(null);
   const simLock = useRef(false);
+  const simulationAbort = useRef<AbortController | null>(null);
+  const [completed] = useState(() => IS_MOCK ? [] : simulationStore.list(snapshot.id));
+  useEffect(() => () => simulationAbort.current?.abort(), []);
 
   const formation = formationById(catalogue, draft.formation)!;
   const changes = useMemo(() => changedFields(original, draft), [original, draft]);
@@ -103,18 +113,19 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
 
   // Persist the draft for the session so it survives the results round trip.
   useEffect(() => {
-    draftStore.set(snapshot.id, draft);
-  }, [snapshot.id, draft]);
+    draftStore.set(snapshot.id, draft, snapshot);
+  }, [snapshot, draft]);
 
   // Debounced backend validation of the current draft.
   const runValidation = useRef<(immediate?: boolean) => void>(() => {});
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
     const go = async () => {
       setValidating(true);
       setValidationError(null);
       try {
-        const res = await tacticsApi.validate(snapshot.id, draft);
+        const res = await tacticsApi.validate(snapshot, draft, controller.signal);
         if (!cancelled) setValidation({ key, res });
       } catch (e) {
         if (!cancelled) setValidationError((e as Error).message);
@@ -126,9 +137,10 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
     const t = setTimeout(go, 450);
     return () => {
       cancelled = true;
+      controller.abort();
       clearTimeout(t);
     };
-  }, [snapshot.id, draft, key]);
+  }, [snapshot, draft, key]);
 
   const update = (next: TacticsDraft, r: InstructionReset[] = []) => {
     setDraft(next);
@@ -145,7 +157,7 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
   const errorFields = new Set((current?.errors ?? []).map((e) => e.field));
   const playerName = (id: string) => snapshot.squad.find((p) => p.id === id)?.name ?? "Player";
 
-  const blockedReason = !changes.any
+  const blockedReason = IS_MOCK && !changes.any
     ? "Make at least one change to compare"
     : validating || !current
       ? "Waiting for validation"
@@ -159,15 +171,24 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
     simLock.current = true;
     setSimulating(true);
     setSimError(null);
+    const controller = new AbortController();
+    simulationAbort.current = controller;
     try {
-      const result = await simulationApi.run(snapshot.id, draft, key);
-      resultStore.set(result);
+      const result = await simulationApi.run(snapshot, draft, key, controller.signal);
+      if (controller.signal.aborted) return;
+      if (IS_MOCK) resultStore.set(result);
+      else simulationStore.set(result);
       router.push(`/results/${encodeURIComponent(result.id)}`);
     } catch (e) {
+      if (controller.signal.aborted) return;
       const err = e instanceof ApiError ? e : new ApiError(0, "unknown", String(e));
       setSimError(err);
-      setSimulating(false);
-      simLock.current = false;
+    } finally {
+      if (simulationAbort.current === controller) {
+        simulationAbort.current = null;
+        simLock.current = false;
+        setSimulating(false);
+      }
     }
   };
 
@@ -175,6 +196,8 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
     update(original);
     setResets([]);
     setSelectedSlot(null);
+    setEditIssue(null);
+    draftStore.clear(snapshot.id);
   };
 
   const changeCount = current?.changes.length ?? (changes.any ? 1 : 0);
@@ -190,6 +213,9 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
     >
       <div className="space-y-4 pt-4">
         <SandboxScoreboard snapshot={snapshot} />
+        {!IS_MOCK ? <Alert title="Frozen tactical experiment" tone="neutral">Run a no-change baseline and your alternative together from this checkpoint. Only the frozen eleven players can be reassigned; bench substitutions are unsupported.</Alert> : null}
+        {completed.length ? <div className="glass rounded-3xl p-4 text-sm"><p className="mb-2 font-medium">Completed comparisons in this session</p><div className="flex flex-wrap gap-2">{completed.map((r, i) => <Button key={r.id} asChild variant="outline" size="sm"><Link href={`/results/${encodeURIComponent(r.id)}`}>Comparison {i + 1}{resultIsStale(r, snapshot, draft) ? " · earlier tactics" : " · current tactics"}</Link></Button>)}</div><p className="mt-2 text-xs text-muted">Opening a result does not apply its tactics or run another simulation.</p></div> : null}
+        {editIssue ? <Alert title="Incompatible role assignment" tone="warn">{editIssue}</Alert> : null}
 
         <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)_320px] xl:grid-cols-[320px_minmax(0,1fr)_350px]">
           {/* Left — team controls */}
@@ -201,7 +227,8 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
                 original={original.formation}
                 disabled={simulating}
                 onChange={(id) => {
-                  const r = switchFormation(catalogue, draft, id);
+                  const r = switchFormation(catalogue, draft, id, snapshot.squad);
+                  setEditIssue(r.issue ?? null);
                   setSelectedSlot(null);
                   update(r.draft, r.resets);
                 }}
@@ -244,7 +271,8 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
                 disabled={simulating}
                 onSelect={setSelectedSlot}
                 onSwap={(a, b) => {
-                  const r = swapSlots(catalogue, draft, a, b);
+                  const r = swapSlots(catalogue, draft, a, b, snapshot.squad);
+                  setEditIssue(r.issue ?? null);
                   update(r.draft, r.resets);
                 }}
                 onInstruction={(pid, k, v) =>
@@ -294,12 +322,12 @@ function Workspace({ snapshot, catalogue }: { snapshot: Snapshot; catalogue: Cat
           {/* Right — read-only advisory + opposition */}
           <aside className="order-3 space-y-4 lg:order-none" aria-label="Briefing">
             <div className="glass rounded-3xl p-5">
-              <AIAdvisoryCard
+              {IS_MOCK ? <AIAdvisoryCard
                 title="AI briefing"
                 description="Read-only tactical diagnosis of this frozen checkpoint."
                 actionLabel="Analyse match situation"
                 request={() => aiApi.diagnosis(snapshot.id)}
-              />
+              /> : <GroundedAdvisoryCard target={diagnosisTarget(snapshot)} scope={`Frozen checkpoint diagnosis for the selected team. ${changes.any ? "Edited tactics are not assessed by this diagnosis." : "This describes the original snapshot, not a future tactical change."}`} />}
             </div>
             <div className="glass rounded-3xl p-5">
               <OppositionProfile snapshot={snapshot} profile={snapshot.opposition} />

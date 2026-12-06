@@ -1,6 +1,8 @@
 """Bounded REST API with synthetic contexts and server-owned provider checkpoints."""
 import threading
 import time
+import asyncio
+import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -21,6 +23,7 @@ from .ai.service import AIService, ResultRegistry
 from .ai.evidence import diagnosis, explanation
 from .ai.schemas import (AIServiceStatus, DiagnoseRequest, ExplainRequest,
                          TacticalDiagnosis, SimulationExplanation)
+from .release import ReleaseGuard
 
 
 def error(status: int, code: str, message: str, details=()) -> JSONResponse:
@@ -37,8 +40,12 @@ class BodyLimit:
             return await self.app(scope, receive, send)
         chunks = []
         size = 0
+        deadline = time.monotonic() + 10
         while True:
-            message = await receive()
+            try:
+                message = await asyncio.wait_for(receive(), timeout=max(0, deadline - time.monotonic()))
+            except TimeoutError:
+                return await error(408, "request_timeout", "Request body timed out")(scope, receive, send)
             if message["type"] == "http.disconnect":
                 return
             size += len(message.get("body", b""))
@@ -93,10 +100,12 @@ def create_app(settings: Settings | None = None, *, provider_settings: ProviderS
     app.state.ai, app.state.ai_results = ai_service, results
     slots = threading.BoundedSemaphore(settings.max_concurrent_simulations)
     app.add_middleware(BodyLimit, limit=settings.max_body_bytes)
+    app.add_middleware(ReleaseGuard, settings=settings,
+                       live_enabled=provider_settings.enabled and os.getenv('PITCHAPI_PUBLIC_USE_CONFIRMED', 'false').lower() == 'true')
     if settings.cors_origins:
         app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
                            allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
-                           expose_headers=["X-XICraft-Simulation-Id"])
+                           expose_headers=["X-XICraft-Simulation-Id", "Retry-After"])
 
     @app.exception_handler(DataError)
     async def data_error(_request: Request, exc: DataError):

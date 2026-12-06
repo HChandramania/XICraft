@@ -1,5 +1,13 @@
 # Advisory AI API — Phase 4
 
+## Phase 5D validation update - 6 December 2026
+
+No backend contract or application logic changed. The frontend now consumes all three actual advisory endpoints with runtime structural and identity checks. Backend catalogue/section/mandatory-evidence validation remains authoritative; frontend does not duplicate an allowed-evidence catalogue.
+
+`openai/gpt-oss-20b` strict JSON-schema support was verified against [Groq's model page](https://console.groq.com/docs/model/openai/gpt-oss-20b) and [structured-output documentation](https://console.groq.com/docs/structured-outputs). After owner confirmation of unpaid access, exactly two synthetic requests were accepted through real HTTP handlers, parsing and grounding with `response_source=groq`, `fallback_used=false`: diagnosis 1253.05ms/1624 tokens; explanation 1326.84ms/1560 tokens. See [Phase 5D report](../integration/phase5d-report.md) for methodology and limitations.
+
+`scripts/smoke_advisory.py --authorized-phase5d` requires existing enabled/credential/free-tier gates, performs at most two attempts with retries disabled for this smoke only, and shares the existing six-attempt persisted migration ledger/exclusive lock. Production defaults and `.env` are unchanged. Smoke-only transport telemetry retains available numeric token counts; production response metadata still omits token usage. Do not rerun without a reason or send provider-backed data externally.
+
 Provider migration: success metadata now uses `response_source: "groq"`; clients must replace the former `"gemini"` discriminator. Endpoint paths and deterministic fallback contracts are unchanged.
 
 All AI operations are read-only and explicitly requested. Manual editing and numerical simulation work without AI. P1 tactical review is deferred. No interpretation, chat, mutation, tool-calling or automatic simulation endpoint exists.

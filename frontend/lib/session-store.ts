@@ -5,7 +5,8 @@
  * screen and a page refresh; nothing is persisted beyond the browser session
  * (persistent simulation history is out of scope).
  */
-import type { SimulationResult, TacticsDraft } from "@/types/api";
+import type { Catalogue, SimulationResult, Snapshot, TacticsDraft } from "@/types/api";
+import { toPlan } from "@/lib/api/core";
 
 const k = {
   draft: (snapshotId: string) => `xicraft:draft:${snapshotId}`,
@@ -31,8 +32,17 @@ function write(key: string, value: unknown) {
 }
 
 export const draftStore = {
-  get: (snapshotId: string) => read<TacticsDraft>(k.draft(snapshotId)),
-  set: (snapshotId: string, d: TacticsDraft) => write(k.draft(snapshotId), d),
+  get: (snapshotId: string, snapshot?: Snapshot, catalogue?: Catalogue) => {
+    if (!snapshot?.core) return read<TacticsDraft>(k.draft(snapshotId));
+    try {
+      const saved = read<{ version: number; original: string; draft: TacticsDraft }>(k.draft(snapshotId));
+      if (!saved || saved.version !== 1 || saved.original !== JSON.stringify(snapshot.core.state) || (catalogue && !catalogue.formations.some((f) => f.id === saved.draft.formation))) return null;
+      const plan = toPlan(saved.draft);
+      if (plan.assignments.some((a) => !snapshot.squad.some((p) => p.id === a.player_id)) || plan.instructions.some((i) => !snapshot.squad.some((p) => p.id === i.player_id))) return null;
+      return saved.draft;
+    } catch { return null; }
+  },
+  set: (snapshotId: string, d: TacticsDraft, snapshot?: Snapshot) => write(k.draft(snapshotId), snapshot?.core ? { version: 1, original: JSON.stringify(snapshot.core.state), draft: d } : d),
   clear: (snapshotId: string) => {
     try {
       window.sessionStorage.removeItem(k.draft(snapshotId));

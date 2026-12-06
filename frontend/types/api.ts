@@ -1,13 +1,13 @@
 /**
- * XICraft API contracts — PROVISIONAL.
+ * Presentation models shared with the explicitly selected legacy mock mode.
  *
  * The authoritative contracts live in the backend repository
  * (docs/backend/api-reference.md, docs/backend/ai-api-reference.md,
  * docs/frontend/ai-integration-handoff.md). Those documents were not available
  * when this frontend was built, so these types model the behaviour the
- * frontend requirements describe. Align field names with the real backend
- * before connecting to it; components consume only these types, so the change
- * is contained to this file and lib/api/.
+ * frontend requirements describe. Phase 5B wire contracts are in backend.ts;
+ * lib/api/core.ts maps verified core responses to these presentation models.
+ * Simulation and advisory models below remain legacy/pending Phase 5C/5D.
  */
 
 export type Side = "home" | "away";
@@ -27,6 +27,7 @@ export interface Score {
 
 export interface Eligibility {
   eligible: boolean;
+  unchecked?: boolean;
   controllable_sides: Side[];
   reason?: string;
 }
@@ -51,7 +52,7 @@ export interface MatchListResponse {
   state: ListState;
   message?: string;
   matches: MatchSummary[];
-  fetched_at: string;
+  fetched_at: string | null;
   stale: boolean;
   coverage: "full" | "partial" | "none";
 }
@@ -65,26 +66,32 @@ export interface PairedStat {
 export interface LineupPlayer {
   id: string;
   name: string;
-  shirt_number: number;
+  shirt_number: number | null;
+  eligible_positions?: RoleCode[];
   /** Natural role code, e.g. GK, CB, FB, DM, CM, AM, W, ST. */
   position: RoleCode;
 }
 
 export interface Lineup {
   formation: string;
-  formation_source: "reported" | "inferred";
+  formation_source: "reported" | "inferred" | "synthetic";
   lineup_status: "starting" | "current";
   players: LineupPlayer[];
+  current_formation?: string | null;
+  starting_formation?: string | null;
+  current_formation_status?: "assumed" | "unknown";
 }
 
 export interface Provenance {
   provider: string;
-  fetched_at: string;
-  freshness: "fresh" | "stale";
+  fetched_at: string | null;
+  freshness: "fresh" | "stale" | "unknown";
   notes: string[];
 }
 
 export interface MatchDetail extends MatchSummary {
+  reported_clock?: string;
+  reported_starting_players?: { home: { player_id: string; name: string }[]; away: { player_id: string; name: string }[] };
   checkpoint_minute: number;
   stats: {
     possession: PairedStat | null;
@@ -94,11 +101,12 @@ export interface MatchDetail extends MatchSummary {
   };
   lineups: { home: Lineup | null; away: Lineup | null };
   provenance: Provenance;
+  context_unavailable?: boolean;
 }
 
 /* ------------------------------------------------------------ Catalogue */
 
-export type RoleCode = "GK" | "CB" | "FB" | "DM" | "CM" | "AM" | "W" | "ST";
+export type RoleCode = "GK" | "CB" | "FB" | "WB" | "DM" | "CM" | "AM" | "W" | "ST";
 export type RoleGroup = "GK" | "DEF" | "MID" | "FWD";
 
 export interface FormationSlot {
@@ -147,6 +155,7 @@ export interface Catalogue {
   team_tactics: TeamTacticDimension[];
   role_groups: Record<RoleCode, RoleGroup>;
   player_instructions: Record<RoleCode, InstructionDefinition[]>;
+  backend?: boolean;
 }
 
 /* ------------------------------------------------------------- Tactics */
@@ -172,8 +181,9 @@ export interface Snapshot {
   is_synthetic: boolean;
   source: MatchSource;
   competition: string;
-  created_at: string;
-  expires_at: string;
+  created_at: string | null;
+  expires_at: string | null;
+  core?: import("./backend").CoreSession;
   home: TeamRef;
   away: TeamRef;
   controlled_side: Side;
@@ -244,7 +254,7 @@ export interface RuleEffect {
   magnitude: string;
 }
 
-export type SensitivityClass = "stable_positive" | "stable_negative" | "crosses_zero" | "negligible";
+export type SensitivityClass = "stable_positive" | "stable_negative" | "crosses_zero" | "negligible" | "backend";
 
 export interface Sensitivity {
   nominal_win_delta_pp: number;
@@ -264,7 +274,15 @@ export interface SimulationResult {
   id: string;
   snapshot_id: string;
   created_at: string;
-  expires_at: string;
+  expires_at: string | null;
+  core?: {
+    wire: import("./simulation").SimulationWire;
+    simulation_id: string | null;
+    session: Snapshot;
+    submitted_draft: TacticsDraft;
+    plan_identity: string;
+    api_base: string;
+  };
   model_version: string;
   calibration: "uncalibrated";
   run_count: number;
@@ -291,7 +309,7 @@ export interface SimulationRequest {
 /* ------------------------------------------------------------------ AI */
 
 export interface AIStatus {
-  gemini_available: boolean;
+  provider_available: boolean;
   model: string | null;
   message: string;
 }
@@ -299,7 +317,7 @@ export interface AIStatus {
 export interface AIAnalysis {
   id: string;
   kind: "diagnosis" | "explanation";
-  source: "gemini" | "deterministic_fallback";
+  source: "standalone_mock" | "deterministic_fallback";
   model: string | null;
   generated_at: string;
   observations: string[];

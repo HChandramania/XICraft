@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { FootballBackdrop } from "./football-backdrop";
 import { ArrowLeft, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/primitives";
@@ -34,7 +34,7 @@ export function AppShell({
   return (
     <div className="relative flex min-h-dvh flex-col">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[340px] overflow-hidden" aria-hidden>
-        <Image src="/images/hero-stadium.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%] opacity-35 blur-2xl scale-110" />
+        <FootballBackdrop className="opacity-35 blur-2xl scale-110" />
         <div className="absolute inset-0 bg-gradient-to-b from-bg/30 via-bg/70 to-bg" />
       </div>
 

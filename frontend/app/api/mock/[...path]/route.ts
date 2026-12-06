@@ -13,6 +13,7 @@ import type { MatchListResponse, MatchSource, SimulationResult, TacticsDraft } f
 import { CATALOGUE } from "@/lib/mock/catalogue";
 import { DEMO_MATCHES, toDetail, toSummary } from "@/lib/mock/fixtures";
 import { MockError, createSnapshot, diagnosis, explanation, getSnapshot, simulate, validate } from "@/lib/mock/engine";
+import { PUBLIC_RELEASE } from "@/lib/release";
 
 type Store = { results: Map<string, SimulationResult>; idempotency: Map<string, string> };
 const g = globalThis as unknown as { __xicraftMock?: Store };
@@ -119,9 +120,9 @@ async function handle(req: Request, path: string[]) {
   if (head === "ai") {
     if (req.method === "GET" && id === "status")
       return NextResponse.json({
-        gemini_available: false,
+        provider_available: false,
         model: null,
-        message: "Gemini is not configured in the mock backend. Analyses use the labelled deterministic fallback.",
+        message: "Standalone mock summaries use local deterministic rules; no provider request is made.",
       });
     if (scenario === "ai_error") return fail(503, "ai_unavailable", "The analysis service is temporarily unavailable.");
     await sleep(700);
@@ -142,6 +143,7 @@ async function handle(req: Request, path: string[]) {
 }
 
 async function route(req: Request, ctx: RouteContext<"/api/mock/[...path]">) {
+  if (PUBLIC_RELEASE) return fail(404, "feature_deferred", "The development mock API is disabled in this release.");
   const { path } = await ctx.params;
   try {
     return await handle(req, path);

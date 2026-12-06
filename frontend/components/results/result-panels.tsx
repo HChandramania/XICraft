@@ -12,6 +12,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedNumber, fixedFormat, percentFormat } from "@/components/ui/animated-number";
 import { cn, pct, pp } from "@/lib/utils";
+import { EngineLedger, EngineSensitivity } from "./engine-details";
 
 /* ---------------------------------------------------------- Metrics */
 
@@ -22,6 +23,7 @@ export function MetricCard({
   hint,
   digits = 2,
   percent,
+  lowerIsBetter = false,
 }: {
   label: string;
   before: number;
@@ -29,6 +31,7 @@ export function MetricCard({
   hint?: string;
   digits?: number;
   percent?: boolean;
+  lowerIsBetter?: boolean;
 }) {
   const format = percent ? percentFormat(1) : fixedFormat(digits);
   return (
@@ -39,7 +42,7 @@ export function MetricCard({
           <AnimatedNumber value={before} format={format} />
         </span>
         <ArrowRight className="size-4 self-center text-muted" aria-label="to" />
-        <span className={cn(after > before ? "text-accent" : after < before ? "text-loss" : "")}>
+        <span className={cn(after === before ? "" : (lowerIsBetter ? after < before : after > before) ? "text-accent" : "text-loss")}>
           <AnimatedNumber value={after} from={before} format={format} />
         </span>
       </p>
@@ -51,14 +54,18 @@ export function MetricCard({
 export function MetricGrid({ result }: { result: SimulationResult }) {
   const b = result.baseline;
   const a = result.alternative;
+  const controlled = result.core?.wire.context.controlled_team_id;
+  const ownBaseline = result.core?.wire.baseline.parameters.find((p) => p.team_id === controlled);
+  const ownAlternative = result.core?.wire.alternative.parameters.find((p) => p.team_id === controlled);
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <MetricCard label="Expected remaining goals — your team" before={b.expected_remaining_goals.for} after={a.expected_remaining_goals.for} />
-      <MetricCard label="Expected remaining goals — opposition" before={b.expected_remaining_goals.against} after={a.expected_remaining_goals.against} hint="Lower is better for you" />
+      <MetricCard label="Expected remaining goals — opposition" before={b.expected_remaining_goals.against} after={a.expected_remaining_goals.against} hint="Lower is better for you" lowerIsBetter />
       <MetricCard label="Expected remaining shots — your team" before={b.expected_remaining_shots.for} after={a.expected_remaining_shots.for} digits={1} />
-      <MetricCard label="Expected remaining shots — opposition" before={b.expected_remaining_shots.against} after={a.expected_remaining_shots.against} digits={1} hint="Lower is better for you" />
+      <MetricCard label="Expected remaining shots — opposition" before={b.expected_remaining_shots.against} after={a.expected_remaining_shots.against} digits={1} hint="Lower is better for you" lowerIsBetter />
       <MetricCard label="Chance quality — your team (goals per shot)" before={b.chance_quality.for} after={a.chance_quality.for} digits={3} />
-      <MetricCard label="Chance quality — opposition (goals per shot)" before={b.chance_quality.against} after={a.chance_quality.against} digits={3} hint="Lower is better for you" />
+      <MetricCard label="Chance quality — opposition (goals per shot)" before={b.chance_quality.against} after={a.chance_quality.against} digits={3} hint="Lower is better for you" lowerIsBetter />
+      {ownBaseline && ownAlternative ? <MetricCard label="Expected final goals — your team" before={ownBaseline.expected_final_goals} after={ownAlternative.expected_final_goals} hint="Includes checkpoint goals; different from remaining goals" /> : null}
     </div>
   );
 }
@@ -67,8 +74,8 @@ export function MetricGrid({ result }: { result: SimulationResult }) {
 
 export function ScorelineDistribution({ result, snapshot }: { result: SimulationResult; snapshot: Pick<Snapshot, "home" | "away"> | null }) {
   const key = (r: { score: { home: number; away: number } }) => `${r.score.home}-${r.score.away}`;
-  const base = new Map(result.baseline.top_scorelines.map((r) => [key(r), r.probability]));
-  const mine = new Map(result.alternative.top_scorelines.map((r) => [key(r), r.probability]));
+  const base = new Map(result.core ? Object.entries(result.core.wire.baseline.final_score_distribution) : result.baseline.top_scorelines.map((r) => [key(r), r.probability]));
+  const mine = new Map(result.core ? Object.entries(result.core.wire.alternative.final_score_distribution) : result.alternative.top_scorelines.map((r) => [key(r), r.probability]));
   // Union of both top lists, ordered by your tactics first, then the baseline.
   const rows = [...result.alternative.top_scorelines, ...result.baseline.top_scorelines]
     .filter((r, i, all) => all.findIndex((q) => key(q) === key(r)) === i)
@@ -107,22 +114,22 @@ export function ScorelineDistribution({ result, snapshot }: { result: Simulation
                   {r.score.home}–{r.score.away}
                 </td>
                 <td className="py-2">
-                  <ScoreBar label="Original" value={r.base} max={max} className="bg-fg/35" />
-                  <ScoreBar label="Yours" value={r.mine} max={max} className="bg-accent" />
+                  <ScoreBar label="Original" value={r.base} max={max} className="bg-fg/35" missingLabel={result.core ? "Not sampled" : undefined} />
+                  <ScoreBar label="Yours" value={r.mine} max={max} className="bg-accent" missingLabel={result.core ? "Not sampled" : undefined} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
         {rows.some((r) => r.base === undefined || r.mine === undefined) ? (
-          <p className="mt-3 text-[11px] text-subtle">“Not in top” means the score wasn&apos;t among that scenario&apos;s most frequent results — not that it never happened.</p>
+          <p className="mt-3 text-[11px] text-subtle">{result.core ? "Not sampled means this score was absent from that branch's sampled distribution; it is not a claim that the outcome is impossible." : "Not in top means the score was not among that scenario's most frequent results — not that it never happened."}</p>
         ) : null}
       </CardContent>
     </Card>
   );
 }
 
-function ScoreBar({ label, value, max, className }: { label: string; value: number | undefined; max: number; className: string }) {
+function ScoreBar({ label, value, max, className, missingLabel = "Not in top" }: { label: string; value: number | undefined; max: number; className: string; missingLabel?: string }) {
   return (
     <div className="flex items-center gap-3 py-0.5">
       <span className="sr-only">{label}:</span>
@@ -131,7 +138,7 @@ function ScoreBar({ label, value, max, className }: { label: string; value: numb
           <div className={cn("h-full origin-left rounded-full transition-[width] duration-700 ease-out", className)} style={{ width: `${(value / max) * 100}%` }} />
         ) : null}
       </div>
-      <span className="w-16 text-right text-[11px] tabular text-fg/80">{value !== undefined ? pct(value, 1) : <span className="text-subtle">Not in top</span>}</span>
+      <span className="w-16 text-right text-[11px] tabular text-fg/80">{value !== undefined ? pct(value, 1) : <span className="text-subtle">{missingLabel}</span>}</span>
     </div>
   );
 }
@@ -145,6 +152,7 @@ const CAT: Record<RuleEffect["category"], { label: string; icon: typeof Swords; 
 };
 
 export function TacticalEffects({ result }: { result: SimulationResult }) {
+  if (result.core) return <EngineLedger result={result} />;
   const groups = (["attacking", "defensive", "trade_off"] as const).map((c) => ({ c, items: result.rule_ledger.filter((r) => r.category === c) }));
   return (
     <Card>
@@ -205,6 +213,7 @@ export function TacticalEffects({ result }: { result: SimulationResult }) {
 /* ------------------------------------------------------ Sensitivity */
 
 const SENS: Record<SimulationResult["sensitivity"]["classification"], { title: string; body: string; tone: "info" | "warn" | "neutral" }> = {
+  backend: { title: "Server sensitivity", body: "See the server-authored classification and evidence.", tone: "neutral" },
   stable_positive: { title: "Direction holds: improvement", body: "Across every tested assumption your change still raised the win probability.", tone: "info" },
   stable_negative: { title: "Direction holds: worse", body: "Across every tested assumption your change still lowered the win probability.", tone: "warn" },
   crosses_zero: { title: "Direction is not robust", body: "Under some tested assumptions the effect flips sign. Treat this result as inconclusive.", tone: "warn" },
@@ -212,6 +221,7 @@ const SENS: Record<SimulationResult["sensitivity"]["classification"], { title: s
 };
 
 export function SensitivityPanel({ result }: { result: SimulationResult }) {
+  if (result.core) return <EngineSensitivity result={result} />;
   const s = result.sensitivity;
   const [lo, hi] = s.tested_range_pp;
   const bound = Math.max(5, Math.abs(lo), Math.abs(hi), Math.abs(s.nominal_win_delta_pp)) * 1.15;
@@ -283,7 +293,7 @@ export function HypotheticalTimeline({ result, snapshot, startMinute }: { result
             <div className="flex items-center gap-2">
               {playback.revealed !== null ? (
                 <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs tabular text-fg/80" aria-live="polite">
-                  {last ? `${last.minute}′` : `${startMinute ?? 0}′`} · {score(liveScore)}
+                  {last ? `${Number(last.minute.toFixed(1))}′` : `${startMinute ?? 0}′`} · {score(liveScore)}
                 </span>
               ) : null}
               <Button size="sm" variant="outline" onClick={playback.toggle} aria-label={playback.playing ? "Pause timeline playback" : "Play timeline"}>
@@ -368,7 +378,7 @@ function TimelineRow({
         <Icon className="size-2.5" />
       </span>
       <div className="flex items-baseline gap-3">
-        <span className="w-8 shrink-0 text-xs tabular text-muted">{minute !== null ? `${minute}′` : ""}</span>
+        <span className="w-8 shrink-0 text-xs tabular text-muted">{minute !== null ? `${Number(minute.toFixed(1))}′` : ""}</span>
         <span className={cn("flex-1 text-sm", muted ? "text-fg/60" : "text-fg", strong && "font-medium", highlight && "text-accent")}>
           {title}
           {sub ? <span className="block text-xs text-muted">{sub}</span> : null}

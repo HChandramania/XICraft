@@ -1,0 +1,473 @@
+{
+  "notice": "Genuine bounded Phase 5D Groq smoke on independently authored S02 only; not production quality evidence.",
+  "runs": [
+    {
+      "phase": "5D",
+      "at_utc": "2026-12-06T09:15:33.015090+00:00",
+      "workflow": "diagnose",
+      "model": "openai/gpt-oss-20b",
+      "latency_ms": 1253.046700003324,
+      "token_usage": {
+        "prompt_tokens": 1501,
+        "completion_tokens": 123,
+        "total_tokens": 1624
+      },
+      "response": {
+        "headline": "Tactical briefing: explore the trade-offs manually",
+        "sections": [
+          {
+            "section": "situation",
+            "items": [
+              {
+                "evidence_id": "E001",
+                "category": "synthetic",
+                "team": "both",
+                "text": "The controlled team is trailing, 0\u20131, at minute 45 (HT). The model uses 45 remaining regulation minutes.",
+                "source_fields": [
+                  "score",
+                  "minute",
+                  "period",
+                  "remaining_minutes"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "observations",
+            "items": [
+              {
+                "evidence_id": "E002",
+                "category": "synthetic",
+                "team": "controlled",
+                "text": "The controlled team has 6 checkpoint shots.",
+                "source_fields": [
+                  "teams.controlled.evidence.shots"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              },
+              {
+                "evidence_id": "E005",
+                "category": "synthetic",
+                "team": "opposition",
+                "text": "The opposition team has 6 checkpoint shots.",
+                "source_fields": [
+                  "teams.opposition.evidence.shots"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently authored fictional fixture",
+                    "evidence_ids": [],
+                    "method": "All child fields synthetic; role eligibility is a broad development assumption."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "problems",
+            "items": [
+              {
+                "evidence_id": "E008",
+                "category": "derived",
+                "team": "controlled",
+                "text": "Chasing the score creates a reason to investigate attacking access, but committing resources can reduce defensive cover.",
+                "source_fields": [
+                  "score",
+                  "rules.C01",
+                  "rules.C02"
+                ],
+                "provenance": []
+              }
+            ]
+          },
+          {
+            "section": "considerations",
+            "items": [
+              {
+                "evidence_id": "E009",
+                "category": "assumed",
+                "team": "controlled",
+                "text": "Manually compare a central-versus-wide resource balance. More width can take resources away from central and box access; it is not universally beneficial.",
+                "source_fields": [
+                  "rules.C01",
+                  "model.role_budget"
+                ],
+                "provenance": []
+              }
+            ]
+          },
+          {
+            "section": "risks",
+            "items": [
+              {
+                "evidence_id": "E013",
+                "category": "assumed",
+                "team": "both",
+                "text": "Pressing interacts with opposition directness; higher tempo can trade chance quality for attacking commitment. Current pressing effectiveness and player performance are not established by these inputs.",
+                "source_fields": [
+                  "rules.C02",
+                  "rules.C03"
+                ],
+                "provenance": []
+              }
+            ]
+          },
+          {
+            "section": "missing",
+            "items": [
+              {
+                "evidence_id": "E014",
+                "category": "unknown",
+                "team": "none",
+                "text": "Verified current formations, tracking-based pressing effectiveness and player performance assessments are unavailable. No future continuation is used.",
+                "source_fields": [
+                  "teams.current_formation_status",
+                  "missing_data"
+                ],
+                "provenance": []
+              }
+            ]
+          },
+          {
+            "section": "assumptions",
+            "items": [
+              {
+                "evidence_id": "E015",
+                "category": "assumed",
+                "team": "opposition",
+                "text": "Opposition defensive width 0.1 and counter threat 0.3 are assumed inputs. Both policies use uncalibrated tactical rules; the opposition policy remains fixed. Regulation duration omits stoppage time.",
+                "source_fields": [
+                  "teams.opposition.profile",
+                  "model.regulation_policy",
+                  "model.coefficients"
+                ],
+                "provenance": []
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "analysis_type": "diagnosis",
+          "response_source": "groq",
+          "model_identifier": "openai/gpt-oss-20b",
+          "prompt_version": "diagnosis-selection-v1",
+          "snapshot_id": "demo:S02",
+          "controlled_team_id": "Aster",
+          "simulation_id": null,
+          "evidence_hash": "dbb8fc5e518a369f528e4604dcd732dc2dd060a488eb991f797b38deb35ba7d9",
+          "generated_at_utc": "2026-12-06T09:15:33.014002Z",
+          "fallback_used": false,
+          "fallback_reason": null,
+          "cached": false,
+          "limitations": [
+            "AI selects and orders server-authored evidence; no unrestricted generated prose.",
+            "Selection relevance can be imperfect; grounding checks do not validate football expertise.",
+            "Numerical model is uncalibrated; all tactical changes remain manual."
+          ],
+          "timings_ms": {
+            "evidence": 2.952100010588765,
+            "prompt": 2.4799999955575913,
+            "provider": 1243.0334000091534,
+            "parse": 0.23289999808184803,
+            "grounding": 0.034199998481199145,
+            "total": 1249.6317999903113
+          }
+        }
+      }
+    },
+    {
+      "phase": "5D",
+      "at_utc": "2026-12-06T09:15:34.343237+00:00",
+      "workflow": "explain",
+      "model": "openai/gpt-oss-20b",
+      "latency_ms": 1326.8394000187982,
+      "token_usage": {
+        "prompt_tokens": 1386,
+        "completion_tokens": 174,
+        "total_tokens": 1560
+      },
+      "response": {
+        "headline": "Simulation explanation: hypothetical tactical trade-offs",
+        "sections": [
+          {
+            "section": "overall",
+            "items": [
+              {
+                "evidence_id": "E001",
+                "category": "simulated",
+                "team": "controlled",
+                "text": "The nominal analytical controlled-team win probability is decreased (-0.043697 percentage points). This is an uncalibrated hypothetical comparison.",
+                "source_fields": [
+                  "explanation.analytical_delta_pp.win",
+                  "baseline_plan",
+                  "alternative_plan"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              },
+              {
+                "evidence_id": "E002",
+                "category": "simulated",
+                "team": "controlled",
+                "text": "Sampled controlled-team win/draw/loss probabilities: baseline 0.064000/0.207000/0.729000, alternative 0.064000/0.207000/0.729000. Sampling can hide tiny analytical differences; neither is an actual match forecast.",
+                "source_fields": [
+                  "baseline.probabilities",
+                  "alternative.probabilities"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "changes",
+            "items": [
+              {
+                "evidence_id": "E003",
+                "category": "derived",
+                "team": "controlled",
+                "text": "width 0.5 \u2192 1. Opposition policy is unchanged.",
+                "source_fields": [
+                  "explanation.tactical_changes",
+                  "opposition_policy"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "attacking",
+            "items": [
+              {
+                "evidence_id": "E004",
+                "category": "simulated",
+                "team": "controlled",
+                "text": "The controlled team's expected remaining shots decreased (5.700000 \u2192 5.679517); expected remaining goals decreased (0.570000 \u2192 0.567952). Modelled chance quality 0.100000 \u2192 0.100000.",
+                "source_fields": [
+                  "explanation.baseline.parameters",
+                  "explanation.alternative.parameters"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "defensive",
+            "items": [
+              {
+                "evidence_id": "E005",
+                "category": "simulated",
+                "team": "opposition",
+                "text": "The opposition team's expected remaining shots unchanged (5.700000 \u2192 5.700000); expected remaining goals unchanged (0.570000 \u2192 0.570000). Modelled chance quality 0.100000 \u2192 0.100000.",
+                "source_fields": [
+                  "explanation.baseline.parameters",
+                  "explanation.alternative.parameters"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "trade_offs",
+            "items": [
+              {
+                "evidence_id": "E006",
+                "category": "assumed",
+                "team": "both",
+                "text": "Signed rule contributions describe modelling mechanisms, not measured causal effects. Both teams' opportunity and quality can respond while opposition policy stays fixed.",
+                "source_fields": [
+                  "rule_ledger"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "sensitivity",
+            "items": [
+              {
+                "evidence_id": "E008",
+                "category": "simulated",
+                "team": "controlled",
+                "text": "The win-difference direction is stable within the tested coefficient perturbations. Tested range [-0.054583, -0.032796] percentage points. This is an engineering sensitivity range, not a calibrated confidence interval or statistical significance test.",
+                "source_fields": [
+                  "explanation.sensitivity.win"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "experiments",
+            "items": [
+              {
+                "evidence_id": "E009",
+                "category": "assumed",
+                "team": "controlled",
+                "text": "Manually change one tactical intention at a time and compare attacking access with defensive exposure. Keep the checkpoint fixed; use the effect ledger and sensitivity before treating a nominal gain as useful.",
+                "source_fields": [
+                  "explanation.tactical_changes",
+                  "rule_ledger",
+                  "explanation.sensitivity"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "section": "limitations",
+            "items": [
+              {
+                "evidence_id": "E010",
+                "category": "assumed",
+                "team": "none",
+                "text": "Uncalibrated illustrative coefficients, baseline priors and constant-rate continuation cannot establish what would happen in the actual match. Fixed opposition omits manager adaptation; sampled timelines are hypothetical and contain no actual future events.",
+                "source_fields": [
+                  "explanation.assumptions",
+                  "explanation.limitations",
+                  "opposition_policy"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              },
+              {
+                "evidence_id": "E011",
+                "category": "unknown",
+                "team": "none",
+                "text": "Missing and partial checkpoint evidence remains missing; additional simulation runs reduce Monte Carlo error, not structural model uncertainty.",
+                "source_fields": [
+                  "explanation.missing_evidence",
+                  "paired_delta_mc_se_pp"
+                ],
+                "provenance": [
+                  {
+                    "field": "*",
+                    "category": "synthetic",
+                    "source_ref": "independently constructed synthetic fixture",
+                    "evidence_ids": [],
+                    "method": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "analysis_type": "explanation",
+          "response_source": "groq",
+          "model_identifier": "openai/gpt-oss-20b",
+          "prompt_version": "explanation-selection-v1",
+          "snapshot_id": "S02-synthetic",
+          "controlled_team_id": "Aster",
+          "simulation_id": "simulation-37d631e0d0c7195ce74ee68b44d60cc7c60bddbfdf747451816e23c5cf6e8884",
+          "evidence_hash": "a4e20d8d730d771d0fa62f62f8ebe83c722dab8c66395e6a1e4d59d2d384cc7a",
+          "generated_at_utc": "2026-12-06T09:15:34.341941Z",
+          "fallback_used": false,
+          "fallback_reason": null,
+          "cached": false,
+          "limitations": [
+            "AI selects and orders server-authored evidence; no unrestricted generated prose.",
+            "Selection relevance can be imperfect; grounding checks do not validate football expertise.",
+            "Numerical model is uncalibrated; all tactical changes remain manual."
+          ],
+          "timings_ms": {
+            "evidence": 1.9492999999783933,
+            "prompt": 0.9857999975793064,
+            "provider": 1320.094099995913,
+            "parse": 0.05600001895800233,
+            "grounding": 0.03209998249076307,
+            "total": 1323.740399995586
+          }
+        }
+      }
+    }
+  ]
+}
