@@ -6,9 +6,16 @@ from fastapi.testclient import TestClient
 from backend.app.api import BodyLimit, create_app
 from backend.app.config import Settings
 from backend.app.release import ReleaseGuard
+from scripts.start_release import listen_port
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_listener_prefers_catalyst_port_and_falls_back_to_port(self):
+        self.assertEqual(listen_port({'X_ZOHO_CATALYST_LISTEN_PORT': '9123', 'PORT': '8000'}), 9123)
+        self.assertEqual(listen_port({'PORT': '8000'}), 8000)
+        with self.assertRaises(ValueError):
+            listen_port({'X_ZOHO_CATALYST_LISTEN_PORT': '0'})
+
     def test_per_client_global_capacity_and_window_reset(self):
         now = [0.0]; settings = Settings(rate_client_per_minute=2, rate_global_per_minute=3, rate_max_clients=2)
         guard = ReleaseGuard(None, settings, False, clock=lambda: now[0])

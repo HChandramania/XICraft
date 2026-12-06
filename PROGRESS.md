@@ -1,5 +1,21 @@
 # XICraft execution ledger
 
+## Catalyst deployment repair — 7 December 2026
+
+Verified 2026-12-06 21:40 UTC. Owner explicitly authorized repair/redeployment and local behavior parity. Clean allowlisted backend artifact with pinned Linux dependencies/absolute build path restored AppSail health HTTP 200; final deployment `106355000000017008`. The precise original uploaded-artifact/startup discrepancy remains unproven. Optional same-origin Next.js proxy fixes the browser path around Catalyst's missing cross-domain preflight headers; explicit proxy mode overrides Slate's stale stored API URL. Final Slate build `40556000000004069` is Success. Existing server-only PitchAPI settings preserved; missing local Groq credential configured server-side without disclosure.
+
+Hosted desktop/mobile journeys PASS with zero console/page/network/HTTP errors; validation, no-change equality, manual width/formation changes, comparison, fixed opposition and displayed values verified. Genuine hosted synthetic Groq diagnosis/explanation both succeed without fallback. Identical seeded local/hosted numerical responses match entirely except recorded Python version (3.13.15 vs managed 3.13.17). Linux startup 3.576s; six release tests PASS; typecheck/lint PASS; frontend rerun 133/133 PASS with one worker after an initial parallel import timeout. Live discovery HTTP 200/five fixtures; selected detail safely ineligible for unsupported formation. No live content sent externally to AI.
+
+Gate: PASS for deployment repair/tested synthetic parity, not unrestricted live coverage or broad final-release certification. Historical/substitutions remain deferred; process-local sessions/quotas and managed runtime differences remain. Exact commands, identifiers, evidence and unexecuted checks: [repair report](docs/integration/catalyst-deployment-repair.md). No Git commit/push; pre-existing owner modifications preserved.
+
+## Catalyst Development deployment smoke - 6 December 2026
+
+Frontend: https://xicraft-web-mcgnlphj.onslate.in. AppSail API: https://xicraft-api-50048605213.development.catalystappsail.in. Slate deployment 40556000000007062 succeeded; AppSail was redeployed in Development after adding the exact Slate origin to its environment configuration (its deployment ID is not available in this record). Public frontend root and synthetic demo listing load; health and demo GET requests returned HTTP 200 with the expected `Access-Control-Allow-Origin`.
+
+Hosted S02 journey is **blocked before simulation**. Selecting Aster FC and taking control opens the tactical editor, but the browser's `POST /api/v1/simulations/validate` fails its CORS preflight. A browser-style OPTIONS request to that route returned HTTP 200 with an empty body and no `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods` or `Access-Control-Allow-Headers`; the browser reports: “Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present.” Validation therefore fails and simulation remains disabled. No hosted simulation or AI journey is verified; the URL is accessible, but is not yet an end-to-end-verified submission artifact.
+
+No further AppSail restart or redeploy was performed; the prior one-restart authorization had been used. Catalyst CORS-management MCP tools were unavailable in this session. The owner later approved one remediation/redeploy cycle, but the Catalyst Console session remained unavailable and the exact origin was not confirmed in Authorized Domains; no further configuration or deployment was attempted. Continue only after the owner completes that domain step or makes an authenticated Console session available. No live-provider request was used for this smoke.
+
 ## Final live activation and acceptance - 6 December 2026
 
 Recorded UTC: 2026-12-06T17:29:58.305053+00:00. Owner confirms PitchAPI public display/use for XICraft non-commercial Dream11 demonstration; recorded as owner confirmation, not independent legal verification or external-AI processing clearance. Both supported live flags enabled in isolated public-release backend, key supplied only in backend process environment. Historical/actualanalysis/substitutions remain deferred; no deployment or restart of owner8000/3000services.

@@ -1,5 +1,7 @@
 # XICraft Football
 
+Current hosted repair status (7 December 2026): [open XICraft](https://xicraft-web-mcgnlphj.onslate.in). Desktop/mobile synthetic journeys, hosted Groq and local numerical parity pass; live connectivity is verified subject to fixture eligibility. See the [Catalyst repair report](docs/integration/catalyst-deployment-repair.md) for current deployment evidence and limits; older phase-specific deployment blockers below are historical.
+
 Phase5F submission profile: labelled synthetic demos, manual formations/roles/tactics, baseline/alternative comparison and Groq/fallback advice. Historical replay/reveal and substitutions are explicitly deferred for this release. Owner-confirmed public live access is now authorized through PITCHAPI_ENABLED=true and PITCHAPI_PUBLIC_USE_CONFIRMED=true, with server-only credentials and existing eligibility/budget guards. Deployment must use the sanitized source artifact, not this repository history. See [Phase5F deployment configuration](docs/integration/phase5f-report.md).
 
 **Same match. Your tactics. A different story.**
