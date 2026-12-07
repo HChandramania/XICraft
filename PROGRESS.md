@@ -1,5 +1,10 @@
 # XICraft execution ledger
 
+## Project-focused README correction - 7 December 2026
+
+Recorded UTC: 2026-12-07T01:44:47.739768+00:00. Owner clarified that README must describe the project rather than phases. Removed dated audit/acceptance results, release/publication discussion and execution-ledger/report links from README. Expanded product features, actual formation/team controls, simulation explanation, repository structure and current functional limitations; retained demo link, stack, local setup and development commands. Documentation-only: README.md plus this required ledger entry. Local Markdown links, code fences, scope terminology and diff whitespace checked; no runtime changes, external requests or tests needed.
+
+
 ## Submission-ready README - 7 December 2026
 
 Recorded UTC: 2026-12-07T01:38:18.803786+00:00. Owner requested README preparation only. Replaced mixed early-phase plans/gates with reviewer-facing product rationale, hosted app link, demo/live walkthrough, implemented controls, numerical/AI boundary, current deferrals, runnable credential-free local setup, stack and dated acceptance evidence. Hosted claims reference the existing Catalyst repair report rather than a new availability check. Retained source-data/credential/publication safeguards and process-budget limitations without implying substitutions/history or live-source Groq are available. Files: README.md and this ledger entry; no runtime/source/package changes, provider requests, tests, commits or deployment. Verified all local README links resolve, documented package scripts/runtime pins match source, obsolete mandatory-replay/deployment-unapproved statements removed, and git diff --check passes. Documentation-only gate PASS; hosted availability was not retested.

@@ -19,17 +19,16 @@ Choose either team at a supported live checkpoint, change its formation and tact
 
 No account is required. Live fixtures with stale, incomplete or unsupported data explain why control is unavailable; they are never silently replaced with fictional matches.
 
-## What is implemented
+## Features
 
 - **Live match context:** PitchAPI discovery, reported score/clock/statistics, lineup validation and eligibility checks.
-- **Either-team manager mode:** six formation templates, compatible player assignment swaps, team controls and manual player instructions.
+- **Either-team manager mode:** choose either side and work with 4-3-3, 4-2-3-1, 4-4-2, 3-4-3, 3-5-2 or 3-4-2-1.
+- **Manual tactical controls:** swap compatible on-pitch players, adjust mentality, pressing, defensive line, width, tempo and passing directness, and set position-appropriate player instructions.
 - **Immutable snapshots:** refreshing the real match cannot alter an existing simulation branch.
 - **Paired simulations:** baseline and alternative share the same checkpoint, fixed opposition policy and reproducible seed.
 - **Outcome comparison:** engine-owned probabilities, expected remaining play, sensitivity information and explicit assumptions.
-- **Grounded advice:** Groq diagnosis and simulation explanation for authorized synthetic evidence, with labelled deterministic fallback. Live-source advice currently uses deterministic analysis under the external-processing safeguard.
+- **Tactical advice:** diagnose checkpoint issues and explain the benefits and costs of your changes. Groq supports authorized synthetic scenarios; live-source advice uses labelled deterministic analysis. Advice never edits your team automatically.
 - **Responsive interaction:** desktop/mobile layouts, keyboard controls, loading/error states and preserved drafts on failure.
-
-Historical replay, actual-result reveal, actual-versus-simulated comparison and manual substitutions are **deferred**. Assignment swaps reposition the frozen XI; they do not bring bench players into the match.
 
 ## How it works
 
@@ -41,9 +40,28 @@ PitchAPI live data / authored synthetic scenario
   -> comparison and grounded advisory explanation
 ```
 
-The numerical engine produces every outcome. AI can explain evidence and trade-offs; it cannot change tactics automatically, modify coefficients or invent probabilities. The opponent's plan remains fixed while its simulated outcomes respond to the tactical interaction.
+The Python engine uses seeded, shot-based Monte Carlo simulation to compare two branches: continuing with the original plan and applying your alternative. Both start from the same score, minute and players. The opponent's plan remains fixed while its simulated outcomes respond to the tactical interaction.
 
-This is an **uncalibrated exploratory model**, not a betting tool or a claim that a tactical change would cause a real victory. Starting formations and assumed editor positions are distinguished from verified current positions. Reported aggregate xG is display evidence, not automatically simulation shot-quality input.
+Every numerical outcome comes from the engine. AI explains those results and their supporting evidence; it cannot modify coefficients or invent probabilities. The displayed continuation is a representative simulated sequence, not the actual future match.
+
+## Project structure
+
+```text
+frontend/                         Next.js application, tactical editor and comparison UI
+backend/app/                      FastAPI endpoints, match validation and advisory adapters
+scripts/feasibility/simulation/    Shared simulation engine and tactical rules
+tests/                            Backend and numerical-model tests
+frontend/tests/                   Frontend contracts, rendering and integration tests
+docs/                             API reference and simulation methodology
+```
+
+## Limitations
+
+- The model is **uncalibrated and exploratory**. Results do not establish that a tactical change would cause a real victory and are not betting advice.
+- Live control requires a supported regulation-time, 11-versus-11 checkpoint with valid data. Discovery is partial; freshness, provider coverage and quotas affect availability.
+- Starting formations and assumed editor positions are distinguished from verified current positions. Missing player abilities and tactical intent are not presented as observed facts.
+- Assignment swaps reposition the frozen XI. Bench substitutions, fatigue, injuries, historical replay and actual-versus-simulated result comparisons are not supported.
+- Reported aggregate xG is display evidence, not automatically simulation shot-quality input. Synthetic scenarios are explicitly fictional and remain separate from live matches.
 
 ## Run locally
 
@@ -75,7 +93,7 @@ Open **http://localhost:3000**. Synthetic demos need no API credentials. On macO
 
 For live mode, export `PITCHAPI_ENABLED=true`, `PITCHAPI_PUBLIC_USE_CONFIRMED=true` and the server-only `PITCHAPI_API_KEY` in the backend environment. For synthetic Groq advice, configure server-only `GROQ_API_KEY`, `AI_ENABLED=true` and `AI_FREE_TIER_CONFIRMED=true` only for a verified unpaid project. See [.env.example](.env.example) and [frontend/.env.example](frontend/.env.example) for configuration; examples are not automatically loaded as process flags. Never put credentials in `NEXT_PUBLIC_*` variables.
 
-## Stack and deployment
+## Technology stack
 
 | Layer | Implementation |
 |---|---|
@@ -89,11 +107,7 @@ The hosted app uses a same-origin API proxy. Backend deployment requires **one i
 
 Live discovery is partial and on demand. Provider freshness, fixture coverage and supported formations determine availability. PitchAPI is capped at **30 attempts per process**; Groq at **6 attempts per process**. Global/per-client rate limits, payload bounds, timeouts and simulation concurrency limits protect the public demo. When allowances expire, synthetic simulation and deterministic advice remain available.
 
-The owner confirmed PitchAPI public use for this non-commercial demonstration; this is not independent legal verification or permission to send live source data to external AI. Unverified original hero media and historical datasets are excluded from the deployment source. Existing Git history still contains old media: **use reviewed sanitized deployment artifacts rather than publishing or transferring that history**.
-
-## Verification
-
-Recorded acceptance includes **238 backend tests, 133 frontend tests, 16 HTTP integration tests and 13 browser cases**. A genuine live workflow also passed locally, including clock advancement with immutable snapshots. On **7 December 2026**, hosted desktop/mobile synthetic journeys, genuine Groq diagnosis/explanation and local/hosted numerical parity passed. Hosted live discovery connected successfully; the selected fixture was correctly blocked for an unsupported formation. These are dated results, not a guarantee of current fixture availability or uptime.
+## Development checks
 
 ```powershell
 .venv/Scripts/python.exe -B scripts/run_tests.py
@@ -103,13 +117,12 @@ npm run build --prefix frontend
 npm run typecheck --prefix frontend
 ```
 
-Build before a clean standalone TypeScript check so Next.js can generate route types. HTTP/browser suites require the explicit isolated offline setup described in the acceptance reports; they must not be run against an enabled provider without an approved request budget.
+Build before a clean standalone TypeScript check so Next.js can generate route types. Keep live acquisition disabled for offline tests to avoid consuming provider requests.
 
 ## Further details
 
-- [Hosted acceptance and deployment repair](docs/integration/catalyst-deployment-repair.md)
-- [Genuine live acceptance and release configuration](docs/integration/final-live-acceptance.md)
 - [Backend API reference](docs/backend/api-reference.md)
 - [Simulation methodology](docs/feasibility/simulation-methodology.md)
 - [Frontend setup and test workflow](frontend/README.md)
-- [Product requirements](PRD.md) | [Technical design](TRD.md) | [Execution evidence](PROGRESS.md)
+- [Product requirements](PRD.md)
+- [Technical design](TRD.md)
