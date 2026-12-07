@@ -1,5 +1,10 @@
 # XICraft execution ledger
 
+## Submission-ready README - 7 December 2026
+
+Recorded UTC: 2026-12-07T01:38:18.803786+00:00. Owner requested README preparation only. Replaced mixed early-phase plans/gates with reviewer-facing product rationale, hosted app link, demo/live walkthrough, implemented controls, numerical/AI boundary, current deferrals, runnable credential-free local setup, stack and dated acceptance evidence. Hosted claims reference the existing Catalyst repair report rather than a new availability check. Retained source-data/credential/publication safeguards and process-budget limitations without implying substitutions/history or live-source Groq are available. Files: README.md and this ledger entry; no runtime/source/package changes, provider requests, tests, commits or deployment. Verified all local README links resolve, documented package scripts/runtime pins match source, obsolete mandatory-replay/deployment-unapproved statements removed, and git diff --check passes. Documentation-only gate PASS; hosted availability was not retested.
+
+
 ## Catalyst deployment repair — 7 December 2026
 
 Verified 2026-12-06 21:40 UTC. Owner explicitly authorized repair/redeployment and local behavior parity. Clean allowlisted backend artifact with pinned Linux dependencies/absolute build path restored AppSail health HTTP 200; final deployment `106355000000017008`. The precise original uploaded-artifact/startup discrepancy remains unproven. Optional same-origin Next.js proxy fixes the browser path around Catalyst's missing cross-domain preflight headers; explicit proxy mode overrides Slate's stale stored API URL. Final Slate build `40556000000004069` is Success. Existing server-only PitchAPI settings preserved; missing local Groq credential configured server-side without disclosure.

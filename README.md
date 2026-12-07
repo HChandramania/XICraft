@@ -1,116 +1,115 @@
 # XICraft Football
 
-Current hosted repair status (7 December 2026): [open XICraft](https://xicraft-web-mcgnlphj.onslate.in). Desktop/mobile synthetic journeys, hosted Groq and local numerical parity pass; live connectivity is verified subject to fixture eligibility. See the [Catalyst repair report](docs/integration/catalyst-deployment-repair.md) for current deployment evidence and limits; older phase-specific deployment blockers below are historical.
-
-Phase5F submission profile: labelled synthetic demos, manual formations/roles/tactics, baseline/alternative comparison and Groq/fallback advice. Historical replay/reveal and substitutions are explicitly deferred for this release. Owner-confirmed public live access is now authorized through PITCHAPI_ENABLED=true and PITCHAPI_PUBLIC_USE_CONFIRMED=true, with server-only credentials and existing eligibility/budget guards. Deployment must use the sanitized source artifact, not this repository history. See [Phase5F deployment configuration](docs/integration/phase5f-report.md).
-
 **Same match. Your tactics. A different story.**
 
-A live-first, AI-powered football tactical sandbox for the Dream11 hiring assignment. Fans select either participating team, branch from a supported current match minute, change tactics and explore a hypothetical continuation while the real match proceeds independently.
+[Open the hosted app](https://xicraft-web-mcgnlphj.onslate.in)
 
-Historical replay is a mandatory secondary experience and reliable demonstration mode, independent of live credentials, credits, outages or fixture availability. The total build budget is 36 hours; the absolute submission deadline and budget start time are not supplied.
+XICraft is a football tactical sandbox built for the Dream11 hiring assignment. It gives fans a way to explore the question they ask during a difficult match: **what if my team changed its tactics now?**
 
-## Current status
+Choose either team at a supported live checkpoint, change its formation and tactics, and compare a hypothetical continuation against the original plan. Clearly labelled fictional demos provide a repeatable way to explore the complete experience when no suitable live fixture is available.
 
-Phase 5D connects manual, read-only tactical diagnosis and trusted simulation explanation to the existing backend, alongside core discovery, immutable sessions, manual tactics and numerical comparisons. Two genuine synthetic Groq requests passed validation; deterministic fallbacks remain independent of simulation. See the [frontend setup](frontend/README.md) and [Phase 5D report](docs/integration/phase5d-report.md). Phase 5E verifies the supported local journey in real desktop/mobile/tablet/keyboard Chrome tests and resolves targeted navigation/state/accessibility defects. Public release remains NO-GO; see the [acceptance report](docs/integration/phase5e-report.md) and [release blockers](docs/integration/release-blockers.md). Unverified hero media is excluded; the preserved layout uses an original CSS/SVG backdrop. The independent legacy mock workflow is explicit opt-in only. No public deployment or real replay packaging is authorized by this update.
-Phase 2 backend is implemented and verified locally: PitchAPI transport, conservative live normalization, immutable server-owned snapshots, snapshot-backed simulation and credential-free local historical replay. Numerical equations and coefficients remain unchanged. See the [Phase 2 report](docs/backend/phase2-report.md) for tests, real-provider evidence and acceptance limits. Live discovery is explicitly partial because the provider date inventory misclassifies ongoing matches and no dedicated live-list route is documented. The real replay bundle stays ignored/local-only; a clean checkout has synthetic demos and an empty historical inventory until a validated permitted bundle is installed. Phase 4 read-only advisory AI backend is authorized in parallel with independently developed Phase 3 frontend. Public deployment remains unapproved.
+## Try it
 
-PitchAPI is the owner-approved primary provider for both live and historical match experiences. Provider-level usage permission is ESTABLISHED under [PitchAPI Terms of Use](https://pitchapi.dev/terms), version last updated 29 November 2026, verified 5 December 2026. The published grant covers commercial use, research, publishing, redistribution and derivative works without field-of-use limits or mandatory provider attribution. Independent third-party upstream rights verification has NOT been completed; that remains a separate residual uncertainty, not a reason to reopen provider selection or delay independent synthetic simulation.
+1. Open the app and select **Demo** for the most reliable walkthrough, or **Live** to browse provider-reported ongoing matches.
+2. Open a match, choose either team and select **Take control** to freeze a checkpoint.
+3. Use **Diagnose checkpoint** for grounded tactical advice.
+4. Change formation, swap compatible on-pitch players, adjust team tactics or set player instructions.
+5. Run the simulation and compare **Original** against **Your tactics**: win/draw/loss probabilities, expected goals and shots, trade-offs and a representative simulated timeline.
+6. Use **Explain this result**, then refine your plan or reset to the original configuration.
 
-Retain server-only credentials, ignored raw/local data, bounded requests, data minimization and immutable prefix-only snapshots with future-data leakage tests. Avoid unnecessary raw dataset redistribution and third-party crests, photos, editorial text or other copyrighted assets. Prefer minimized derived tactical summaries and engine-owned evidence for external AI; this preference does not certify independent upstream permissions or authorize sending raw payloads. Apify, Sportmonks and API-Football are inactive alternatives; no automatic fallback or renewed exhaustive provider search.
+No account is required. Live fixtures with stale, incomplete or unsupported data explain why control is unavailable; they are never silently replaced with fictional matches.
 
-## Planned architecture
-LiveMatchProvider / HistoricalMatchProvider -> validation and normalization -> immutable MatchState -> tactical interaction rules -> shared numerical simulation -> results and grounded AI explanations.
+## What is implemented
 
-AI advises on tactics and explains grounded evidence; users make all changes manually; it never generates numerical outcomes. A frozen branch never consumes subsequent real events. PitchAPI is the approved primary provider. Apify, Sportmonks and API-Football remain inactive alternatives. Provider approval does not imply production integration, full coverage or independent upstream clearance.
+- **Live match context:** PitchAPI discovery, reported score/clock/statistics, lineup validation and eligibility checks.
+- **Either-team manager mode:** six formation templates, compatible player assignment swaps, team controls and manual player instructions.
+- **Immutable snapshots:** refreshing the real match cannot alter an existing simulation branch.
+- **Paired simulations:** baseline and alternative share the same checkpoint, fixed opposition policy and reproducible seed.
+- **Outcome comparison:** engine-owned probabilities, expected remaining play, sensitivity information and explicit assumptions.
+- **Grounded advice:** Groq diagnosis and simulation explanation for authorized synthetic evidence, with labelled deterministic fallback. Live-source advice currently uses deterministic analysis under the external-processing safeguard.
+- **Responsive interaction:** desktop/mobile layouts, keyboard controls, loading/error states and preserved drafts on failure.
 
-Python 3.13/FastAPI/Pydantic and the standard-library numerical kernel are implemented. Next.js/React/TypeScript frontend work proceeds independently in Phase 3; Phase 4 adds a read-only server AI adapter. Deployment remains gated. NumPy is unnecessary for the approved kernel and has not been added.
+Historical replay, actual-result reveal, actual-versus-simulated comparison and manual substitutions are **deferred**. Assignment swaps reposition the frozen XI; they do not bring bench players into the match.
 
-## Documentation
-- [IDEA.md](IDEA.md): vision, rationale and decision history.
-- [PRD.md](PRD.md): scope, requirement IDs and acceptance criteria.
-- [TRD.md](TRD.md): proposed contracts, model and verification gates.
-- [AGENTS.md](AGENTS.md): repository workflow and guardrails.
-- [PROGRESS.md](PROGRESS.md): execution ledger, evidence and next gate.
+## How it works
 
-## Development prerequisites and secrets
-Use Python 3.13 (tested 3.13.15) from the repository root. Exact runtime and test dependencies are pinned in backend/requirements.txt and backend/requirements-dev.txt. No credentials are required for synthetic mode.
+```text
+PitchAPI live data / authored synthetic scenario
+  -> validation and immutable checkpoint
+  -> manual tactical alternative
+  -> shared numerical engine: original vs alternative
+  -> comparison and grounded advisory explanation
+```
+
+The numerical engine produces every outcome. AI can explain evidence and trade-offs; it cannot change tactics automatically, modify coefficients or invent probabilities. The opponent's plan remains fixed while its simulated outcomes respond to the tactical interaction.
+
+This is an **uncalibrated exploratory model**, not a betting tool or a claim that a tactical change would cause a real victory. Starting formations and assumed editor positions are distinguished from verified current positions. Reported aggregate xG is display evidence, not automatically simulation shot-quality input.
+
+## Run locally
+
+Use **Python 3.13** (locally tested with 3.13.15) and **Node.js 24.18.x**. Run the backend from the repository root because it imports the shared kernel under `scripts/`.
+
+Backend (PowerShell):
 
 ```powershell
 python -m venv .venv
-.venv/Scripts/python.exe -m pip install -r backend/requirements-dev.txt
-.venv/Scripts/python.exe -m pip check
-.venv/Scripts/python.exe -B scripts/run_tests.py
-.venv/Scripts/python.exe -m uvicorn backend.app.api:app --host 127.0.0.1 --port 8000
-```
-
-Open `http://127.0.0.1:8000/docs` for OpenAPI controls. On POSIX use `.venv/bin/python` instead. No editable install or second package manager is required. Serve from the repository root because production intentionally reuses the retained numerical kernel.
-
-Read the [backend API reference](docs/backend/api-reference.md) for a tested PowerShell simulation request, complete generated JSON request/response and configuration. Run `.venv/Scripts/python.exe -B scripts/benchmark_backend.py` to reproduce local timings, loopback startup smoke and examples. This replaces only Phase 1 synthetic examples/benchmarks, never the original research results. The measured 2,000-run local API median is about 0.118 seconds; this is not a hosted SLA.
-
-The provider reads `PITCHAPI_API_KEY` from the process environment or the ignored root `.env`. Set `PITCHAPI_ENABLED=false` to disable provider acquisition. Missing credentials do not prevent startup, synthetic simulation or validated local replay. Actual keys, raw responses and replay bundles remain ignored. Use one worker; caches and snapshots are process-local. Configure optional `XICRAFT_CORS_ORIGINS` (comma-separated explicit origins), `XICRAFT_MAX_BODY_BYTES` (default 65536) and `XICRAFT_MAX_CONCURRENT_SIMULATIONS` (default 2) through the process environment. Default CORS permits no cross-origin browser access. Public rate limiting/resource protection must be finalized before deployment.
-
-## Feasibility evidence and checks
-Read the [Phase 0B report](docs/feasibility/phase0b-report.md), [rights matrix](docs/feasibility/data-rights.md) and [alternative providers](docs/feasibility/alternative-providers.md). Historical research candidate: Germany-Japan, match 3857284; this is not an approved public replay dataset. Raw data and credentials remain ignored. StatsBomb research findings require source credit/logo before publication; raw bundle redistribution/external AI use is not approved.
-
-Run the isolated feasibility suite:
-```powershell
-python -B -m unittest discover -s tests/feasibility -v
-```
-The Phase 0D run passed80 tests with zero skips (56 unchanged plus24 hardening regressions). Actual-source cases require ignored local research data and skip explicitly in a clean checkout. Synthetic cases need no network. The retained research scripts are not production providers. inspect_sources.py performs metadata GETs only but transfer can consume credits; inspect_historical.py uses local files by default. Read the rights report before any optional acquisition; no automatic provider run exists.
-
-## Phase 2 local workflow and next gate
-
-```powershell
-# Offline: requires the retained, ignored Phase 0B.1 source files.
-.venv/Scripts/python.exe -B scripts/prepare_replay.py
+.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
 $env:PITCHAPI_ENABLED='false'
-.venv/Scripts/python.exe -B scripts/benchmark_phase2.py
+$env:AI_ENABLED='false'
+$env:XICRAFT_PUBLIC_RELEASE='false'
+$env:XICRAFT_CORS_ORIGINS='http://localhost:3000'
 .venv/Scripts/python.exe -m uvicorn backend.app.api:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-The replay is Universitario–Sport Huancayo (`m_1zqjaw`), halftime 2–1. Source future results are absent from the bundle. Preparation makes no HTTP call. Ordinary replay/simulation does not depend on provider credentials, availability or fixtures. Missing/invalid bundles produce a historical-unavailable inventory; fictional scenarios remain separately labelled at `/api/v1/demo/scenarios`.
+Frontend (another terminal, from the repository root):
 
-Use `GET /api/v1/matches/live` for bounded on-demand discovery, retrieve a match detail to check eligibility, then `POST .../snapshot` with `{}`. Send the returned snapshot ID, controlled-team ID and alternative tactics to the existing simulation endpoint. Full routes, tested examples, TTL settings and errors are in the [API reference](docs/backend/api-reference.md).
-
-The explicit authenticated smoke script requires `--authorized-phase2` and persists attempt reservations under ignored `data/unapproved/phase2-smoke/requests.json`; its Phase 2 cap is 30 across invocations. **24 attempts have been used**, including owner-requested selected-match retry and formation-extension diagnostics after Phase5E; no further call is needed for the report. Production client limits are per process, not account-wide. No automatic polling or provider fallback exists. Historical Phase 0B.1's separate ten-request script remains exhausted and unchanged.
-
-Review the bounded discovery coverage and local-only historical packaging before Phase 3. Public provider-data deployment remains unapproved; upstream rights verification is incomplete. No synthetic fallback is claimed to satisfy real replay. No next phase is authorized by this implementation.
-
-Reproduce the synthetic experiments and benchmark without network, credentials or raw data:
 ```powershell
-python -B -m scripts.feasibility.simulation.experiments
-python -B -m scripts.feasibility.simulation.benchmark
+cd frontend
+npm ci --include=dev
+$env:NEXT_PUBLIC_API_BASE_URL='http://127.0.0.1:8000/api/v1'
+$env:NEXT_PUBLIC_RELEASE_MODE='true'
+npm run dev
 ```
-These overwrite only synthetic result artifacts under docs/feasibility/results. The [methodology](docs/feasibility/simulation-methodology.md), [rules](docs/feasibility/tactical-rule-registry.md), [sensitivity findings](docs/feasibility/coefficient-sensitivity.md) and [proposed roadmap](docs/feasibility/implementation-roadmap.md) document assumptions and remaining approval gates.
 
-Reproduce hardening, original E01-E12 and benchmark reruns, candidate analysis and sensitivity:
-```powershell
-python -B -m scripts.feasibility.simulation.hardening
-```
-Writes synthetic phase0d-results.json; original0C artifacts remain unchanged (legacy reruns use ignored tmp). Default compare() remains the legacy research model; explicit CandidateCoefficients and a trusted expected snapshot hash select synthetic-shot-0d.1. This is a reviewed-candidate boundary, not a production API. The earlier direct0C commands above overwrite0C artifacts if explicitly run; use hardening for preservation-aware comparisons.
+Open **http://localhost:3000**. Synthetic demos need no API credentials. On macOS/Linux, use `.venv/bin/python` and the equivalent shell environment-variable syntax.
 
+For live mode, export `PITCHAPI_ENABLED=true`, `PITCHAPI_PUBLIC_USE_CONFIRMED=true` and the server-only `PITCHAPI_API_KEY` in the backend environment. For synthetic Groq advice, configure server-only `GROQ_API_KEY`, `AI_ENABLED=true` and `AI_FREE_TIER_CONFIRMED=true` only for a verified unpaid project. See [.env.example](.env.example) and [frontend/.env.example](frontend/.env.example) for configuration; examples are not automatically loaded as process flags. Never put credentials in `NEXT_PUBLIC_*` variables.
 
-## Phase 4 owner-approved scope - 5 December 2026
+## Stack and deployment
 
-Phase 4 is authorized in parallel with independent Phase 3 frontend work. All formation, assignment, player instruction and team-control changes remain manual. P0 AI: context-aware diagnosis, grounded simulation explanation and graceful deterministic fallback. P1 read-only tactical review may be deferred. Former natural-language mutation and action-confirmation workflows are superseded; configuration by natural language is P2. AI cannot mutate state, change numbers or initiate simulations. Numerical engine authority, immutable opposition and prefix-only snapshots remain mandatory. No frontend edits, public deployment, paid expenditure or Phase 5 is authorized. Provider-backed external processing remains restricted pending applicable permissions.
+| Layer | Implementation |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS |
+| API and validation | FastAPI, Pydantic, HTTPX |
+| Simulation | Shared Python numerical kernel with seeded reproducibility |
+| Advisory AI | Groq `openai/gpt-oss-20b` and deterministic fallback |
+| Hosting | Zoho Catalyst Slate frontend and AppSail backend |
 
+The hosted app uses a same-origin API proxy. Backend deployment requires **one instance and one worker**: sessions, caches and request allowances are process-local and reset on restart. The launcher supports Catalyst's `X_ZOHO_CATALYST_LISTEN_PORT` and standard `PORT`, binding to `0.0.0.0`.
 
-## Advisory AI backend (Phase 4)
+Live discovery is partial and on demand. Provider freshness, fixture coverage and supported formations determine availability. PitchAPI is capped at **30 attempts per process**; Groq at **6 attempts per process**. Global/per-client rate limits, payload bounds, timeouts and simulation concurrency limits protect the public demo. When allowances expire, synthetic simulation and deterministic advice remain available.
 
-All tactical editing is manual. `GET /api/v1/ai/status`, `POST /api/v1/ai/diagnose` and `POST /api/v1/ai/explain` provide independent read-only panels. Diagnose accepts a stored snapshot ID or the explicit fictional `demo:S02` / `demo:S04` references. Simulation responses expose `X-XICraft-Simulation-Id`; retain that header to request an explanation. Existing simulation JSON and numerical behavior are preserved.
+The owner confirmed PitchAPI public use for this non-commercial demonstration; this is not independent legal verification or permission to send live source data to external AI. Unverified original hero media and historical datasets are excluded from the deployment source. Existing Git history still contains old media: **use reviewed sanitized deployment artifacts rather than publishing or transferring that history**.
 
-AI starts disabled and requires no credentials for deterministic summaries. Configure server-only `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-20b`, `AI_ENABLED=true` and `AI_FREE_TIER_CONFIRMED=true` only after verifying unpaid project access. Optional settings are in `.env.example`. The six-attempt cap is process-local; the explicit smoke script additionally persists its six-attempt budget. No paid access is authorized. Provider-backed data always uses local deterministic summaries until external-processing permission is established; only exact authored fictional demos qualify for Groq. Groq prioritizes server-authored evidence rather than producing unrestricted prose.
+## Verification
+
+Recorded acceptance includes **238 backend tests, 133 frontend tests, 16 HTTP integration tests and 13 browser cases**. A genuine live workflow also passed locally, including clock advancement with immutable snapshots. On **7 December 2026**, hosted desktop/mobile synthetic journeys, genuine Groq diagnosis/explanation and local/hosted numerical parity passed. Hosted live discovery connected successfully; the selected fixture was correctly blocked for an unsupported formation. These are dated results, not a guarantee of current fixture availability or uptime.
 
 ```powershell
 .venv/Scripts/python.exe -B scripts/run_tests.py
-.venv/Scripts/python.exe -B scripts/benchmark_ai.py
-# Optional, only with configured credentials and verified free-tier access:
-.venv/Scripts/python.exe -B scripts/smoke_groq.py --authorized-phase4
+npm test --prefix frontend
+npm run lint --prefix frontend
+npm run build --prefix frontend
+npm run typecheck --prefix frontend
 ```
 
-See the [AI API reference](docs/backend/ai-api-reference.md), [frontend handoff](docs/frontend/ai-integration-handoff.md) and [Phase 4 report](docs/backend/phase4-report.md). Real Groq smoke and quality remain pending when credentials are absent. No frontend source, public deployment or Phase 5 work is included.
+Build before a clean standalone TypeScript check so Next.js can generate route types. HTTP/browser suites require the explicit isolated offline setup described in the acceptance reports; they must not be run against an enabled provider without an approved request budget.
 
-## Additional formation support
+## Further details
 
-The current backend supports six templates, including3-4-2-1. It uses the existing validated role rules and unchanged coefficients; original-formation outcomes remain numerically identical. See the [formation extension report](docs/backend/formation-extension.md). Restart the backend to load it; the owner elected to leave the current service running until their own restart. The selected live fixture also has an independent ambiguous player-change ordering blocker, so formation support alone does not establish eligibility. No Phase6/public-release gate is cleared by this extension.
+- [Hosted acceptance and deployment repair](docs/integration/catalyst-deployment-repair.md)
+- [Genuine live acceptance and release configuration](docs/integration/final-live-acceptance.md)
+- [Backend API reference](docs/backend/api-reference.md)
+- [Simulation methodology](docs/feasibility/simulation-methodology.md)
+- [Frontend setup and test workflow](frontend/README.md)
+- [Product requirements](PRD.md) | [Technical design](TRD.md) | [Execution evidence](PROGRESS.md)
